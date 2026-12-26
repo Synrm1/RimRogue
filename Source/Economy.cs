@@ -55,7 +55,8 @@ namespace RimRogue
         private static string RecoveryPercent(long creditedMP, bool longRoad=false) =>
             RecoveryRate(creditedMP,longRoad).ToString("0.###")+"%";
         private bool LongRoad => memory!=null || openingPending ? wallet.nextChallenges.Contains("road") : ChallengeActive("road");
-        private decimal DailyRP(int cap) => cap * RecoveryRate(wallet.prestigeMP,LongRoad) / 100m;
+        private decimal CurrentRecoveryRate => RecoveryRate(wallet.prestigeMP,LongRoad) / (Running("usurper")!=null ? 2m : 1m);
+        private decimal DailyRP(int cap) => cap * CurrentRecoveryRate / 100m;
         private decimal PartialRP => rpFractionUnits / (decimal)RPUnits;
 
         // Count elapsed days in this world. No credit for time at full capacity.

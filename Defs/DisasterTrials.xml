@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GameConditionDef>
+    <defName>RimRogue_EyeStorm</defName>
+    <conditionClass>GameCondition</conditionClass>
+    <label>eye of the storm</label>
+    <description>The safe area shrinks every five days. The red border marks the current safe area. The cyan border marks the next one. The storm injures people and their animals outside the red border, even under a roof.</description>
+    <letterDef>NegativeEvent</letterDef>
+    <allowUnderground>false</allowUnderground>
+  </GameConditionDef>
+  <GameConditionDef>
+    <defName>RimRogue_DeadSun</defName>
+    <conditionClass>RimRogue.DeadSunCondition</conditionClass>
+    <label>death of the sun</label>
+    <description>The sky has gone dark. Outdoor crops have stopped growing and solar panels produce no power. The air grows two degrees colder each day until it reaches 60°C below normal.</description>
+    <letterDef>NegativeEvent</letterDef>
+    <allowUnderground>false</allowUnderground>
+  </GameConditionDef>
+  <GameConditionDef>
+    <defName>RimRogue_MachineSilence</defName>
+    <conditionClass>GameCondition_DisableElectricity</conditionClass>
+    <label>age of silence</label>
+    <description>The settlement has lost power. Colony mechanoids are stunned here. Powered limbs, senses and implant bonuses are offline. Vital organs retain basic function. Enemy fighters and their mechanoids remain operational.</description>
+    <letterDef>NegativeEvent</letterDef>
+    <allowUnderground>false</allowUnderground>
+  </GameConditionDef>
+</Defs>

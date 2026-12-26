@@ -1,0 +1,8 @@
+<Defs>
+  <WorldObjectDef ParentName="Site">
+    <defName>RimRogue_WarCamp</defName>
+    <label>forward base</label>
+    <description>An enemy stronghold established during a Rogue Trial.</description>
+    <worldObjectClass>RimRogue.WarCamp</worldObjectClass>
+  </WorldObjectDef>
+</Defs>

@@ -1,5 +1,9 @@
 # Rim Rogue
 
+**Mythical Trials beta** · This branch adds [11 experimental encounters](#mythical-trials-beta). Use a separate test save and keep a copy of your original save. The beta has new world objects and conditions that the stable version cannot load.
+
+For playtesting, enable **Development mode** in RimWorld, then open **Rim Rogue → Quests → Rogue Trials → Beta trials** at home. Choose a trial to add its offer. Disabled entries explain the missing requirement. Accept the offer normally to begin. The button skips the random draw and leaves eligibility, available slots and rewards intact.
+
 A RimWorld 1.7 mod about one colonist living successive lives on different planets. The repository includes the compiled assembly.
 
 Disclaimer: Yes this is AI coded by Astra 6.2 and 6.3
@@ -7,7 +11,7 @@ Disclaimer: Yes this is AI coded by Astra 6.2 and 6.3
 ## Install
 
 1. Enable [Harmony for RimWorld](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) before Core.
-2. Replace the previous Rim Rogue folder with this repository folder under RimWorld's Mods directory. Keep only one copy. The path should end in `Mods/RogueRim-main/About/About.xml` when using the GitHub ZIP.
+2. Extract the beta under RimWorld’s local Mods directory. The path should end in `Mods/RimRogue/About/About.xml` or `Mods/RogueRim-beta-mythical-trials/About/About.xml`. The beta shares the stable mod’s package ID. Use one copy at a time.
 3. Enable **Rim Rogue** after Core and your expansions. Start a new colony with the **Rim Rogue** scenario. The first life is a solo naked start. All Rim Rogue candidates and rerolls start without traits or passions. You choose upgrades in the opening shop.
 4. Open the **Rim Rogue** tab on the bottom bar. **Options → Mod settings → Rim Rogue** controls item, trait, gene and scenario exclusions, Anomaly prices and exclusions, and starting mechanoid prices.
 
@@ -225,7 +229,7 @@ The Cryptoforge stern and bow pay equally in either order. Deadlife pays for the
 
 ## Rogue Trials
 
-Browse **128 standard trials** and up to **4 optional calamity trials** from [event packs](#optional-event-packs).
+Browse **128 standard trials**, **11 beta encounters** and up to **4 optional calamity trials** from [event packs](#optional-event-packs).
 
 [Trial rarity](#trial-rarity) · [Wealth scaling](#wealth-scaling) · [Task targets](#task-targets-by-wealth) · [Combat](#combat-trials) · [Production](#production-trials) · [Colony](#colony-trials) · [Restriction](#restriction-trials) · [Calamity](#calamity-trials) · [Ordeals](#ordeals) · [Community](#community-trials) · [Exploration](#exploration-trials) · [DLC](#dlc-trials)
 
@@ -250,6 +254,33 @@ Active trials keep their progress, pins, deadlines, difficulty and permanent MP 
 - **Travel time** — The deadline keeps running. Time aboard the ship neither breaks nor advances a consecutive mood or population goal. Passenger lists are checked again after landing.
 - **Prosperity** — Wealth is measured across all home maps. Moving the same cargo between homes does not count as growth.
 - **Sky Nomad** counts each distinct landing biome once. **The Great Migration** still requires abandoning the original settlement and establishing a new home at least 100 tiles away. **Wanderlust** counts caravan travel only.
+
+### Mythical Trials beta
+
+These encounters join the normal Mythical offer pool. Each occupies one quest slot. For this test build, you can run one new encounter alongside compatible existing trials. The stated deadlines are fixed to keep the encounter schedules intact. The rewards are **base permanent MP** before wealth, prestige and challenge bonuses.
+
+| Trial | Objective | Days | Base permanent MP |
+| --- | --- | ---: | ---: |
+| While the God Sleeps | Leave the unconscious protagonist under care, clear two marked camps, bring both artifacts home and win the awakening battle. | 45 | 325 |
+| The Last Hospital | Receive six groups of five wounded patients. Treat and evacuate at least 25. | 45 | 275 |
+| The Sanctuary | Shelter six groups for nine days each. Repel pursuers and keep at least 80% of all guests alive through departure. | 60 | 275 |
+| The Usurper | Defeat the protagonist’s double and clear their stronghold. The double takes half your daily RP recovery until the trial ends. | 45 | 350 |
+| Total War | Destroy three forward bases while hostile factions attack home. Each base you clear weakens the pressure. | 30 | 325 |
+| The Undying Army | Win six waves, at least five days apart. Slain attackers return stronger in the next wave. Capturing enemies or sparing the downed keeps them out. | 30 | 300 |
+| The Eye of the Storm | Retreat into the marked safe area as it shrinks every five days. Exposure burns pawns even under a roof. | 30 | 325 |
+| The Death of the Sun | Survive without daylight, outdoor crop growth or solar power. The temperature drops 2°C per day to 60°C below normal. | 60 | 300 |
+| The Age of Silence | Hold a powered settlement through a blackout and four raids. Colony mechs, powered limbs and implant bonuses go offline. Vital replacements retain basic function. | 45 | 300 |
+| The Crown in Exile · Royalty | Protect a noble and three retainers through two attacks, then escort the four visitors by caravan to the designated port. | 30 | 300 |
+| No Safe Harbor · Odyssey | Land at three hunter relays, clear their defenders and use the navigation fragments to find and destroy the tracking core aboard the orbital flagship. | 45 | 350 |
+
+**Playtest notes**
+
+- Start at a surface settlement. Keep the original home for the duration of the trial except in No Safe Harbor, which follows the gravship. Losing the home, abandoning a trial or reincarnating ends the encounter without a payout. Attackers already on the map can remain. Trial sites still occupied by your expedition stay loaded until you leave.
+- While the God Sleeps requires two able companions. Each recovered artifact travels with a named companion until they return. Losing a bearer fails the trial. The protagonist wakes when the trial ends, including on abandonment.
+- Hospital patients arrive every seven days. Control bleeding, let blood loss fall to 15% or less and heal major injuries until patients are mobile and ready to leave. Sanctuary groups arrive every ten days, with pursuers on days 11, 31 and 51. Keep these visitors on their host map.
+- Keep at least one colonist at home during a disaster. Leaving the map empty for a day fails the trial. In the storm, red marks the current boundary and cyan marks the next one. Silence attacks arrive on days 5, 15, 25 and 35.
+- In The Crown in Exile, keep the court home for the attacks on days 2 and 7. The attackers use imperial troops without permanently changing your diplomatic relations. After both attacks, take all four guests and an able colonist to the marked port or an adjacent tile.
+- In No Safe Harbor, bring vacuum protection and fuel for the return flight. The fleet arrives after five days on a map, then every two days until you move again. Use the letters to locate each relay and the flagship.
 
 ### Trial rarity
 

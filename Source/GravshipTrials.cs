@@ -53,6 +53,8 @@ namespace RimRogue
         internal void TrialsLand(Map destination)
         {
             if(destination==null)return;
+            if(Running("harbor") is TrialState pursuit)
+                HunterLanding(pursuit,destination);
             MarkTrial("nomad",destination.Biome?.defName);
             if(!GravshipInFlight)return;
             int from=board.flightFrom;

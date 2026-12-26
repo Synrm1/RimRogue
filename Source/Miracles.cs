@@ -60,6 +60,8 @@ namespace RimRogue
             if(ChallengeActive("forsaken"))return "Forsaken";
             if(MissingExpansion(power) is string dlc)return "Requires "+dlc;
             if(LocalMiracle(power) && Find.CurrentMap==null)return "Select a map";
+            if(power==Miracle.Paradise && Running("sun") is TrialState dark && dark.mapId==Find.CurrentMap.uniqueID)
+                return "The Death of the Sun";
             if(power==Miracle.DivineRevelation && (Find.IdeoManager.classicMode || hero.Ideo==null))return "No ideology";
             if(power==Miracle.GoldenAge && Now<goldenAgeUntil)return DaysRemaining(goldenAgeUntil-Now);
             if(power==Miracle.Paradise && Find.CurrentMap.gameConditionManager.GetActiveCondition(MiracleDefs.RimRogue_Paradise) is GameCondition climate)

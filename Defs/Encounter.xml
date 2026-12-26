@@ -1,0 +1,36 @@
+<Defs>
+  <QuestScriptDef>
+    <defName>RimRogue_TrialGuests</defName>
+    <autoAccept>true</autoAccept>
+    <defaultHidden>true</defaultHidden>
+    <isRootSpecial>true</isRootSpecial>
+    <root Class="QuestNode_Sequence"><nodes /></root>
+  </QuestScriptDef>
+  <HediffDef>
+    <defName>RimRogue_Dreaming</defName>
+    <label>dreamless sleep</label>
+    <description>The protagonist is unconscious until the companions recover the two artifacts and defend the awakening. Ending the trial also ends the sleep.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li><capMods><li><capacity>Consciousness</capacity><setMax>0.2</setMax></li></capMods></li>
+    </stages>
+  </HediffDef>
+  <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_TrackingCore</defName>
+    <label>hunter tracking core</label>
+    <description>The fleet uses this device to follow your gravship. Destroy it to end the pursuit.</description>
+    <thingClass>RimRogue.HunterCore</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ancient/MilitaryCompound/AncientAntenna</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <selectable>true</selectable>
+    <passability>PassThroughOnly</passability>
+    <rotatable>false</rotatable>
+    <statBases><MaxHitPoints>600</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <building><isInert>true</isInert></building>
+  </ThingDef>
+</Defs>

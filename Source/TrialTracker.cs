@@ -37,6 +37,12 @@ namespace RimRogue
         internal string TrialProgress(TrialState state)
         {
             var t=Trial.Get(state.id);
+            if(t.id=="hospital")return state.guestSaved+" evacuated   ·   "+state.guestArrived+" / 30 arrived";
+            if(t.id=="sanctuary")return (int)state.progress+" / 6 groups departed";
+            if(t.id=="exile")return state.guestStrikes+" / 2 attacks   ·   "+(state.Guests?.Count ?? 0)+" guests";
+            if(t.id=="sleeper")return Math.Min(2,(int)state.progress)+" / 2 artifacts home";
+            if(t.id=="harbor")return Math.Min(3,(int)state.progress)+" / 3 fragments";
+            if(t.id=="undying" || t.id=="silence")return (int)state.progress+" / "+state.goal+" waves cleared";
             if(t.id=="pandora")return "Events  "+state.progress+" / 5   ·   "+
                 (state.progress<5 ? "Next in "+TrialClock(state.nextWave-Now) : "Survive to the end");
             if(t.id=="breach")return "Containment breach   ·   "+state.raiders.Count(p=>p?.Spawned==true && !p.DeadOrDowned)+" at large";
@@ -59,6 +65,7 @@ namespace RimRogue
 
         internal string RemainingObjectives(TrialState s)
         {
+            if(Trial.Get(s.id)?.Encounter==true)return EncounterDetail(s);
             switch(s.id)
             {
                 case "promised":

@@ -25,6 +25,7 @@ namespace RimRogue
             }
             Watch(typeof(MapTemperature),"get_OutdoorTemp",nameof(ParadiseTemperature));
             ObserveTrials(Watch);
+            InstallDisasters(h);
             Watch(typeof(PawnGenerator),"GenerateInitialHediffs",null,nameof(StartingHealth));
             Watch(typeof(Pawn_RecordsTracker),"AddTo",nameof(Added));
             Watch(typeof(SkillRecord),"Learn",nameof(SkillChanged),nameof(BeforeSkillChange));
@@ -171,6 +172,7 @@ namespace RimRogue
                 r.LegacyKill(__instance,__0);
                 if(__state.companion)r.CompanionDied(__instance);
                 r.DeathDuringTrial(__instance,__0,__state.loss);
+                r.UndyingCasualty(__instance,__state.loss);
             }
             if (__instance == r.Hero)
             {

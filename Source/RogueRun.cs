@@ -138,7 +138,11 @@ namespace RimRogue
             goldenAgeUntil=0;
             formerRaiders.Clear();
             boughtPsycasts.Clear();
-            foreach(var active in previousBoard.active) EndConditions(active);
+            foreach(var active in previousBoard.active)
+            {
+                if(Trial.Get(active.id)?.Encounter==true) EndEncounter(active);
+                else EndConditions(active);
+            }
             if(restorePowers) ApplyUpgrades(dead,wallet,true);
             if (ModsConfig.IdeologyActive) departingIdeo = dead.Ideo;
             memory = new LifeMemory(dead);
@@ -152,7 +156,11 @@ namespace RimRogue
 
         public override void GameComponentOnGUI()
         {
-            if(Live==this && !openingPending && !hero.Dead) DrawPinnedTrials();
+            if(Live==this && !openingPending && !hero.Dead)
+            {
+                DrawPinnedTrials();
+                DrawDisaster();
+            }
         }
 
         public override void GameComponentUpdate()
