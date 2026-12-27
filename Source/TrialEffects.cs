@@ -83,37 +83,95 @@ namespace RimRogue
                 c.End();
         }
 
+        private static IncidentParms WaveParms(Map map,float points)
+        {
+            var parms=StorytellerUtility.DefaultParmsNow(IncidentDefOf.RaidEnemy.category,map);
+            parms.forced=true;
+            parms.points=points;
+            parms.raidStrategy=RaidStrategyDefOf.ImmediateAttack;
+            parms.raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn;
+            return parms;
+        }
+
+        private bool CanStartStandardRaid(Trial t,Map map)
+        {
+            Rand.PushState();
+            try
+            {
+                int points=t.FirstRaidPoints(StorytellerUtility.DefaultThreatPointsNow(map),TrialScale);
+                return PlanStandardRaid(WaveParms(map,points),null,false);
+            }
+            finally { Rand.PopState(); }
+        }
+
+        // CanFireNow alone checks for a candidate, not whether this wave can
+        // actually afford a combat group. Use the game's weighted selection
+        // with the same budget, strategy and map for previews and real waves.
+        private static bool PlanStandardRaid(IncidentParms parms,HashSet<Faction> tried,bool alternateArrival)
+        {
+            var def=IncidentDefOf.RaidEnemy;
+            var map=(Map)parms.target;
+            if(!RaidsEnabled || !def.TargetAllowed(map) ||
+                (def.requireColonistsPresent && map.mapPawns.FreeColonistsSpawnedCount==0) ||
+                !(def.Worker is IncidentWorker_PawnsArrive worker) || !worker.CanFireNow(parms))return false;
+            bool Eligible(Faction faction)
+            {
+                if(tried?.Contains(faction)==true || !worker.FactionCanBeGroupSource(faction,parms,false))return false;
+                parms.faction=faction;
+                try
+                {
+                    return parms.raidStrategy.Worker.CanUseWith(parms,PawnGroupKindDefOf.Combat) &&
+                        parms.raidStrategy.arriveModes.Any(mode=>mode.Worker.CanUseWith(parms));
+                }
+                finally { parms.faction=null; }
+            }
+            bool Pick(out Faction faction) => PawnGroupMakerUtility.TryGetRandomFactionForCombatPawnGroupWeighted(
+                parms,out faction,Eligible,true,true,true,true);
+            if(!Pick(out var selected))
+            {
+                if(tried==null || tried.Count==0)return false;
+                tried.Clear();
+                if(!Pick(out selected))return false;
+            }
+            parms.faction=selected;
+            tried?.Add(selected);
+            // A null mode asks RimWorld to resolve a legal approach, including on orbital maps.
+            if(alternateArrival || !parms.raidArrivalMode.Worker.CanUseWith(parms))parms.raidArrivalMode=null;
+            return true;
+        }
+
         // The raid hook runs synchronously inside TryExecute. Keep the pawns
         // attached to their own wave, even if two trials attack the same map.
         private TrialState spawningTrialRaid;
-        private bool LaunchTrialRaid(Map map,TrialState state)
+        private enum WaveResult { Started, Rejected, Untracked }
+        private bool LaunchTrialRaid(Map map,TrialState state) => LaunchWave(map,state)==WaveResult.Started;
+        private WaveResult LaunchWave(Map map,TrialState state)
         {
-            if(state.id=="breach")return BreachContainment(map,state);
-            if(!CanRaid(map))return false;
-            // A faction or edge spawn can fail to resolve. Only retry a rejected
-            // incident when it generated no attackers.
+            if(state.id=="breach")return BreachContainment(map,state) ? WaveResult.Started : WaveResult.Rejected;
+            var trial=Trial.Get(state.id);
+            if(!trial.StandardRaid && !CanRaid(map))return WaveResult.Rejected;
+            var tried=trial.StandardRaid ? new HashSet<Faction>() : null;
             for(int attempt=0;attempt<3;attempt++)
             {
+                var parms=WaveParms(map,WavePoints(state.raidPoints,state.wave));
+                if(trial.StandardRaid && !PlanStandardRaid(parms,tried,attempt==2))break;
                 int previous=state.raiders.Count;
-                if(TryWave(map,state))
+                bool executed=TryWave(map,state,parms);
+                // A mod can override the worker's result after the pawns have spawned.
+                if(state.raiders.Count>previous)
                 {
-                    if(state.raiders.Count==previous) return false;
                     state.wave++;
-                    state.nextWave=Now+Trial.Get(state.id).WaveDays*Day;
-                    return true;
+                    state.nextWave=Now+trial.WaveDays*Day;
+                    return WaveResult.Started;
                 }
-                if(state.raiders.Count!=previous) break;
+                // Never repeat an incident that reported success without handing us its pawns.
+                if(executed)return WaveResult.Untracked;
             }
-            return false;
+            return WaveResult.Rejected;
         }
-        private bool TryWave(Map map,TrialState state)
+        private bool TryWave(Map map,TrialState state,IncidentParms parms)
         {
             var def=IncidentDefOf.RaidEnemy;
-            var parms=StorytellerUtility.DefaultParmsNow(def.category,map);
-            parms.forced=true;
-            parms.points=WavePoints(state.raidPoints,state.wave);
-            parms.raidStrategy=RaidStrategyDefOf.ImmediateAttack;
-            parms.raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn;
             var trial=Trial.Get(state.id);
             if(state.id is "livingdead" or "nightterror")return LaunchEntities(map,state,parms.points);
             if(state.id=="hunt")return LaunchPredators(map,state,parms.points);
@@ -162,7 +220,9 @@ namespace RimRogue
             if(UsesCombatCasts(state) && TrialTime(state)>0) CastInBattle(map,state);
             if(TrialTime(state)==0 || state.wave>=state.goal || Now<state.nextWave)return;
             if(t.WaveDays==0 && !t.Simultaneous && state.raiders.Count>0)return;
-            if(!LaunchTrialRaid(map,state))state.nextWave=Now+GenDate.TicksPerHour;
+            var result=LaunchWave(map,state);
+            if(result==WaveResult.Untracked)FinishTrial(state,false,"could not track the attackers");
+            else if(result==WaveResult.Rejected)state.nextWave=Now+GenDate.TicksPerHour;
         }
 
         private void SuspendAnomaly()

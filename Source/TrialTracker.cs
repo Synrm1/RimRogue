@@ -42,6 +42,8 @@ namespace RimRogue
             if(t.id=="breach")return "Containment breach   ·   "+state.raiders.Count(p=>p?.Spawned==true && !p.DeadOrDowned)+" at large";
             if(t.Raid)
             {
+                if(t.StandardRaid && state.wave==0)
+                    return "Raid pending  ·  Automatic retry "+(state.nextWave>Now ? "in "+TrialClock(state.nextWave-Now) : "now");
                 string current="Waves cleared  "+(int)state.progress+" / "+state.goal;
                 if(state.wave<state.goal)
                 {

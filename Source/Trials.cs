@@ -121,7 +121,11 @@ namespace RimRogue
             var overlap=board.active.FirstOrDefault(a=>Overlap(t.id,a.id));
             if(overlap!=null)return "Conflicts with "+Trial.Get(overlap.id).title;
             if(t.Raid && !RaidsEnabled)return "Raids are disabled";
-            if(t.Raid && t.id!="breach" && !CanRaid(map))return "A raid cannot start here right now";
+            if(t.StandardRaid)
+            {
+                if(!CanStartStandardRaid(t,map))return "No eligible raid at this strength and location";
+            }
+            else if(t.Raid && t.id!="breach" && !CanRaid(map))return "A raid cannot start here right now";
             if(t.Calamity && ConditionRequirement(t,map) is string conflict)return conflict;
             if(t.SpecialistRaid && SpecialistRequirement(t,map) is string problem)return problem;
             if(t.Milestone)return MilestoneRequirement(t,map);
