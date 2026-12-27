@@ -47,6 +47,8 @@ namespace RimRogue
         internal static Thing Make(ThingDef def, ThingDef stuff, QualityCategory quality)
         {
             var item = ThingMaker.MakeThing(def, stuff);
+            if(ModsConfig.OdysseyActive && def==ThingDefOf.Gravcore && RogueRun.Live?.Running("gravrobber") is TrialState recovery)
+                recovery.recruits.Add(item.thingIDNumber);
             item.TryGetComp<CompQuality>()?.SetQuality(quality, ArtGenerationContext.Outsider);
             if (item is Xenogerm germ)
             {

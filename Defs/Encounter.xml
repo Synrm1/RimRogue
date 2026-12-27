@@ -33,4 +33,57 @@
     <statBases><MaxHitPoints>600</MaxHitPoints><Flammability>0</Flammability></statBases>
     <building><isInert>true</isInert></building>
   </ThingDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_VacuumEcho</defName>
+    <label>sealed echo</label>
+    <description>The recording sustains this duplicate in vacuum.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><VacuumResistance>1</VacuumResistance></statOffsets></li></stages>
+  </HediffDef>
+  <ThingDef ParentName="BuildingBase" Name="RimRogue_ObjectiveBase" Abstract="True">
+    <thingClass>RimRogue.FleetObjective</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ancient/BlastDoor/AncientBlastDoor_HackingTerminal</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <passability>PassThroughOnly</passability>
+    <rotatable>false</rotatable>
+    <statBases><MaxHitPoints>450</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <building><isInert>true</isInert></building>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_Controller</defName>
+    <label>infestation controller</label>
+    <description>Destroy this relay to weaken the spreading infestation.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_Battery</defName>
+    <label>weapons platform control</label>
+    <description>Destroy the control to disable the weapons platform.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_Reactor</defName>
+    <label>Leviathan reactor</label>
+    <description>Destroy the reactor to bring down the Leviathan.</description>
+    <graphicData><texPath>Things/Building/GravcorePowerCell</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2,2)</drawSize></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_Cipher</defName>
+    <label>encrypted archive</label>
+    <description>Break open this archive to recover one fragment.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_Recorder</defName>
+    <label>flight recorder</label>
+    <description>Break the recorder open to recover the final transmission.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RimRogue_BlackBox</defName>
+    <label>unidentified black box</label>
+    <description>This device is broadcasting from the future. Its signal is tied to your grav engine.</description>
+    <useHitPoints>false</useHitPoints>
+    <building><deconstructible>false</deconstructible></building>
+  </ThingDef>
 </Defs>

@@ -225,7 +225,9 @@ The Cryptoforge stern and bow pay equally in either order. Deadlife pays for the
 
 ## Rogue Trials
 
-Browse **128 standard trials**, [**11 Mythical encounters**](#mythical-encounters) and up to **4 optional calamity trials** from [event packs](#optional-event-packs).
+Browse **144 standard trials**, [**15 Mythical encounters**](#mythical-encounters) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). Odyssey adds [20 trials](#odyssey-trials) in addition to Sky Nomad and No Safe Harbor.
+
+**Mythical offers are a blind choice.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map.
 
 [Trial rarity](#trial-rarity) · [Wealth scaling](#wealth-scaling) · [Task targets](#task-targets-by-wealth) · [Combat](#combat-trials) · [Production](#production-trials) · [Colony](#colony-trials) · [Restriction](#restriction-trials) · [Calamity](#calamity-trials) · [Ordeals](#ordeals) · [Community](#community-trials) · [Exploration](#exploration-trials) · [DLC](#dlc-trials)
 
@@ -235,7 +237,7 @@ Browse **128 standard trials**, [**11 Mythical encounters**](#mythical-encounter
 - **Standard raids** — The board checks which factions can attack your map at the offered strength. If a wave cannot enter, Rim Rogue tries another eligible faction or arrival route. If no attackers spawn, the trial stays active and retries every in-game hour. The card shows when the next attempt is due. The original deadline, points and permanent MP reward stay fixed.
 - **Tracking** — Use **Pin to map** to follow an accepted trial while playing. Trial cards show remaining objectives and, for scheduled attacks, wave timing and strength. You get a reminder with one day left. The game warns about actions such as trading during Isolationism or ordering work that risks a restriction.
 - **Miracles** — Divine Intervention warns which active combat trials you will forfeit by dismissing their attackers. Absolute Loyalty recruits and Divine Revelation conversions do not advance the matching trial objectives. Crops grown with Bountiful Harvest still count when harvested.
-- **Rewards** — The tables list **base permanent MP** at starting wealth. The offer shows the current payout including wealth, quality and prestige. The game rounds to the nearest whole MP, with halves rounded up. [Prestige Challenges](#prestige-challenges) apply to that payout. Your RP balance has no effect. Completed trials have a 30-day cooldown.
+- **Rewards** — The tables list **base permanent MP** at starting wealth. Visible payouts include wealth, quality and prestige. The game rounds to the nearest whole MP, with halves rounded up. [Prestige Challenges](#prestige-challenges) apply to that payout. Your RP balance has no effect. Completed trials have a 30-day cooldown.
 - **Progress** — Saving and loading preserves progress within the same life. Lowering the threat scale fails active trials. Failing or abandoning a trial pays nothing. Each trial’s reward is independent of previous wins or losses.
 - **Time and risk** — Long commitments, dangerous conditions and multiple raids pay more permanent MP. The Shepherd starts at **150 permanent MP** for 60 days. At an 80% wealth bonus it pays **270 permanent MP** for 79 days. You can finish a task early, so a long deadline alone carries less weight than a mandatory survival period.
 - **Reincarnation** — Death and forced reincarnation end all unfinished trials without rewards. Each new life starts with fresh offers and empty quest slots. Progress, timers, restrictions and cooldowns from the previous life expire. Permanent MP already earned and unlocked quest slots carry over.
@@ -252,11 +254,41 @@ Active trials keep their progress, pins, deadlines, difficulty and permanent MP 
 - **Prosperity** — Wealth is measured across all home maps. Moving the same cargo between homes does not count as growth.
 - **Sky Nomad** counts each distinct landing biome once. **The Great Migration** still requires abandoning the original settlement and establishing a new home at least 100 tiles away. **Wanderlust** counts caravan travel only.
 
+### Odyssey trials
+
+These 16 standard trials and four [Mythical encounters](#mythical-encounters) require Odyssey. The board checks the relevant research, colonists, equipment, destinations and ship capabilities. Companions can complete ordinary work, travel and combat. Solo colonies can evacuate without recruiting anyone.
+
+Ranges run from starting wealth to maximum difficulty. The last column shows **base permanent MP** before wealth, prestige and challenge bonuses.
+
+| Trial | Rarity | Objective | Days | Base permanent MP |
+| --- | --- | --- | ---: | ---: |
+| Gone Fishing | Common | Catch 50–500 fish. | 15 | 8 |
+| Fuel Reserves | Common | Produce 250–2,500 chemfuel. | 15 | 10 |
+| Maiden Voyage | Common | Launch and land a gravship safely. | 15 → 11 | 10 |
+| Experienced Pilot | Uncommon | Fly 3–8 consecutive flights without an accident. | 45 | 20 |
+| Master Angler | Uncommon | Catch 3–6 different fish species. | 15 | 18 |
+| Shipwright | Uncommon | Build 25–200 distinct substructure tiles inside a gravship footprint. | 15 | 20 |
+| Long Haul | Uncommon | Travel 150–1,000 world tiles by gravship. | 60 | 18 |
+| Uncharted Territory | Uncommon | Visit 2–5 distinct natural landmarks. | 45 | 22 |
+| Asteroid Miner | Rare | Mine vacstone chunks worth 200–2,000 blocks in orbit. | 30 | 40 |
+| Grav-e Robber | Rare | Recover 1–3 gravcores from different exploration sites. | 30 | 45 |
+| Aerospace Industry | Rare | Manufacture 50–400 gravlite panels. | 30 | 35 |
+| The Great Hunt | Epic | Hunt an alpha thrumbo and recover its horn. | 30 → 21 | 75 |
+| Apex Predator | Epic | Tame an alpha thrumbo. | 30 → 21 | 90 |
+| A Home Without Ground | Legendary | Keep a colonist in orbit for 30–45 consecutive days. | 45–60 | 150 |
+| Running on Fumes | Legendary | Complete 8–12 flights at triple fuel cost. | 30–45 | 125 |
+| Orbital Blockade | Legendary | Defeat four mechanoid assaults and survive without launching. | 15–20 | 175 |
+
+Fishing counts actual catches, including fish added to local waters by mods. Asteroid Miner credits the block yield of each chunk mined. Grav-e Robber supplies exploration sites, and the alpha thrumbo trials can bring a wild target to the map. A Home Without Ground can provide an orbital destination when one is needed.
+
 ### Mythical encounters
 
-These encounters appear in the normal Mythical offer pool. Each occupies one quest slot. You can run one encounter at a time alongside compatible standard trials. Deadlines are fixed to keep the encounter schedules intact. The rewards are **base permanent MP** before wealth, prestige and challenge bonuses.
+These encounters appear in the normal Mythical offer pool. Each occupies one quest slot. You can run one encounter at a time alongside compatible standard trials. All except The Exodus have fixed deadlines. The rewards are **base permanent MP** before wealth, prestige and challenge bonuses.
 
 Saves from the Mythical Trials beta use the same encounters. Back up your save before updating. Older builds without these encounters cannot load the new world objects and conditions reliably.
+
+<details>
+<summary>Reveal encounter names, objectives, permanent MP rewards and strategy tips (spoilers)</summary>
 
 | Trial | Objective | Days | Base permanent MP |
 | --- | --- | ---: | ---: |
@@ -271,17 +303,28 @@ Saves from the Mythical Trials beta use the same encounters. Back up your save b
 | The Age of Silence | Hold a powered settlement through a blackout and four raids. Colony mechs, powered limbs and implant bonuses go offline. Vital replacements retain basic function. | 45 | 300 |
 | The Crown in Exile · Royalty | Protect a noble and three retainers through two attacks, then escort the four visitors by caravan to the designated port. | 30 | 300 |
 | No Safe Harbor · Odyssey | Land at three hunter relays, clear their defenders and use the navigation fragments to find and destroy the tracking core aboard the orbital flagship. | 45 | 350 |
+| The Exodus · Odyssey | Reach orbit with the surviving starting crew in seven days. Survive the planetary freeze. | 60–75 | 350 |
+| The Leviathan · Odyssey | Fight off hunter drones, disable three orbital weapons platforms and destroy the flagship reactor. | 60 | 350 |
+| The World Eater · Odyssey | Destroy three controllers as mechanoid infestations spread every seven days. | 45 | 350 |
+| The Black Box · Odyssey | Recover three archive fragments, defeat copies of the boarding party and recover the flight recording in orbit. | 45 | 300 |
 
 **Encounter tips**
 
-- Start at a surface settlement. Keep the original home for the duration of the trial except in No Safe Harbor, which follows the gravship. Losing the home, abandoning a trial or reincarnating ends the encounter without a payout. Attackers already on the map can remain. Trial sites still occupied by your expedition stay loaded until you leave.
+- Keep the original home during settlement encounters. The five Odyssey encounters allow relocation. Abandoning a trial or reincarnating ends the encounter without a payout. Attackers already on the map can remain. Trial sites still occupied by your expedition stay loaded until you leave.
 - While the God Sleeps requires two able companions. Each recovered artifact travels with a named companion until they return. Losing a bearer fails the trial. The protagonist wakes when the trial ends, including on abandonment.
 - Hospital patients arrive every seven days. Control bleeding, let blood loss fall to 15% or less and heal major injuries until patients are mobile and ready to leave. Sanctuary groups arrive every ten days, with pursuers on days 11, 31 and 51. Keep these visitors on their host map.
 - Keep at least one colonist at home during a disaster. Leaving the map empty for a day fails the trial. In the storm, red marks the current boundary and cyan marks the next one. Silence attacks arrive on days 5, 15, 25 and 35.
 - In The Crown in Exile, keep the court home for the attacks on days 2 and 7. The attackers use imperial troops without permanently changing your diplomatic relations. After both attacks, take all four guests and an able colonist to the marked port or an adjacent tile.
 - In No Safe Harbor, bring vacuum protection and fuel for the return flight. The fleet arrives after five days on a map, then every two days until you move again. Use the letters to locate each relay and the flagship.
 
-In **Development mode**, open **Rim Rogue → Quests → Rogue Trials → Mythical trials** at home to add an encounter to the board. This skips the random draw. Eligibility, quest slots, acceptance and rewards still work normally.
+- In The Exodus, the protagonist and all surviving colonists from the starting settlement must be in orbit at the same time. After evacuation you can return to the surface. Starting on day seven the surface gradually cools by 150–180°C over ten days.
+- In The Leviathan, each destroyed platform weakens future drone attacks. Keep enough fuel to reach the final signal.
+- In The World Eater, marked regions have a radius of 12–25 tiles. Infested settlements suspend trade and occupied maps risk mechanoid raids. Clearing the trial ends the infestation.
+- In The Black Box, the three faults stack. Flights cost 50% more fuel, launch cooldowns increase by 50% and landing accident chance rises by 15 percentage points. The faults end with the trial.
+
+</details>
+
+In **Development mode**, open **Rim Rogue → Quests → Rogue Trials → Mythical trials** at home to add a numbered encounter to the board. This skips the random draw. Eligibility, quest slots, acceptance and rewards still work normally.
 
 ### Trial rarity
 

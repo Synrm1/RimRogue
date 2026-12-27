@@ -53,6 +53,9 @@ namespace RimRogue
         internal bool Raid => rule==TrialRule.Raid;
         internal bool StandardRaid => Raid && !SpecialistRaid && id is not ("breach" or "livingdead" or "nightterror" or "scrap");
         internal bool Encounter => rule==TrialRule.Encounter;
+        internal bool OdysseyWork => group==TrialGroup.Odyssey && !Encounter && id!="nomad";
+        internal bool Voyage => id is "firstflight" or "pilot" or "haul" or "landmarks" or "orbitalhome" or "fumes" or "blockade";
+        internal bool Fleet => id is "leviathan" or "eater" or "blackbox";
         internal bool Calamity => group==TrialGroup.Calamity || id is "longwinter" or "blackout" or
             "nightterror" or "horsemen" or "bastion" or "heavenswrath";
         internal bool Simultaneous => id is "siegebattery" or "ragnarok";
@@ -100,6 +103,9 @@ namespace RimRogue
         }
         internal int Days(double scale)
         {
+            if(id is "exodus" or "fumes" or "blockade")
+                return days+TrialWealth.Round((id=="blockade" ? 5 : 15)*scale*scale);
+            if(id is "firstflight" or "alphahunt" or "alphatame")return Reward(days,100-30*scale);
             int steps=QualitySteps(scale);
             if(steps>0) return TrialWealth.Round(days*(6+steps)/6d);
             // Keep the same recovery window if a consecutive-day objective resets.
@@ -153,9 +159,29 @@ namespace RimRogue
             this.baseMP=baseMP;
             this.days=days;
             survival=target==0 || id is "last" or "wrath" or "rebellion" or "nightterror" or "pandora" or
-                "pricepower" or "bastion" or "heavenswrath" or "sanctuary" or "silence";
+                "pricepower" or "bastion" or "heavenswrath" or "sanctuary" or "silence" or "blockade";
         }
         internal static readonly Trial[] All=new Trial[]{
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Common,"fishcatch","Gone Fishing","Catch {0:N0} fish.",8,50,15,500),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Common,"fuelstock","Fuel Reserves","Produce {0:N0} chemfuel.",10,250,15,2500),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Common,"firstflight","Maiden Voyage","Launch a gravship and land it safely.",10,1,15,1),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Uncommon,"pilot","Experienced Pilot","Complete {0} consecutive gravship flights without an accident.",20,3,45,8),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Uncommon,"fishspecies","Master Angler","Catch {0} different species of fish.",18,3,15,6),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Uncommon,"shipwright","Shipwright","Build {0} new gravship substructure tiles.",20,25,15,200),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Uncommon,"haul","Long Haul","Travel {0:N0} world tiles by gravship.",18,150,60,1000),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Uncommon,"landmarks","Uncharted Territory","Visit {0} different natural landmarks.",22,2,45,5),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Rare,"vacstone","Asteroid Miner","Mine vacstone chunks worth {0:N0} blocks in orbit.",40,200,30,2000),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Rare,"gravrobber","Grav-e Robber","Recover {0} gravcore{3} from exploration sites.",45,1,30,3),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Rare,"panelforge","Aerospace Industry","Manufacture {0} gravlite panels.",35,50,30,400),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Epic,"alphahunt","The Great Hunt","Hunt an alpha thrumbo and recover its horn.",75,1,30,1),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Epic,"alphatame","Apex Predator","Tame an alpha thrumbo.",90,1,30,1),
+            new Trial(TrialGroup.Odyssey,TrialRule.Hold,TrialTier.Legendary,"orbitalhome","A Home Without Ground","Survive in orbit for {0} consecutive days.",150,30,45,45),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Legendary,"fumes","Running on Fumes","Complete {0} gravship flights at triple fuel cost.",125,8,30,12),
+            new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Legendary,"blockade","Orbital Blockade","Break four mechanoid assaults and survive {1} days without gravship launches.",175,4,15,4),
+            new Trial(TrialGroup.Odyssey,TrialRule.Encounter,TrialTier.Mythical,"exodus","The Exodus","Evacuate into orbit within seven days. Survive the planetary freeze until day {1}.",350,0,60,0),
+            new Trial(TrialGroup.Odyssey,TrialRule.Encounter,TrialTier.Mythical,"leviathan","The Leviathan","Destroy three orbital weapons platforms, then board the Leviathan and destroy its reactor.",350,4,60,0),
+            new Trial(TrialGroup.Odyssey,TrialRule.Encounter,TrialTier.Mythical,"eater","The World Eater","Destroy three infestation controllers. Every seven days another region falls to the machines.",350,3,45,0),
+            new Trial(TrialGroup.Odyssey,TrialRule.Encounter,TrialTier.Mythical,"blackbox","The Black Box","Recover three fragments from ancient ruins. Defeat your doubles in orbit and recover the recording.",300,4,45,0),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sleeper","While the God Sleeps","Recover two artifacts from guarded camps and defend the sleeping protagonist during the awakening.",325,3,45),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"hospital","The Last Hospital","Receive 30 wounded patients. Heal and evacuate at least 25.",275,25,45),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sanctuary","The Sanctuary","Shelter six refugee groups. Keep at least 80% alive until departure and survive the full 60 days.",275,6,60),
@@ -364,7 +390,13 @@ namespace RimRogue
             if(id is "hospital" or "sanctuary" or "exile") ExposeGuests();
             if(id is "usurper" or "totalwar" or "undying") ExposeWar();
             if(id is "eye" or "sun" or "silence") ExposeDisasters();
-            if(id is "sleeper" or "harbor") ExposeExpedition();
+            if(id is "sleeper" or "harbor" or "exodus" or "orbitalhome" or "gravrobber" or "leviathan" or "eater" or "blackbox") ExposeExpedition();
+            if(id is "leviathan" or "eater" or "blackbox") ExposeFleet();
+            if(Trial.Get(id) is Trial trial && trial.OdysseyWork && id!="gravrobber")
+            {
+                if(trial.Voyage)ExposeTravel();
+                else ExposeResources();
+            }
             Scribe_Values.Look(ref start,"accepted");
             Scribe_Values.Look(ref mapId,"map");
             Scribe_Values.Look(ref origin,"origin");

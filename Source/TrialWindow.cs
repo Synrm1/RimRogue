@@ -69,6 +69,34 @@ namespace RimRogue
             Widgets.EndScrollView();
         }
 
+        private const string MythicalWarning="This trial could derail your story and change the course of history.";
+
+        private void DrawUnknownTrial(Rect card,Trial t,double scale,Color tint)
+        {
+            var run=owner;
+            if(!trialBlocks.TryGetValue(t,out string block))trialBlocks[t]=block=run.TrialBlock(t);
+            float width=card.width-194;
+            RogueUI.Label(new Rect(15,card.y+6,width,26),"???   /   Mythical trial",tint);
+            RogueUI.Label(new Rect(15,card.y+34,width,card.height-70),MythicalWarning,RogueUI.Gold);
+            RogueUI.Label(new Rect(15,card.yMax-32,width,24),"Details revealed on acceptance.",RogueUI.Muted);
+            string message=MythicalWarning+"\n\nThe objective, deadline and permanent MP reward are hidden until you accept. Effects may begin immediately. Abandoning the trial may leave lasting consequences.";
+            TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),message);
+            var action=new Rect(card.xMax-168,card.center.y-18,156,36);
+            if(!RogueUI.Button(action,block==null ? "Accept the unknown" : "Unavailable",block==null,block==null,
+                block==null ? message : "You cannot accept this trial right now."))return;
+            var map=Find.CurrentMap;
+            int points=t.Raid && previewThreat>0 ? t.FirstRaidPoints(previewThreat,scale) : 0;
+            int reward=run.TrialReward(t);
+            var dialog=Dialog_MessageBox.CreateConfirmation("Accept a Mythical trial?\n\n"+message,()=>{
+                if(Find.CurrentMap!=map || run.TrialScale!=scale || run.TrialBlock(t)!=null || run.TrialReward(t)!=reward)
+                    Messages.Message("This offer changed. Review the trial board.",MessageTypeDefOf.RejectInput,false);
+                else run.AcceptTrial(t,points);
+                trialScroll=Vector2.zero;
+            });
+            dialog.forcePause=true;
+            Find.WindowStack.Add(dialog);
+        }
+
         private void DrawTrialCard(Rect card,Trial t)
         {
             var state=owner.Running(t.id);
@@ -77,6 +105,11 @@ namespace RimRogue
             var tier=t.TierAt(scale);
             var tint=tierColors[(int)tier];
             RogueUI.TrialFrame(card,tint,(int)tier);
+            if(!active && tier==TrialTier.Mythical)
+            {
+                DrawUnknownTrial(card,t,scale,tint);
+                return;
+            }
             float width=card.width-194;
             var title=new Rect(15,card.y+4,width,25);
             RogueUI.Label(title,t.title+"   ·   "+t.group+"   /   "+tier,tint);

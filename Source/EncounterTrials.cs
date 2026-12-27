@@ -7,9 +7,13 @@ namespace RimRogue
 {
     public sealed partial class RogueRun
     {
-        private static bool EncounterCombat(string id) => id is not ("hospital" or "eye" or "sun");
+        private static bool EncounterCombat(string id) => id is not ("hospital" or "eye" or "sun" or "exodus");
 
         internal static string EncounterNotice(string id) => (id switch {
+            "exodus" => "Reach orbit before the seventh day ends. The surface grows colder, but you can return for supplies.",
+            "eater" => "Destroy the three marked controllers. Infested regions attract escalating assaults.",
+            "blackbox" => "Each fragment causes another malfunction aboard your ship. Board the final wreck in vacuum gear.",
+            "leviathan" => "Each platform you destroy weakens the flagship. Hunter drones will pursue you until the reactor falls.",
             "sleeper" => "The protagonist falls unconscious immediately. Keep them fed at home. Return both artifacts with companions to trigger the final raid. Ending the trial wakes the protagonist.",
             "hospital" => "Five wounded patients arrive every seven days. Keep them here. Recovered patients leave automatically. Treat all six groups or hold the hospital until day 45.",
             "sanctuary" => "Refugees arrive every ten days and stay for nine. Keep them here and defend against pursuers on days 11, 31 and 51.",
@@ -23,20 +27,20 @@ namespace RimRogue
             "harbor" => "The fleet attacks after five days on a map and every two days thereafter. Clear the three marked camps by gravship, then board the orbital flagship. Bring fuel and vacuum protection.",
             _ => ""
         })+(id is "eye" or "sun" or "silence" ? "\nLeaving the settlement empty for 24 hours fails the trial." : "")+
-            (id=="harbor" ? "" : "\nProtect the original settlement. Losing it fails the trial.");
+            (id is "harbor" or "exodus" or "eater" or "leviathan" or "blackbox" ? "" : "\nProtect the original settlement. Losing it fails the trial.");
 
         // Developer mode only. Seed an offer, never bypass eligibility or grant a reward.
         internal void MythicalEncounterMenu()
         {
             if(!Prefs.DevMode || !Here)return;
-            var choices=Trial.All.Where(t=>t.Encounter).Select(t=>
+            var choices=Trial.All.Where(t=>t.Encounter && (t.group!=TrialGroup.Odyssey || ModsConfig.OdysseyActive)).Select((t,index)=>
             {
                 string reason=board.offers.Contains(t.id) ? "Already offered" : TrialRequirement(t,hero.Map);
-                return new FloatMenuOption(t.title+(reason==null ? "" : "  ·  "+reason),reason!=null ? null : ()=>
+                return new FloatMenuOption("Unknown encounter "+(index+1)+(reason==null ? "" : "  ·  Unavailable"),reason!=null ? null : ()=>
                 {
                     if(!Prefs.DevMode || !Here || board.offers.Contains(t.id) || TrialRequirement(t,hero.Map)!=null)return;
                     board.offers.Insert(0,t.id);
-                    Messages.Message(t.title+" added to the trial board.",MessageTypeDefOf.NeutralEvent,false);
+                    Messages.Message("A Mythical trial has been added to the board.",MessageTypeDefOf.NeutralEvent,false);
                 });
             }).ToList();
             Find.WindowStack.Add(new FloatMenu(choices));
@@ -48,6 +52,8 @@ namespace RimRogue
             if(t.id=="exile" && !ModsConfig.RoyaltyActive)return "Requires Royalty";
             if(t.id=="harbor" && !ModsConfig.OdysseyActive)return "Requires Odyssey";
             if(EncounterCombat(t.id) && !RaidsEnabled)return "Raids are disabled";
+            if(t.Fleet)return FleetRequirement(t,map);
+            if(t.id=="exodus")return ExodusRequirement(map);
             if(t.id is "eye" or "sun" or "silence" && HasCalamity)return "Another calamity is active";
             return t.id switch {
                 "hospital" or "sanctuary" or "exile" => GuestRequirement(t,map),
@@ -62,6 +68,8 @@ namespace RimRogue
             try
             {
                 bool ok=s.id switch {
+                    "exodus" => StartExodus(s,map),
+                    "leviathan" or "eater" or "blackbox" => StartFleet(s,map),
                     "hospital" or "sanctuary" or "exile" => StartGuests(s,map),
                     "usurper" or "totalwar" or "undying" => StartWar(s,map),
                     "eye" or "sun" or "silence" => StartDisaster(s,map),
@@ -71,7 +79,7 @@ namespace RimRogue
             }
             catch(Exception e){Log.Error("[Rim Rogue] Cannot begin "+s.id+": "+e);}
             EndEncounter(s);
-            Messages.Message("Could not start "+Trial.Get(s.id).title+". The offer remains available.",MessageTypeDefOf.RejectInput,false);
+            Messages.Message("Could not start this Mythical trial. The offer remains available.",MessageTypeDefOf.RejectInput,false);
             return false;
         }
 
@@ -82,12 +90,15 @@ namespace RimRogue
                 if(TrialTime(s)==0)FinishTrial(s,false,"time expired in flight");
                 return;
             }
-            if(map==null || (s.id!="harbor" && !map.IsPlayerHome))
+            bool mobile=t.Fleet || s.id=="exodus";
+            if(!mobile && (map==null || (s.id!="harbor" && !map.IsPlayerHome)))
             { FinishTrial(s,false,"settlement lost");return; }
             try
             {
                 switch(s.id)
                 {
+                    case "exodus":TickExodus(s,hero.MapHeld??map);break;
+                    case "leviathan":case "eater":case "blackbox":TickFleet(s);break;
                     case "hospital":case "sanctuary":case "exile":TickGuests(s,map);break;
                     case "usurper":case "totalwar":case "undying":TickWar(s,map);break;
                     case "eye":case "sun":case "silence":TickDisaster(s,map);break;
@@ -112,6 +123,8 @@ namespace RimRogue
             {
                 switch(s.id)
                 {
+                    case "exodus":EndExodus(s);break;
+                    case "leviathan":case "eater":case "blackbox":EndFleet(s);break;
                     case "hospital":case "sanctuary":case "exile":EndGuests(s);break;
                     case "usurper":case "totalwar":case "undying":EndWar(s);break;
                     case "eye":case "sun":case "silence":EndDisaster(s);break;
@@ -122,6 +135,8 @@ namespace RimRogue
         }
 
         private string EncounterDetail(TrialState s) => s.id switch {
+            "exodus" => ExodusDetail(s),
+            "leviathan" or "eater" or "blackbox" => FleetDetail(s),
             "hospital" or "sanctuary" or "exile" => GuestDetail(s),
             "usurper" or "totalwar" or "undying" => WarDetail(s),
             "eye" or "sun" or "silence" => DisasterDetail(s),

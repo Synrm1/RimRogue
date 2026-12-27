@@ -141,6 +141,7 @@ namespace RimRogue
             foreach(var active in previousBoard.active)
             {
                 if(Trial.Get(active.id)?.Encounter==true) EndEncounter(active);
+                else if(Trial.Get(active.id) is Trial t && t.OdysseyWork) EndOdyssey(t,active);
                 else EndConditions(active);
             }
             if(restorePowers) ApplyUpgrades(dead,wallet,true);
@@ -160,6 +161,7 @@ namespace RimRogue
             {
                 DrawPinnedTrials();
                 DrawDisaster();
+                DrawInfestation();
             }
         }
 

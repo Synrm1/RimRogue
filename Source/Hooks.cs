@@ -25,6 +25,13 @@ namespace RimRogue
             }
             Watch(typeof(MapTemperature),"get_OutdoorTemp",nameof(ParadiseTemperature));
             ObserveTrials(Watch);
+            if(ModsConfig.OdysseyActive)
+            {
+                InstallOdysseyResources(h);
+                InstallOdysseyTravel(h);
+                InstallExodus(h);
+                InstallFleet(h);
+            }
             InstallDisasters(h);
             Watch(typeof(PawnGenerator),"GenerateInitialHediffs",null,nameof(StartingHealth));
             Watch(typeof(Pawn_RecordsTracker),"AddTo",nameof(Added));
