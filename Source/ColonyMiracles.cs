@@ -25,6 +25,7 @@ namespace RimRogue
 
     public sealed partial class RogueRun
     {
+        internal const int GoldenAgeDays=60;
         private int goldenAgeUntil;
         private static string DaysRemaining(int ticks) => Math.Max(1,(int)Math.Ceiling(ticks/(double)Day))+"d remaining";
 
@@ -53,10 +54,56 @@ namespace RimRogue
             return changed;
         }
 
+        private bool VoidDescent(Map map)
+        {
+            // Repricing a drawback in the shop does not make it a blessing.
+            var pool=AnomalyOptions().Where(o=>o.defaultCost>0 && !Filters.Blocked(o.def)).ToList();
+            bool changed=false;
+            foreach(var pawn in Colonists())
+            {
+                if(pawn==hero || pawn.MapHeld!=map)continue;
+                pool.Shuffle();
+                foreach(var option in pool)
+                {
+                    if(!TryVoidBlessing(pawn,option))continue;
+                    changed=true;
+                    break;
+                }
+            }
+            return changed;
+        }
+
+        private static bool TryVoidBlessing(Pawn pawn,Option option)
+        {
+            switch(option.def)
+            {
+                case AbilityDef ability:
+                    if(pawn.abilities==null || pawn.abilities.GetAbility(ability,true)!=null)return false;
+                    pawn.abilities.GainAbility(ability);
+                    return pawn.abilities.GetAbility(ability,true)!=null;
+                case HediffDef touch:
+                    if(pawn.health==null || pawn.health.hediffSet.HasHediff(touch) || pawn.abilities==null ||
+                        pawn.abilities.AllAbilitiesForReading.Any(a=>a.def.defName=="VoidTerror"))return false;
+                    pawn.health.AddHediff(touch);
+                    return pawn.health.hediffSet.HasHediff(touch);
+                case TraitDef def:
+                    var traits=pawn.story?.traits;
+                    if(traits==null || traits.allTraits.Any(t=>t.def==def || t.def.ConflictsWith(def) ||
+                        def.ConflictsWith(t.def)))return false;
+                    var trait=new Trait(def,int.Parse(option.key.Split('/')[2]));
+                    traits.GainTrait(trait,true);
+                    if(!traits.allTraits.Contains(trait))return false;
+                    if(!trait.Suppressed)return true;
+                    traits.RemoveTrait(trait);
+                    return false;
+                default:return false;
+            }
+        }
+
         private bool BeginGoldenAge()
         {
             if(!Colonists().Any())return false;
-            goldenAgeUntil=Now+15*Day;
+            goldenAgeUntil=Now+GoldenAgeDays*Day;
             ApplyGoldenAge();
             return true;
         }

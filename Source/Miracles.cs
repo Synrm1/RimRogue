@@ -12,7 +12,8 @@ namespace RimRogue
     {
         DivineIntervention, SecondChance, PerfectRestoration, EternalYouth, RewriteReality, Genesis,
         CollectiveEnlightenment, Awakening, BountifulHarvest, DivineInspiration, GoldenAge,
-        AbsoluteLoyalty, Paradise, UniversalPeace, MachineAscension, DivineRevelation, CelestialVoyage
+        AbsoluteLoyalty, Paradise, UniversalPeace, MachineAscension, DivineRevelation, CelestialVoyage,
+        VoidDescent
     }
 
     public sealed partial class RogueRun
@@ -35,6 +36,7 @@ namespace RimRogue
 
         internal static int MiracleCost(Miracle power) => power switch
         {
+            Miracle.VoidDescent => 5,
             Miracle.Genesis or Miracle.GoldenAge or Miracle.Paradise or Miracle.UniversalPeace => 3,
             Miracle.CollectiveEnlightenment or Miracle.Awakening or Miracle.DivineInspiration or
             Miracle.AbsoluteLoyalty or Miracle.MachineAscension or Miracle.DivineRevelation => 2,
@@ -46,13 +48,14 @@ namespace RimRogue
             Miracle.Awakening when !ModsConfig.RoyaltyActive => "Royalty",
             Miracle.MachineAscension when !ModsConfig.BiotechActive => "Biotech",
             Miracle.DivineRevelation when !ModsConfig.IdeologyActive => "Ideology",
+            Miracle.VoidDescent when !ModsConfig.AnomalyActive => "Anomaly",
             Miracle.CelestialVoyage when !ModsConfig.OdysseyActive => "Odyssey",
             _ => null
         };
 
         private static bool LocalMiracle(Miracle power) => power is Miracle.DivineIntervention or
             Miracle.RewriteReality or Miracle.Genesis or Miracle.Awakening or Miracle.BountifulHarvest or
-            Miracle.Paradise or Miracle.MachineAscension or Miracle.CelestialVoyage;
+            Miracle.Paradise or Miracle.MachineAscension or Miracle.CelestialVoyage or Miracle.VoidDescent;
 
         internal string MiracleBlock(Miracle power)
         {
@@ -87,6 +90,7 @@ namespace RimRogue
                 case Miracle.Genesis: changed=EnrichSoil(map);break;
                 case Miracle.CollectiveEnlightenment: changed=EnlightenCompanions();break;
                 case Miracle.Awakening: changed=AwakenCompanions(map);break;
+                case Miracle.VoidDescent: changed=VoidDescent(map);break;
                 case Miracle.BountifulHarvest: changed=GrowCrops(map);break;
                 case Miracle.DivineInspiration: changed=InspireColony();break;
                 case Miracle.GoldenAge: changed=BeginGoldenAge();break;

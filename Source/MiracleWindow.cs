@@ -66,10 +66,11 @@ namespace RimRogue
             Row(Miracle.RewriteReality,"Rewrite Reality","End negative conditions affecting this map. Active sources can cause them again.");
             Row(Miracle.CollectiveEnlightenment,"Collective Enlightenment","All colonists except the protagonist gain 2 levels in each enabled skill, up to 20.");
             Row(Miracle.Awakening,"Awakening","Every companion on this map gains 1 psylink level, up to their cap. The protagonist is excluded.");
+            Row(Miracle.VoidDescent,"Void Descent","Each companion on this map gains a random Anomaly blessing. The protagonist is excluded.");
             Row(Miracle.Genesis,"Genesis","Turn all exposed natural soil on this map into rich soil.");
             Row(Miracle.BountifulHarvest,"Bountiful Harvest","Fully grow all planted crops on this map.");
             Row(Miracle.DivineInspiration,"Divine Inspiration","Give each eligible colonist a random inspiration suited to their skills.");
-            Row(Miracle.GoldenAge,"Golden Age","All colonists gain +50% global work speed and +20 mood for 15 days.");
+            Row(Miracle.GoldenAge,"Golden Age","All colonists gain +50% global work speed and +20 mood for "+RogueRun.GoldenAgeDays+" days.");
             Row(Miracle.AbsoluteLoyalty,"Absolute Loyalty","Recruit all eligible prisoners across the colony.");
             Row(Miracle.Paradise,"Paradise","Keep the outdoor temperature on this map at 21°C for 60 days.");
             Row(Miracle.UniversalPeace,"Universal Peace","Restore relations to at least neutral with every faction open to peace.");

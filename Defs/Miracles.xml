@@ -9,7 +9,7 @@
     <initialSeverity>1</initialSeverity>
     <comps>
       <li Class="HediffCompProperties_Disappears">
-        <disappearsAfterTicks>900000</disappearsAfterTicks>
+        <disappearsAfterTicks>3600000</disappearsAfterTicks>
       </li>
     </comps>
     <stages><li><statFactors><WorkSpeedGlobal>1.5</WorkSpeedGlobal></statFactors></li></stages>

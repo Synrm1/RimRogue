@@ -784,7 +784,7 @@ For example, with a +25% challenge, earning 200 permanent MP in the first 30 day
 
 Every prestige permanently increases your maximum by **1 Miracle Point**, plus **1 more for each full 10,000 Max Points sacrificed** in that prestige. The 500 Max Points you keep do not count. Sacrificing 9,999 earns 1 Miracle Point, 10,000 earns 2, and 20,000 earns 3. Leftover amounts do not carry into the next prestige.
 
-The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Miracle** to see your available and maximum Miracle Points. They refill when you start a new life, including forced reincarnation. Loading a save keeps your current balance. Confirm a miracle to use it. If there are no valid targets, you keep your points. Of the 17 miracles, 13 work with the base game. The other four appear when their expansions are enabled. Golden Age and Paradise show the time remaining and cannot be stacked.
+The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Miracle** to see your available and maximum Miracle Points. They refill when you start a new life, including forced reincarnation. Loading a save keeps your current balance. Confirm a miracle to use it. If there are no valid targets, you keep your points. Of the 18 miracles, 13 work with the base game. The other five appear when their expansions are enabled. Golden Age and Paradise show the time remaining and cannot be stacked.
 
 | Miracle | Cost | Effect |
 | --- | --- | --- |
@@ -795,10 +795,11 @@ The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Mira
 | Rewrite Reality | 1 Miracle Point | Ends harmful conditions affecting the current map. Regional effects can end on other maps too. An ongoing source can create a new condition. |
 | Collective Enlightenment | 2 Miracle Points | Gives every free colonist except the protagonist two levels in each enabled skill, up to 20. Passions stay unchanged. |
 | Awakening | 2 Miracle Points | Requires Royalty. Gives each companion on the map you are viewing a first psylink or one more level up to their cap. The protagonist is excluded. |
+| Void Descent | 5 Miracle Points | Requires Anomaly. Each free companion on the viewed map independently gains one random beneficial Anomaly trait, Void touched or a creepjoiner ability, including compatible modded abilities. Skips the protagonist, guests, prisoners, drawbacks, excluded powers and duplicate blessings. |
 | Genesis | 3 Miracle Points | Changes exposed natural soil on the current map to rich soil. Floors, water, sand and rock stay intact. |
 | Bountiful Harvest | 1 Miracle Point | Fully grows planted crops on the current map. Colonists still need to harvest them. |
 | Divine Inspiration | 2 Miracle Points | Gives each eligible colonist a random inspiration using RimWorld’s selection rules. Existing inspirations stay in place. |
-| Golden Age | 3 Miracle Points | Grants +50% global work speed and +20 mood across the colony for 15 days. New recruits share the remaining time. |
+| Golden Age | 3 Miracle Points | Grants +50% global work speed and +20 mood across the colony for 60 days. New recruits share the remaining time. |
 | Absolute Loyalty | 2 Miracle Points | Recruits eligible prisoners across the colony, including caravans. Unwavering prisoners and wild people who require taming are excluded. |
 | Paradise | 3 Miracle Points | Holds the outdoor temperature on the current map at 21°C for 60 days. Indoor heating and cooling still work. |
 | Universal Peace | 3 Miracle Points | Raises negative goodwill to at least neutral with each faction that can reach it. Permanent enemies, factions blocked by a goodwill cap and friendly relations are unchanged. |
