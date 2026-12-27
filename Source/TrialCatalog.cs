@@ -51,6 +51,7 @@ namespace RimRogue
             "designer" or "heavymech" or "brotherhood" or "darkscience";
         internal bool Workshop => id is "wararms" or "powersuit" or "bionics" or "treasure" or "brew" or "golden" or "masterall";
         internal bool Raid => rule==TrialRule.Raid;
+        internal bool StandardRaid => Raid && !SpecialistRaid && id is not ("breach" or "livingdead" or "nightterror" or "scrap");
         internal bool Encounter => rule==TrialRule.Encounter;
         internal bool Calamity => group==TrialGroup.Calamity || id is "longwinter" or "blackout" or
             "nightterror" or "horsemen" or "bastion" or "heavenswrath";

@@ -128,7 +128,11 @@ namespace RimRogue
             if(t.Encounter) return EncounterRequirement(t,map);
             if(t.Calamity && board.active.Any(s=>s.id is "eye" or "sun" or "silence"))return "Another disaster is active";
             if(t.Raid && !RaidsEnabled)return "Raids are disabled";
-            if(t.Raid && t.id!="breach" && !CanRaid(map))return "A raid cannot start here right now";
+            if(t.StandardRaid)
+            {
+                if(!CanStartStandardRaid(t,map))return "No eligible raid at this strength and location";
+            }
+            else if(t.Raid && t.id!="breach" && !CanRaid(map))return "A raid cannot start here right now";
             if(t.Calamity && ConditionRequirement(t,map) is string conflict)return conflict;
             if(t.SpecialistRaid && SpecialistRequirement(t,map) is string problem)return problem;
             if(t.Milestone)return MilestoneRequirement(t,map);

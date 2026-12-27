@@ -23,7 +23,14 @@ namespace RimRogue
                 return TrialOutbreak(map,true);
             }
             if(!t.Raid)return true;
-            if(!LaunchTrialRaid(map,state))return false;
+            var result=LaunchWave(map,state);
+            if(result==WaveResult.Rejected && t.StandardRaid)
+            {
+                // Keep the accepted terms. TrackRaids retries this same wave, including after a reload.
+                state.nextWave=Now+GenDate.TicksPerHour;
+                return true;
+            }
+            if(result!=WaveResult.Started)return false;
             // A second camp or army may need a different entry cell. Don't lose track
             // of an existing force if a later one needs to retry on the next poll.
             if(t.Simultaneous)
