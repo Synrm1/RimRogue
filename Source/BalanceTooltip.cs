@@ -22,7 +22,8 @@ namespace RimRogue
             int cap=MP;
             if(!planning && Running("pricepower")!=null)return text+"\n\nThe Price of Power   ·   Daily RP recovery suspended";
             decimal daily=DailyRP(cap);
-            text+="\n\nDaily recovery   "+daily.ToString("0.#####")+" RP  ("+RecoveryPercent(wallet.prestigeMP,LongRoad)+")";
+            text+="\n\nDaily recovery   "+daily.ToString("0.#####")+" RP  ("+CurrentRecoveryRate.ToString("0.####")+"%)";
+            if(Running("usurper")!=null) text+="\nThe Usurper   ·   Half of daily recovery siphoned";
             if(LongRoad) text+="\nThe Long Road   ·   Half recovery rate";
             if(planning)return text+"\nStarting RP   "+cap.ToString("N0");
             if(cap<=0)return text+"\nEarn permanent MP to unlock RP recovery.";

@@ -37,10 +37,13 @@ namespace RimRogue
 
             var slots=new Rect(0,area.y,area.width*.5f,34);
             RogueUI.Label(slots,"Quest slots   "+active.Count+" / "+owner.QuestSlots,RogueUI.Cyan);
+            if(Prefs.DevMode)slots.width-=70;
             TooltipHandler.TipRegion(slots,RogueRun.StartingQuestSlots+" starting slots  ·  +"+(owner.QuestSlots-RogueRun.StartingQuestSlots)+" from endings\n"+
                 "Up to "+owner.TrialOfferLimit+" offers per refresh. Each extra slot adds one offer.\n"+
                 "Each required story ending adds one permanent quest slot on its first win. Royal Ascent branches share a slot.");
             string when=owner.TrialDays+" day"+(owner.TrialDays==1?"":"s");
+            if(Prefs.DevMode && RogueUI.Button(new Rect(area.width/2-66,area.y,132,32),"Mythical trials"))
+                owner.MythicalEncounterMenu();
             RogueUI.Label(new Rect(slots.xMax,area.y,area.width-slots.width,34),"Refresh in "+when,RogueUI.Muted,GameFont.Small,TextAnchor.MiddleRight);
 
             var body=new Rect(0,area.y+38,area.width,area.height-38);
@@ -113,6 +116,7 @@ namespace RimRogue
             RogueUI.Label(new Rect(15,card.yMax-34,width,24),detail.Truncate(width),RogueUI.Cyan);
             string impact=tier+"   ·   "+Trial.Impact(tier);
             string tip=impact+"\n\n"+objective+"\n"+detail+(extra!=null ? "\n"+extra : "");
+            if(t.Encounter)tip+="\n\n"+RogueRun.EncounterNotice(t.id);
             if(t.Raid && (active || points>0))tip+="\n"+RogueRun.WavePlan(t,state?.raidPoints ?? points);
             TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),tip);
             int mp=owner.TrialReward(t);
@@ -134,6 +138,7 @@ namespace RimRogue
                 string text=active ? "Abandon "+t.title+"? You will lose your progress on this trial and receive no reward." :
                     t.title+"   ·   "+days+" days\n"+impact+"\n\n"+objective+"\n\n"+wealth+"\nReward   +"+mp+" permanent MP. "+
                     "Lowering the threat scale fails this trial. Unfinished trials expire at reincarnation.";
+                if(!active && t.Encounter)text+="\n\n"+RogueRun.EncounterNotice(t.id);
                 if(!active && t.Raid)
                 {
                     text+="\n\n"+RogueRun.WavePlan(t,points)+"\nAbandoning the trial leaves attackers on the map. Dismissing them with Divine Intervention forfeits this reward.";

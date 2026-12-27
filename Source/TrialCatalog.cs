@@ -8,7 +8,7 @@ namespace RimRogue
 {
     internal enum TrialGroup { Combat, Production, Colony, Restriction, Calamity, Ordeal, Community, Exploration, Biotech, Ideology, Royalty, Anomaly, Odyssey }
     internal enum TrialTier { Common, Uncommon, Rare, Epic, Legendary, Mythical }
-    internal enum TrialRule { Raid, Quantity, Hold, Survive, Deadline }
+    internal enum TrialRule { Raid, Quantity, Hold, Survive, Deadline, Encounter }
 
     // Use the wealth portion of the storyteller calculation for stable offers.
     // Difficulty, adaptation and the incident roll belong to raids only.
@@ -52,6 +52,7 @@ namespace RimRogue
         internal bool Workshop => id is "wararms" or "powersuit" or "bionics" or "treasure" or "brew" or "golden" or "masterall";
         internal bool Raid => rule==TrialRule.Raid;
         internal bool StandardRaid => Raid && !SpecialistRaid && id is not ("breach" or "livingdead" or "nightterror" or "scrap");
+        internal bool Encounter => rule==TrialRule.Encounter;
         internal bool Calamity => group==TrialGroup.Calamity || id is "longwinter" or "blackout" or
             "nightterror" or "horsemen" or "bastion" or "heavenswrath";
         internal bool Simultaneous => id is "siegebattery" or "ragnarok";
@@ -152,9 +153,20 @@ namespace RimRogue
             this.baseMP=baseMP;
             this.days=days;
             survival=target==0 || id is "last" or "wrath" or "rebellion" or "nightterror" or "pandora" or
-                "pricepower" or "bastion" or "heavenswrath";
+                "pricepower" or "bastion" or "heavenswrath" or "sanctuary" or "silence";
         }
         internal static readonly Trial[] All=new Trial[]{
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sleeper","While the God Sleeps","Recover two artifacts from guarded camps and defend the sleeping protagonist during the awakening.",325,3,45),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"hospital","The Last Hospital","Receive 30 wounded patients. Heal and evacuate at least 25.",275,25,45),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sanctuary","The Sanctuary","Shelter six refugee groups. Keep at least 80% alive until departure and survive the full 60 days.",275,6,60),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"usurper","The Usurper","Destroy a rival settlement and defeat your double. The rival siphons half your daily RP recovery.",350,1,45),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"totalwar","Total War","Destroy three forward bases to stop a coordinated invasion by hostile factions.",325,3,30),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"undying","The Undying Army","Defeat six waves. Slain enemies return stronger in the next wave. Spare or capture them to break the cycle.",300,6,30),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"eye","The Eye of the Storm","Survive 30 days inside a shrinking safe zone. Every five days the storm closes in.",325,0,30),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sun","The Death of the Sun","Survive 60 days without sunlight as temperatures fall by up to 60°C.",300,0,60),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"silence","The Age of Silence","Survive 45 days and repel four raids without electricity, powered implants or colony mechanoids.",300,4,45),
+            new Trial(TrialGroup.Royalty,TrialRule.Encounter,TrialTier.Mythical,"exile","The Crown in Exile","Protect a deposed noble and three retainers. Survive two attacks and escort all four to extraction.",300,4,30),
+            new Trial(TrialGroup.Odyssey,TrialRule.Encounter,TrialTier.Mythical,"harbor","No Safe Harbor","Land at three marked camps, recover their navigation fragments and destroy the hunter flagship’s tracking core in orbit.",350,4,45),
             new Trial(TrialGroup.Combat,TrialRule.Raid,TrialTier.Rare,"shieldwall","Shield Wall","Defeat heavily armored melee raiders equipped with shield belts.",35,1,10),
             new Trial(TrialGroup.Combat,TrialRule.Raid,TrialTier.Rare,"demolition","Demolition Crew","Defeat a squad armed with explosives and grenades.",40,1,10),
             new Trial(TrialGroup.Combat,TrialRule.Raid,TrialTier.Epic,"blackout","The Blackout","Defeat an industrial raid during a solar flare.",65,1,10),
@@ -329,7 +341,7 @@ namespace RimRogue
         }
     }
 
-    internal sealed class TrialState : IExposable
+    internal sealed partial class TrialState : IExposable
     {
         internal int start, mapId, origin, wave, nextWave, holdSince=-1, goal=-1, duration;
         internal double scale;
@@ -349,6 +361,10 @@ namespace RimRogue
         public void ExposeData()
         {
             Scribe_Values.Look(ref id,"active");
+            if(id is "hospital" or "sanctuary" or "exile") ExposeGuests();
+            if(id is "usurper" or "totalwar" or "undying") ExposeWar();
+            if(id is "eye" or "sun" or "silence") ExposeDisasters();
+            if(id is "sleeper" or "harbor") ExposeExpedition();
             Scribe_Values.Look(ref start,"accepted");
             Scribe_Values.Look(ref mapId,"map");
             Scribe_Values.Look(ref origin,"origin");

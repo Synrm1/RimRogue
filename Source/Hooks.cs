@@ -25,8 +25,10 @@ namespace RimRogue
             }
             Watch(typeof(MapTemperature),"get_OutdoorTemp",nameof(ParadiseTemperature));
             ObserveTrials(Watch);
+            InstallDisasters(h);
             Watch(typeof(PawnGenerator),"GenerateInitialHediffs",null,nameof(StartingHealth));
             Watch(typeof(Pawn_RecordsTracker),"AddTo",nameof(Added));
+            ObserveStoredResearch(h);
             Watch(typeof(SkillRecord),"Learn",nameof(SkillChanged),nameof(BeforeSkillChange));
             Watch(typeof(SkillRecord),"set_Level",nameof(SkillChanged),nameof(BeforeSkillChange));
             Watch(typeof(SkillRecord),"EnsureMinLevelWithMargin",nameof(SkillChanged),nameof(BeforeSkillChange));
@@ -125,6 +127,37 @@ namespace RimRogue
                 HealthUtility.AddStartingHediffs(__0, required);
             return false;
         }
+        internal static bool CanBankResearch { get; private set; }
+
+        private static void ObserveStoredResearch(Harmony harmony)
+        {
+            if(!ModsConfig.IsActive("Leoltron.StoredResearch"))return;
+            try
+            {
+                var component=AccessTools.TypeByName("Leoltron.StoredResearch.StoredResearchWorldComponent");
+                var store=component?.GetMethod("CalculateAndStoreResearch",
+                    new[]{typeof(float),typeof(Building_ResearchBench),typeof(Pawn)});
+                if(store?.ReturnType!=typeof(float))
+                {
+                    Log.Warning("[Rim Rogue] Unrecognized Stored Research version. Only project research will count for Scholarly Pursuits.");
+                    return;
+                }
+                harmony.Patch(store,postfix:new HarmonyMethod(typeof(Hooks),nameof(ResearchBanked)));
+                CanBankResearch=true;
+            }
+            catch(Exception e)
+            {
+                Log.Warning("[Rim Rogue] Could not track Stored Research for Scholarly Pursuits. "+e);
+            }
+        }
+
+        // With no project selected the bench skips ResearchPointsResearched.
+        // Its return value includes storage efficiency. Spending or moving the bank skips this method.
+        private static void ResearchBanked(Pawn __2,float __result)
+        {
+            if(__2?.IsFreeColonist==true)RogueRun.Live?.TrialCount("science",__result);
+        }
+
         static void Added(RecordDef __0, float __1, Pawn ___pawn)
         {
             if(__0==RecordDefOf.DamageDealt && __1>0) RogueRun.Live?.CheckCombat(___pawn);
@@ -171,6 +204,7 @@ namespace RimRogue
                 r.LegacyKill(__instance,__0);
                 if(__state.companion)r.CompanionDied(__instance);
                 r.DeathDuringTrial(__instance,__0,__state.loss);
+                r.UndyingCasualty(__instance,__state.loss);
             }
             if (__instance == r.Hero)
             {
