@@ -22,6 +22,7 @@ namespace RimRogue
         {
             if(DebugOfferBlock(trial)!=null)return false;
             if(board.next<=Now)EnsureTrials();
+            if(board.purchasedOffers.Contains(trial.id))return true;
             board.offers.Remove(trial.id);
             board.offers.Insert(0,trial.id);
             return true;

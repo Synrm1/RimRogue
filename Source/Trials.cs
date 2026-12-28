@@ -18,6 +18,7 @@ namespace RimRogue
         internal int ActiveCount => board.active.Count;
         internal IEnumerable<Trial> ActiveTrials => board.active.Select(a=>Trial.Get(a.id));
         internal IEnumerable<Trial> TrialOffers => board.offers.Select(Trial.Get).Where(t=>t!=null);
+        internal IEnumerable<Trial> PurchasedOffers => board.purchasedOffers.Select(Trial.Get).Where(t=>t!=null);
         internal TrialState Running(string id)
         {
             foreach(var state in board.active) if(state.id==id) return state;
@@ -239,7 +240,7 @@ namespace RimRogue
             double scale=TrialScale;
             float development=Math.Min(1f,(float)scale+People.Count/30f+
                 (Tech("MicroelectronicsBasics")?.15f:0)+(Tech("Fabrication")?.2f:0));
-            var pool=Trial.All.Where(t=>!board.offers.Contains(t.id) && EligibleTrial(t,map)).ToList();
+            var pool=Trial.All.Where(t=>!board.offers.Contains(t.id) && !board.purchasedOffers.Contains(t.id) && EligibleTrial(t,map)).ToList();
             void Pick(Func<Trial,bool> fits)
             {
                 var candidates=pool.Where(fits).ToList();
@@ -271,7 +272,7 @@ namespace RimRogue
         internal string TrialBlock(Trial t)
         {
             if(GravshipInFlight)return "Wait for landing";
-            if(t==null || !board.offers.Contains(t.id) || Now>=board.next) return "Offer expired";
+            if(t==null || (!board.purchasedOffers.Contains(t.id) && (!board.offers.Contains(t.id) || Now>=board.next))) return "Offer expired";
             int locked=LockedQuestSlots;
             if(ActiveCount+locked>=QuestSlots) return locked>0 ? "Slot opens in "+TrialClock(FirstUnlock) : "Slots full";
             if(!Here || !hero.Map.IsPlayerHome) return "Return home";
@@ -325,6 +326,7 @@ namespace RimRogue
             bool wasSuppressed=SuspendsPowers;
             board.active.Add(trials);
             board.offers.Remove(t.id);
+            board.purchasedOffers.Remove(t.id);
             if(!wasSuppressed && SuspendsPowers) SuspendAnomaly();
             Messages.Message("Rogue Trial accepted  ·  "+t.title,MessageTypeDefOf.NeutralEvent,false);
             CheckTrial(trials);

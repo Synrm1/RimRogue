@@ -367,6 +367,7 @@ namespace RimRogue
         internal int next;
         internal int flightStart=-1, flightFrom=-1;
         internal List<string> offers=new List<string>();
+        internal List<string> purchasedOffers=new List<string>();
         internal Dictionary<string,int> cooldowns=new Dictionary<string,int>();
         internal List<TrialForfeit> forfeits=new List<TrialForfeit>();
         internal List<TrialState> active=new List<TrialState>();
@@ -378,14 +379,17 @@ namespace RimRogue
             Scribe_Values.Look(ref flightStart,"gravshipDepartureTick",-1);
             Scribe_Values.Look(ref flightFrom,"gravshipDepartureMap",-1);
             Scribe_Collections.Look(ref offers,"offers",LookMode.Value);
+            Scribe_Collections.Look(ref purchasedOffers,"purchasedOffers",LookMode.Value);
             Scribe_Collections.Look(ref cooldowns,"cooldowns",LookMode.Value,LookMode.Value);
             Scribe_Collections.Look(ref forfeits,"forfeitLocks",LookMode.Deep);
             Scribe_Collections.Look(ref active,"acceptedTrials",LookMode.Deep);
             if(Scribe.mode!=LoadSaveMode.PostLoadInit) return;
             active??=new List<TrialState>();
             active.RemoveAll(a=>a==null || Trial.Get(a.id)==null);
+            purchasedOffers??=new List<string>();
+            purchasedOffers.RemoveAll(id=>Trial.Get(id)==null || active.Any(a=>a.id==id));
             offers??=new List<string>();
-            offers.RemoveAll(id=>Trial.Get(id)==null || active.Any(a=>a.id==id));
+            offers.RemoveAll(id=>Trial.Get(id)==null || active.Any(a=>a.id==id) || purchasedOffers.Contains(id));
             cooldowns??=new Dictionary<string,int>();
             forfeits??=new List<TrialForfeit>();
             forfeits.RemoveAll(f=>f==null);

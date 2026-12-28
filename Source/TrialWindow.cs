@@ -23,6 +23,7 @@ namespace RimRogue
         private void DrawTrials(Rect area)
         {
             var active=owner.ActiveTrials.ToList();
+            var paid=owner.PurchasedOffers.ToList();
             var choices=owner.TrialOffers.ToList();
             double scale=owner.TrialScale;
             int locked=owner.LockedQuestSlots;
@@ -31,7 +32,7 @@ namespace RimRogue
             {
                 previousScale=scale;
                 previewMap=Find.CurrentMap;
-                previewThreat=choices.Any(t=>t.Raid) ? owner.TrialThreat() : 0;
+                previewThreat=choices.Concat(paid).Any(t=>t.Raid) ? owner.TrialThreat() : 0;
                 availabilityRun=owner;
                 availabilityTick=Find.TickManager.TicksGame/60;
                 previousActive=active.Count;
@@ -39,7 +40,7 @@ namespace RimRogue
                 trialBlocks.Clear();
             }
 
-            var slots=new Rect(0,area.y,area.width*.5f,34);
+            var slots=new Rect(0,area.y,(area.width-144)*.55f,34);
             string usage=locked==0 ? active.Count+" / "+owner.QuestSlots :
                 Math.Max(0,owner.QuestSlots-active.Count-locked)+" free of "+owner.QuestSlots;
             RogueUI.Label(slots,"Quest slots   "+usage,RogueUI.Cyan);
@@ -47,7 +48,14 @@ namespace RimRogue
                 "Up to "+owner.TrialOfferLimit+" offers per refresh. Each extra slot adds one offer.\n"+
                 "Each required story ending adds one permanent quest slot on its first win. Royal Ascent branches share a slot.");
             string when=owner.TrialDays+" day"+(owner.TrialDays==1?"":"s");
-            RogueUI.Label(new Rect(slots.xMax,area.y,area.width-slots.width,34),"Refresh in "+when,RogueUI.Muted,GameFont.Small,TextAnchor.MiddleRight);
+            RogueUI.Label(new Rect(slots.xMax,area.y,area.width-slots.width-148,34),"Refresh in "+when,RogueUI.Muted,GameFont.Small,TextAnchor.MiddleRight);
+            string shopBlock=owner.TrialShopBlock();
+            if(RogueUI.Button(new Rect(area.width-136,area.y,136,34),"Buy trial offer",shopBlock==null,
+                hint:shopBlock ?? "Spend RP for an extra random offer of a chosen rarity. Free offers refresh as usual."))
+                Find.WindowStack.Add(new TrialShop(owner,trial=>{
+                    availabilityTick=-1;
+                    focusTrial=trial;
+                }));
 
             float header=38;
             if(locked>0)
@@ -59,12 +67,17 @@ namespace RimRogue
             }
             var body=new Rect(0,area.y+header,area.width,area.height-header);
             float height=body.width<740 ? 166 : 132;
-            float total=(active.Count+choices.Count)*height+(active.Count>0?30:0)+30+(choices.Count==0?48:0);
+            float total=(active.Count+paid.Count+choices.Count)*height+(active.Count>0?30:0)+(paid.Count>0?30:0)+30+(choices.Count==0?48:0);
             var view=new Rect(0,0,body.width-18,Math.Max(body.height,total));
             if(focusTrial!=null)
             {
                 int row=active.IndexOf(focusTrial);
-                float top=row>=0 ? row*height : (active.Count>0 ? 30+active.Count*height : 0);
+                float top=row>=0 ? 30+row*height : (active.Count>0 ? 30+active.Count*height : 0);
+                if(row<0 && paid.Count>0)
+                {
+                    int bought=paid.IndexOf(focusTrial);
+                    top+=bought<0 ? 30+paid.Count*height : bought*height;
+                }
                 trialScroll=new Vector2(0,Math.Min(top,view.height-body.height));
                 focusTrial=null;
             }
@@ -81,9 +94,10 @@ namespace RimRogue
                 }
             }
             if(active.Count>0) SectionRows("IN PROGRESS",active);
+            if(paid.Count>0) SectionRows("PURCHASED   ·   Kept until accepted or this life ends",paid);
             SectionRows("AVAILABLE   ·   Colony wealth   +"+TrialWealth.Bonus(scale)+"% permanent MP",choices);
             if(choices.Count==0)
-                RogueUI.Label(new Rect(10,y,view.width-20,44),"No offers left. New trials arrive every 5 days. Active trials continue.",RogueUI.Muted);
+                RogueUI.Label(new Rect(10,y,view.width-20,44),"No free offers left. New trials arrive every 5 days. Active trials continue.",RogueUI.Muted);
             Widgets.EndScrollView();
         }
 

@@ -244,6 +244,21 @@ Browse **207 standard trials**, [**27 Mythical encounters**](#mythical-encounter
 
 The **time limit** starts at acceptance. Only new progress counts. When an objective calls for consecutive days, finish that stretch within the time limit. For example, at its starting difficulty A Place Called Home gives you 35 days to maintain high mood for 5 days in a row.
 
+#### Buying trial offers
+
+Open **Quests → Rogue Trials → Buy trial offer** on the protagonist’s home map and choose a rarity. You get one random eligible offer at your colony’s current wealth. It stays in **Purchased** until you accept it or this life ends. Free offers and their refresh timer stay unchanged.
+
+| Rarity | Flat cost |
+| --- | ---: |
+| Common | 25 RP |
+| Uncommon | 50 RP |
+| Rare | 100 RP |
+| Epic | 200 RP |
+| Legendary | 400 RP |
+| Mythical | 800 RP |
+
+Shop restrictions apply. Active trials, existing offers and trials on cooldown are excluded. If no eligible trial remains at that rarity, you keep your RP. Acceptance uses a quest slot and starts the deadline. As with free offers, requirements and permanent MP rewards scale with wealth until acceptance. Mythical details stay hidden until then.
+
 #### Forfeiture penalties
 
 Abandoning a trial locks its slot for the duration below. The confirmation shows the exact RP loss based on the trial’s rarity at acceptance and your maximum RP when you abandon it. The game rounds to the nearest whole RP, rounds halves up and stops at zero.
