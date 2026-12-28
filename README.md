@@ -271,6 +271,12 @@ Active trials keep their progress, pins, deadlines, difficulty and permanent MP 
 - **Prosperity** — Wealth is measured across all home maps. Moving the same cargo between homes does not count as growth.
 - **Sky Nomad** counts each distinct landing biome once. **The Great Migration** still requires abandoning the original settlement and establishing a new home at least 100 tiles away. **Wanderlust** counts caravan travel only.
 
+#### Vanilla Gravship Expanded
+
+Rim Rogue detects Chapter 1 and Chapter 2 automatically. Sky Nomad accepts gravjumpers and gravhulks. Only player flights move trials or count toward landings. An orbital start can qualify for flight trials by reaching an empty, settleable surface tile. A powered oxygen outlet with a live supply in an airtight ship room can satisfy onboard oxygen checks. Tasks outside the ship still require personal vacuum protection.
+
+**Fuel Reserves** counts one unit per chemfuel or astrofuel produced. Refilling a tank with Celestial Voyage gives no trial progress. **Running on Fumes** uses the ship’s usable range, which can be limited by the active thrusters even with full tanks. Its triple cost and the Black Box fuel leak also apply to gravlift launches.
+
 ### Odyssey trials
 
 These 16 standard trials and four [Mythical encounters](#mythical-encounters) require Odyssey. The board checks the relevant research, colonists, equipment, destinations and ship capabilities. Companions can complete ordinary work, travel and combat. Solo colonies can evacuate without recruiting anyone.
@@ -280,7 +286,7 @@ Ranges run from starting wealth to maximum difficulty. The last column shows **b
 | Trial | Rarity | Objective | Days | Base permanent MP |
 | --- | --- | --- | ---: | ---: |
 | Gone Fishing | Common | Catch 50–500 fish. | 15 | 8 |
-| Fuel Reserves | Common | Produce 250–2,500 chemfuel. | 15 | 10 |
+| Fuel Reserves | Common | Produce 250–2,500 chemfuel or, with Vanilla Gravship Expanded, astrofuel. | 15 | 10 |
 | Maiden Voyage | Common | Launch and land a gravship safely. | 15 → 11 | 10 |
 | Experienced Pilot | Uncommon | Fly 3–8 consecutive flights without an accident. | 45 | 20 |
 | Master Angler | Uncommon | Catch 3–6 different fish species. | 15 | 18 |
@@ -934,7 +940,7 @@ The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Mira
 | Universal Peace | 3 Miracle Points | Raises negative goodwill to at least neutral with each faction that can reach it. Permanent enemies, factions blocked by a goodwill cap and friendly relations are unchanged. |
 | Machine Ascension | 2 Miracle Points | Requires Biotech. Repairs and recharges colony mechs on the current map and resurrects those with a corpse still present there. |
 | Divine Revelation | 2 Miracle Points | Requires Ideology and an active belief system. Converts all colonists to the protagonist’s ideology. |
-| Celestial Voyage | 1 Miracle Point | Requires Odyssey. Fills connected gravship fuel tanks on the current map and clears the launch cooldown. |
+| Celestial Voyage | 1 Miracle Point | Requires Odyssey. Fills connected gravship fuel tanks on the current map, including Vanilla Gravship Expanded astrofuel tanks, and clears the launch cooldown. |
 
 ### Choosing a starting biome
 

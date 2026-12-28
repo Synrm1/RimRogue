@@ -65,28 +65,28 @@ namespace RimRogue
             internal static void Produced(Thing __result,Pawn __2)
             {
                 if(__result==null || __2?.Faction!=Faction.OfPlayer)return;
-                if(__result.def==ThingDefOf.Chemfuel)RogueRun.Live?.TrialCount("fuelstock",__result.stackCount);
+                if(ExpandedGravships.IsFuel(__result.def))RogueRun.Live?.TrialCount("fuelstock",__result.stackCount);
                 if(__result.def==ThingDefOf.GravlitePanel)RogueRun.Live?.TrialCount("panelforge",__result.stackCount);
             }
 
-            internal static void BeforeGather(CompHasGatherableBodyResource __instance,Pawn __0,out (Map map,int stock) __state)
+            internal static void BeforeGather(CompHasGatherableBodyResource __instance,Pawn __0,out (Map map,ThingDef fuel,int stock) __state)
             {
                 __state=default;
                 if(__0?.Faction==Faction.OfPlayer && __instance.parent?.Faction==Faction.OfPlayer &&
                     __instance.parent.Map is Map map && __instance.props is CompProperties_Milkable milk &&
-                    milk.milkDef==ThingDefOf.Chemfuel && RogueRun.Live?.Running("fuelstock")!=null)
-                    __state=(map,Stock(map,ThingDefOf.Chemfuel));
+                    ExpandedGravships.IsFuel(milk.milkDef) && RogueRun.Live?.Running("fuelstock")!=null)
+                    __state=(map,milk.milkDef,Stock(map,milk.milkDef));
             }
 
-            internal static void Gathered((Map map,int stock) __state)
+            internal static void Gathered((Map map,ThingDef fuel,int stock) __state)
             {
-                if(__state.map!=null)RogueRun.Live?.TrialCount("fuelstock",Stock(__state.map,ThingDefOf.Chemfuel)-__state.stock);
+                if(__state.map!=null)RogueRun.Live?.TrialCount("fuelstock",Stock(__state.map,__state.fuel)-__state.stock);
             }
 
             internal static void SpawnedFuel(CompSpawner __instance,bool __result)
             {
                 if(__result && __instance.parent?.Faction==Faction.OfPlayer && __instance.props is CompProperties_Spawner spawner &&
-                    spawner.thingToSpawn==ThingDefOf.Chemfuel)RogueRun.Live?.TrialCount("fuelstock",spawner.spawnCount);
+                    ExpandedGravships.IsFuel(spawner.thingToSpawn))RogueRun.Live?.TrialCount("fuelstock",spawner.spawnCount);
             }
 
             internal static void BeforeDeck(Frame __instance,Pawn __0,out (Map map,IntVec3 pos) __state)
@@ -277,15 +277,15 @@ namespace RimRogue
                     ? null : "Requires an available gravlite panel recipe and a qualified crafter";
                 case "fuelstock":
                     if(map.listerBuildings.allBuildingsColonist.Any(b=>b.AllComps.OfType<CompSpawner>().Any(c=>
-                        c.props is CompProperties_Spawner sp && sp.thingToSpawn==ThingDefOf.Chemfuel &&
+                        c.props is CompProperties_Spawner sp && ExpandedGravships.IsFuel(sp.thingToSpawn) &&
                         (!sp.requiresPower || b.TryGetComp<CompPowerTrader>()?.PowerOn==true))))return null;
                     if(WorkshopWorkers(map).Any(p=>!p.WorkTypeIsDisabled(WorkTypeDefOf.Handling)) &&
                         map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).Any(p=>
                             p.TryGetComp<CompMilkable>()?.props is CompProperties_Milkable milk &&
-                            milk.milkDef==ThingDefOf.Chemfuel && p.ageTracker.CurLifeStage.milkable &&
+                            ExpandedGravships.IsFuel(milk.milkDef) && p.ageTracker.CurLifeStage.milkable &&
                             (!milk.milkFemaleOnly || p.gender==Gender.Female) && !p.IsShambler))return null;
-                    return CraftableProducts(map,d=>d==ThingDefOf.Chemfuel,SkillDefOf.Crafting).Any()
-                        ? null : "Requires a usable source of chemfuel production";
+                    return CraftableProducts(map,ExpandedGravships.IsFuel,SkillDefOf.Crafting).Any()
+                        ? null : ExpandedGravships.Active ? "Requires chemfuel or astrofuel production" : "Requires a usable source of chemfuel production";
                 case "alphahunt":case "alphatame":return AlphaRequirement(map,t.id=="alphatame");
                 default:return "Unsupported Odyssey trial";
             }

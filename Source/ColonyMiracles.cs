@@ -225,7 +225,12 @@ namespace RimRogue
                 {
                     if(!facility.parent.Spawned || !facility.Props.providesFuel || !facility.CanBeActive)continue;
                     var tank=facility.parent.TryGetComp<CompRefuelable>();
-                    if(tank==null || tank.FuelPercentOfMax>=1f)continue;
+                    if(tank==null)
+                    {
+                        changed|=ExpandedGravships.Fill(engine,facility);
+                        continue;
+                    }
+                    if(tank.FuelPercentOfMax>=1f)continue;
                     float before=tank.Fuel;
                     tank.Refuel(tank.Props.fuelCapacity-before);
                     if(tank.Fuel>before)changed=true;

@@ -68,7 +68,6 @@ namespace RimRogue
             }
             // Both voluntary and normal rebirths start a new game. Loading a save does not.
             wallet.miraclePoints=wallet.maximumMiraclePoints;
-            EnsureTrials();
             if (biomeNotice!=null) Messages.Message(biomeNotice,MessageTypeDefOf.NeutralEvent,false);
         }
 
@@ -170,6 +169,8 @@ namespace RimRogue
         public override void GameComponentUpdate()
         {
             if (Current.ProgramState != ProgramState.Playing || changingWorld || AwaitShipCredits()) return;
+            // Checking a newly spawned ship's fuel can rebuild its hull graphics.
+            // Roll the first offers here on the main thread, even if the game starts paused.
             if (memory==null && hero!=null && wallet!=null && board.next==0) EnsureTrials();
             // Also catches deaths that produce no corpse, including off-map deaths.
             if (memory == null && hero != null && hero.Dead && !TrySecondChance()) RecordDeath(hero);

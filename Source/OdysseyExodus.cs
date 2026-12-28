@@ -47,9 +47,14 @@ namespace RimRogue
             if(map.mapPawns.FreeColonistsSpawned.Any(p=>!p.IsQuestLodger() && VacuumReady(p)))return true;
             foreach(var b in map.listerBuildings.allBuildingsColonist)
             {
-                if(b.TryGetComp<CompOxygenPusher>() is not CompOxygenPusher pump ||
-                    pump.PowerTrader?.PowerOn==false || !engine.OnValidSubstructure(b))continue;
-                var room=b.GetRoom();
+                var outlet=b.Position;
+                if(b.TryGetComp<CompOxygenPusher>() is CompOxygenPusher pump)
+                {
+                    if(pump.PowerTrader?.PowerOn==false)continue;
+                }
+                else if(!ExpandedGravships.OxygenOutlet(b,out outlet))continue;
+                if(!engine.OnValidSubstructure(b))continue;
+                var room=outlet.GetRoom(map);
                 if(room!=null && !room.UsesOutdoorTemperature && VacuumUtility.IsRoomAirtight(room))return true;
             }
             return false;

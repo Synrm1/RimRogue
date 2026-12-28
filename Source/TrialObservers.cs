@@ -155,10 +155,11 @@ namespace RimRogue
         static void LeavingByGravship(Map ___map,Gravship ___gravship,bool ___mapHasGravAnchor)
         {
             var run=RogueRun.Live;
-            if(run!=null && ___map!=null && ___gravship!=null)
+            if(run!=null && ___map!=null && ___gravship?.Engine?.Faction==Faction.OfPlayer)
                 run.TrialsDepart(___map,!___mapHasGravAnchor || ___gravship.ContainsPawn(run.Hero));
         }
-        static void BeforeLanding(Map ___map,out Map __state) => __state=___map;
+        static void BeforeLanding(Map ___map,Gravship ___gravship,out Map __state) =>
+            __state=___gravship?.Engine?.Faction==Faction.OfPlayer ? ___map : null;
         static void Landed(Map __state) => RogueRun.Live?.TrialsLand(__state);
     }
 }

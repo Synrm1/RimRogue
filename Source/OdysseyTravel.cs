@@ -41,6 +41,7 @@ namespace RimRogue
             Attach(typeof(GravshipUtility),"TryGetPathFuelCost",null,nameof(VoyageFuel));
             Attach(typeof(GravshipUtility),"MaxDistForFuel",nameof(VoyageRange));
             Attach(typeof(Building_GravEngine),"get_FuelPerTile",null,nameof(VoyageFuelLabel));
+            ExpandedGravships.Install(h);
         }
 
         private static void VoyageTakeoff(Gravship ___gravship,PlanetTile ___takeoffTile,PlanetTile ___landingTile)
@@ -67,7 +68,7 @@ namespace RimRogue
             if(!__result.Accepted || __instance.Faction!=Faction.OfPlayer || !(RogueRun.Live is RogueRun run))return;
             if(run.Running("blockade")!=null)__result="Orbital Blockade prevents gravship launches";
             else if(run.Running("fumes")!=null && __instance.TotalFuel<150f)
-                __result="Running on Fumes requires at least 150 chemfuel";
+                __result="Running on Fumes  ·  "+ExpandedGravships.FumesRequirement;
         }
 
         // Route selection and ConsumeFuel both query this method. Modify only
@@ -84,7 +85,7 @@ namespace RimRogue
         {
             __result*=VoyageFuelFactor;
         }
-        private static float VoyageFuelFactor => RogueRun.Live is RogueRun r ?
+        internal static float VoyageFuelFactor => RogueRun.Live is RogueRun r ?
             r.Running("fumes")!=null ? 3f : r.Running("blackbox")?.progress>=1 ? 1.5f : 1f : 1f;
     }
 
@@ -113,17 +114,20 @@ namespace RimRogue
         private static bool NearbyLanding(Building_GravEngine ship,bool fumes)
         {
             var origin=ship.Map.Tile;
-            // Try nearby tiles first, avoiding searches of the entire world on each board refresh.
-            if(!origin.LayerDef.isSpace)
+            // An orbital start can descend to an empty surface tile even when
+            // no world object is within range. Quote the trip from the actual ship.
+            var start=origin.LayerDef.isSpace ? Find.WorldGrid.Surface.GetClosestTile(origin) : origin;
+            if(start.Valid)
             {
-                var seen=new HashSet<PlanetTile>{origin};
+                if(start!=origin && CanFlyTo(ship,start,fumes) && TileFinder.IsValidTileForNewSettlement(start,null,true))return true;
+                var seen=new HashSet<PlanetTile>{start};
                 var frontier=new Queue<PlanetTile>();
                 var neighbors=new List<PlanetTile>();
-                frontier.Enqueue(origin);
+                frontier.Enqueue(start);
                 while(frontier.Count>0 && seen.Count<500)
                 {
                     neighbors.Clear();
-                    origin.Layer.GetTileNeighbors(frontier.Dequeue(),neighbors);
+                    start.Layer.GetTileNeighbors(frontier.Dequeue(),neighbors);
                     foreach(var dest in neighbors)
                     {
                         if(!seen.Add(dest) || !CanFlyTo(ship,dest,fumes))continue;
@@ -181,7 +185,12 @@ namespace RimRogue
                     return "Requires a surface home vulnerable to mechanoid raids";
                 return null;
             }
-            if(t.id=="fumes" && !ships.Any(e=>e.TotalFuel>=150f))return "Requires at least 150 chemfuel";
+            if(t.id=="fumes" && !ships.Any(e=>e.TotalFuel>=150f))
+            {
+                if(ExpandedGravships.Active && ships.All(e=>e.MaxFuel<150f))
+                    return "Needs more active thruster range or tank capacity for a triple-cost launch";
+                return ExpandedGravships.FumesRequirement;
+            }
             var ship=ships.OrderByDescending(e=>e.MaxLaunchDistance).FirstOrDefault(e=>NearbyLanding(e,t.id=="fumes"));
             if(ship==null)return "No landing site in fuel and thruster range";
             if(t.id=="haul")
@@ -232,7 +241,7 @@ namespace RimRogue
         internal void VoyageFinished(Building_GravEngine engine,Map destination)
         {
             VisitLandmark(destination.Tile);
-            bool accident=engine.launchInfo?.doNegativeOutcome==true;
+            bool accident=engine.launchInfo?.doNegativeOutcome==true || ExpandedGravships.LaunchFlag(engine,"forcedMishap");
             foreach(var s in board.active)
             {
                 if(s.voyageEngine!=engine.thingIDNumber || TrialTime(s)==0)continue;

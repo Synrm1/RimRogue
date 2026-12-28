@@ -157,6 +157,7 @@ namespace RimRogue
 
         internal string Objective(int goal,int duration,QualityCategory minQuality,int moodPercent)
         {
+            if(id=="fuelstock" && ExpandedGravships.Active)return $"Produce {goal:N0} units of chemfuel or astrofuel.";
             string quality=minQuality==QualityCategory.Legendary ? "Legendary" : minQuality+" or better";
             if(id=="feast")
                 quality=MealTier(minQuality) switch {

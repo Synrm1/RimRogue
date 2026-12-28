@@ -203,7 +203,7 @@ namespace RimRogue
                 case "link": return Need(ModsConfig.RoyaltyActive && LevelLimit-hero.GetPsylinkLevel()>=2,"Requires room for 2 more psylink levels");
                 case "contain": return Need(ModsConfig.AnomalyActive && map.listerBuildings.AllBuildingsColonistOfClass<Building_HoldingPlatform>().Any(),"Requires a holding platform here");
                 case "forbidden": return Need(ModsConfig.AnomalyActive && DefDatabase<ResearchProjectDef>.AllDefs.Count(d=>d.knowledgeCost>0 && !d.IsFinished)>=TrialTarget(t),"Requires "+TrialTarget(t)+" unfinished Anomaly projects");
-                case "nomad": return Need(ModsConfig.OdysseyActive && map.listerBuildings.ColonistsHaveBuilding(ThingDefOf.GravEngine),"Requires a grav engine here");
+                case "nomad": return Need(ModsConfig.OdysseyActive && map.listerBuildings.AllBuildingsColonistOfClass<Building_GravEngine>().Any(),"Requires a grav engine here");
                 case "last": case "solo": return Need(People.Count==1 && People.Contains(hero),"Requires a solo protagonist");
                 case "society": return Need(People.Count>=15,"Requires 15 colonists");
                 case "mood": return Need(People.Count>0,"Requires a colonist");
