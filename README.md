@@ -227,7 +227,7 @@ The Cryptoforge stern and bow pay equally in either order. Deadlife pays for the
 
 Browse **207 standard trials**, [**27 Mythical encounters**](#mythical-encounters), [**8 optional Royalty trials**](#expanded-royalty-trials) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). See the [Ideology](#ideology), [Royalty](#royalty) and [Odyssey](#odyssey-trials) tables for expansion-specific objectives.
 
-**Mythical offers are a blind choice.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map.
+**Mythical offers are a blind choice in regular play.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map. Development mode reveals all Mythical offers for [testing](#testing-and-building).
 
 [Trial rarity](#trial-rarity) · [Wealth scaling](#wealth-scaling) · [Task targets](#task-targets-by-wealth) · [Combat](#combat-trials) · [Production](#production-trials) · [Colony](#colony-trials) · [Restriction](#restriction-trials) · [Calamity](#calamity-trials) · [Ordeals](#ordeals) · [Community](#community-trials) · [Exploration](#exploration-trials) · [DLC](#dlc-trials)
 
@@ -359,8 +359,6 @@ Saves from the Mythical Trials beta use the same encounters. Back up your save b
 - Each lieutenant you defeat before facing the God Emperor removes one of his powers. The Emperor grows stronger in three phases.
 
 </details>
-
-In **Development mode**, open **Rim Rogue → Quests → Rogue Trials → Mythical trials** at home to add a numbered encounter to the board. This skips the random draw. Eligibility, quest slots, acceptance and rewards still work normally.
 
 ### Trial rarity
 
@@ -985,6 +983,10 @@ Survive 60 days in one life to automatically lift the penalties and earn permane
 
 Enable development mode and open **Rim Rogue → Dev**. Use a spare save because these actions change the run.
 
+- **Trial tester** lists the full trial catalog, including Mythical names and objectives. Search by name or internal ID and filter by group or rarity. Open the protagonist’s home map to spawn a trial.
+  - **Spawn offer** puts the chosen trial first on the board without rerolling the other offers or changing the refresh timer. You can inspect an unavailable trial. Normal acceptance requirements apply.
+  - **Start test** starts a real trial after confirmation. It skips the draw, slot limit and cooldown. The panel shows any unmet setup requirements or conflicts. Trial effects, permanent MP rewards and forfeiture penalties apply to this save.
+  - Turn off development mode to hide unaccepted Mythical offers again.
 - **Add MP** adds the positive whole number you enter as permanent MP. The default is 1,000. Earnings bonuses do not multiply it. Use **Fill RP** separately to refill RP.
 - **Prestige** asks for confirmation, ends the life and opens the between-lives menu. It skips the ending and MP requirements, sets permanent MP to 500 and applies the usual upgrade reset, sacrifice bonus and Miracle Point rewards.
 - **Unlock everything** asks for confirmation and grants missing first-win milestones for enabled story endings, including trait and quest slots. It opens Miracles and Challenges and gives one Miracle Point if you have no capacity yet. Your colony keeps running. You get no story MP, purchases or additional prestige count. Repeating the action does not stack milestones.

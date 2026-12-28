@@ -71,7 +71,14 @@ namespace RimRogue
             var run=owner;
             bool active=run.CanDebug;
             float half=(r.width-8)/2;
-            RogueUI.Label(new Rect(0,0,r.width,28),"Developer tools change this save.",RogueUI.Gold);
+            RogueUI.Label(new Rect(0,0,r.width-175,28),"Developer tools change this save.",RogueUI.Gold);
+            if(RogueUI.Button(new Rect(r.width-166,0,166,28),"Trial tester",active,true,
+                "Find any trial by name, add its offer or start a live test."))
+                Find.WindowStack.Add(new TrialTester(run,trial=>{
+                    trialBlocks.Clear();
+                    focusTrial=trial;
+                    Select(Section.Quests);
+                }));
             devMP=Widgets.TextField(new Rect(0,34,half-124,32),devMP,10);
             bool valid=run.CanGrantMP(devMP,out _);
             if(RogueUI.Button(new Rect(half-118,32,118,36),"Add MP",valid,

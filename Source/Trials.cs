@@ -132,6 +132,11 @@ namespace RimRogue
             if(Running(t.id)!=null)return "Already active";
             if(board.cooldowns.TryGetValue(t.id,out int until) && Now<until)
                 return "Cooldown ends in "+TrialClock(until-Now);
+            return TrialSetupRequirement(t,map);
+        }
+
+        private string TrialSetupRequirement(Trial t,Map map)
+        {
             var overlap=board.active.FirstOrDefault(a=>Overlap(t.id,a.id));
             if(overlap!=null)return "Conflicts with "+Trial.Get(overlap.id).title;
             if(t.group==TrialGroup.Royalty && !ModsConfig.RoyaltyActive)return "Requires Royalty";
@@ -270,7 +275,11 @@ namespace RimRogue
             int locked=LockedQuestSlots;
             if(ActiveCount+locked>=QuestSlots) return locked>0 ? "Slot opens in "+TrialClock(FirstUnlock) : "Slots full";
             if(!Here || !hero.Map.IsPlayerHome) return "Return home";
-            if(TrialRequirement(t,hero.Map) is string requirement) return requirement;
+            return TrialRequirement(t,hero.Map) ?? TrialStartCondition(t);
+        }
+
+        private string TrialStartCondition(Trial t)
+        {
             if(t.id=="power" && UsingPower()) return "Switch off power";
             if(t.id=="delegate" && hero.CurJob?.workGiverDef!=null) return "Stop working";
             return null;
@@ -279,6 +288,11 @@ namespace RimRogue
         internal void AcceptTrial(Trial t,int raidPoints)
         {
             if(TrialBlock(t)!=null || (t.Raid && raidPoints<=0)) return;
+            StartTrial(t,raidPoints);
+        }
+
+        private bool StartTrial(Trial t,int raidPoints)
+        {
             Map map=hero.Map;
             double scale=TrialScale;
             var trials=new TrialState { id=t.id,start=Now,scale=scale,goal=t.Target(scale),duration=t.Days(scale),
@@ -293,20 +307,20 @@ namespace RimRogue
             if(t.group==TrialGroup.Community) StartCommunity(t,trials);
             if(t.RoyalOrder)
             {
-                if(!BeginRoyal(trials,map))return;
+                if(!BeginRoyal(trials,map))return false;
             }
             else if(t.IdeologyOrder)
             {
-                if(!BeginIdeologyOrder(trials,map))return;
+                if(!BeginIdeologyOrder(trials,map))return false;
             }
-            else if(t.Encounter && !BeginEncounter(trials,map))return;
-            if(t.OdysseyWork && !BeginOdyssey(t,trials,map))return;
+            else if(t.Encounter && !BeginEncounter(trials,map))return false;
+            if(t.OdysseyWork && !BeginOdyssey(t,trials,map))return false;
             if((t.Calamity && !StartConditions(t,map,trials)) ||
                 !BeginTrialThreat(t,map,trials))
             {
                 EndConditions(trials);
                 Messages.Message("The trial could not start. Your offers are unchanged.",MessageTypeDefOf.RejectInput,false);
-                return;
+                return false;
             }
             bool wasSuppressed=SuspendsPowers;
             board.active.Add(trials);
@@ -314,6 +328,7 @@ namespace RimRogue
             if(!wasSuppressed && SuspendsPowers) SuspendAnomaly();
             Messages.Message("Rogue Trial accepted  ·  "+t.title,MessageTypeDefOf.NeutralEvent,false);
             CheckTrial(trials);
+            return true;
         }
 
         internal void AbandonTrial(Trial t)

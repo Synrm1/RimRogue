@@ -29,25 +29,6 @@ namespace RimRogue
         })+(id is "eye" or "sun" or "silence" ? "\nLeaving the settlement empty for 24 hours fails the trial." : "")+
             (id is "harbor" or "exodus" or "eater" or "leviathan" or "blackbox" ? "" : "\nProtect the original settlement. Losing it fails the trial.");
 
-        // Developer mode only. Seed an offer, never bypass eligibility or grant a reward.
-        internal void MythicalEncounterMenu()
-        {
-            if(!Prefs.DevMode || !Here)return;
-            var choices=Trial.All.Where(t=>t.Encounter && (t.group!=TrialGroup.Odyssey || ModsConfig.OdysseyActive)
-                && (!t.IdeologyOrder || ModsConfig.IdeologyActive && !Find.IdeoManager.classicMode)
-                && (t.group!=TrialGroup.Royalty || ModsConfig.RoyaltyActive)).Select((t,index)=>
-            {
-                string reason=board.offers.Contains(t.id) ? "Already offered" : TrialRequirement(t,hero.Map);
-                return new FloatMenuOption("Unknown encounter "+(index+1)+(reason==null ? "" : "  ·  Unavailable"),reason!=null ? null : ()=>
-                {
-                    if(!Prefs.DevMode || !Here || board.offers.Contains(t.id) || TrialRequirement(t,hero.Map)!=null)return;
-                    board.offers.Insert(0,t.id);
-                    Messages.Message("A Mythical trial has been added to the board.",MessageTypeDefOf.NeutralEvent,false);
-                });
-            }).ToList();
-            Find.WindowStack.Add(new FloatMenu(choices));
-        }
-
         private string EncounterRequirement(Trial t,Map map)
         {
             if(board.active.Any(s=>Trial.Get(s.id)?.Encounter==true))return "Another Mythical encounter is active";

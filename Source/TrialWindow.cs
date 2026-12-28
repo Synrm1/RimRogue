@@ -9,6 +9,7 @@ namespace RimRogue
     public sealed partial class RogueTab
     {
         private Vector2 trialScroll;
+        private Trial focusTrial;
         private readonly System.Collections.Generic.Dictionary<Trial,string> trialBlocks=new System.Collections.Generic.Dictionary<Trial,string>();
         private int availabilityTick=-1, previousActive=-1, previousLocks=-1;
         private double previousScale=-1;
@@ -40,15 +41,12 @@ namespace RimRogue
 
             var slots=new Rect(0,area.y,area.width*.5f,34);
             string usage=locked==0 ? active.Count+" / "+owner.QuestSlots :
-                (owner.QuestSlots-active.Count-locked)+" free of "+owner.QuestSlots;
+                Math.Max(0,owner.QuestSlots-active.Count-locked)+" free of "+owner.QuestSlots;
             RogueUI.Label(slots,"Quest slots   "+usage,RogueUI.Cyan);
-            if(Prefs.DevMode)slots.width-=70;
             TooltipHandler.TipRegion(slots,RogueRun.StartingQuestSlots+" starting slots  ·  +"+(owner.QuestSlots-RogueRun.StartingQuestSlots)+" from endings\n"+
                 "Up to "+owner.TrialOfferLimit+" offers per refresh. Each extra slot adds one offer.\n"+
                 "Each required story ending adds one permanent quest slot on its first win. Royal Ascent branches share a slot.");
             string when=owner.TrialDays+" day"+(owner.TrialDays==1?"":"s");
-            if(Prefs.DevMode && RogueUI.Button(new Rect(area.width/2-66,area.y,132,32),"Mythical trials"))
-                owner.MythicalEncounterMenu();
             RogueUI.Label(new Rect(slots.xMax,area.y,area.width-slots.width,34),"Refresh in "+when,RogueUI.Muted,GameFont.Small,TextAnchor.MiddleRight);
 
             float header=38;
@@ -63,6 +61,13 @@ namespace RimRogue
             float height=body.width<740 ? 166 : 132;
             float total=(active.Count+choices.Count)*height+(active.Count>0?30:0)+30+(choices.Count==0?48:0);
             var view=new Rect(0,0,body.width-18,Math.Max(body.height,total));
+            if(focusTrial!=null)
+            {
+                int row=active.IndexOf(focusTrial);
+                float top=row>=0 ? row*height : (active.Count>0 ? 30+active.Count*height : 0);
+                trialScroll=new Vector2(0,Math.Min(top,view.height-body.height));
+                focusTrial=null;
+            }
             Widgets.BeginScrollView(body,ref trialScroll,view);
             float y=0;
             void SectionRows(string label,System.Collections.Generic.List<Trial> rows)
@@ -119,7 +124,7 @@ namespace RimRogue
             var tier=t.TierAt(scale);
             var tint=tierColors[(int)tier];
             RogueUI.TrialFrame(card,tint,(int)tier);
-            if(!active && tier==TrialTier.Mythical)
+            if(!active && tier==TrialTier.Mythical && !Prefs.DevMode)
             {
                 DrawUnknownTrial(card,t,scale,tint);
                 return;
@@ -188,7 +193,7 @@ namespace RimRogue
                     t.title+"   ·   "+days+" days\n"+impact+"\n\n"+objective+"\n\n"+wealth+"\nReward   +"+mp+" permanent MP. "+
                     "Lowering the threat scale fails this trial. Unfinished trials expire at reincarnation.";
                 text+=(active ? "\n\n" : "\n\nIf you abandon this trial\n")+run.ForfeitTerms(tier,active);
-                if(!active && t.Encounter)text+="\n\n"+RogueRun.EncounterNotice(t.id);
+                if(!active && t.Encounter && !t.RoyalOrder && !t.IdeologyOrder)text+="\n\n"+RogueRun.EncounterNotice(t.id);
                 if(!active && t.Raid)
                 {
                     text+="\n\n"+RogueRun.WavePlan(t,points)+"\nAbandoning the trial leaves attackers on the map. Dismissing them with Divine Intervention forfeits this reward.";
