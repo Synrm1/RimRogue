@@ -76,7 +76,11 @@ namespace RimRogue
             d?.ingestible?.drugCategory==DrugCategory.Hard;
         internal void TrialCount(string key,float amount)
         {
-            if(key=="science" && amount>0)CureResearch(amount);
+            if(key=="science" && amount>0)
+            {
+                CheckCommand("study","research performed");
+                CureResearch(amount);
+            }
             if(amount>0 && Running(key) is TrialState state && TrialTime(state)>0) state.progress+=amount;
         }
         internal void TrialViolation(string key,string reason)
@@ -98,6 +102,7 @@ namespace RimRogue
                 Running("refuge")?.rescued.Remove(pawn.thingIDNumber);
                 return;
             }
+            BeliefRecruit(pawn);
             if(formerRaiders.Remove(pawn.thingIDNumber))MarkTrial("raider",pawn.thingIDNumber.ToString());
             var trials=Running("refuge");
             if(trials!=null && trials.rescued.Remove(pawn.thingIDNumber) && !trials.recruits.Contains(pawn.thingIDNumber))

@@ -34,6 +34,7 @@ namespace RimRogue
         {
             if(!Prefs.DevMode || !Here)return;
             var choices=Trial.All.Where(t=>t.Encounter && (t.group!=TrialGroup.Odyssey || ModsConfig.OdysseyActive)
+                && (!t.IdeologyOrder || ModsConfig.IdeologyActive && !Find.IdeoManager.classicMode)
                 && (t.group!=TrialGroup.Royalty || ModsConfig.RoyaltyActive)).Select((t,index)=>
             {
                 string reason=board.offers.Contains(t.id) ? "Already offered" : TrialRequirement(t,hero.Map);

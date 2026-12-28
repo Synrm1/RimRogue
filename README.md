@@ -225,7 +225,7 @@ The Cryptoforge stern and bow pay equally in either order. Deadlife pays for the
 
 ## Rogue Trials
 
-Browse **170 standard trials**, [**22 Mythical encounters**](#mythical-encounters), [**8 optional Royalty trials**](#expanded-royalty-trials) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). See the [Royalty](#royalty) and [Odyssey](#odyssey-trials) tables for expansion-specific objectives.
+Browse **207 standard trials**, [**27 Mythical encounters**](#mythical-encounters), [**8 optional Royalty trials**](#expanded-royalty-trials) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). See the [Ideology](#ideology), [Royalty](#royalty) and [Odyssey](#odyssey-trials) tables for expansion-specific objectives.
 
 **Mythical offers are a blind choice.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map.
 
@@ -326,6 +326,11 @@ Saves from the Mythical Trials beta use the same encounters. Back up your save b
 | The Psychic Plague · Royalty | Recover samples from three sites and earn 500–2,500 research points to cure the colony. | 45 → 36 | 325 |
 | The God Emperor · Royalty | Defeat three lieutenants and their level-six commander while a psychic drone and enthralled raiders threaten the colony. | 60 → 48 | 350 |
 | The Fractured Mind · Royalty | The colony shares pain, mental strain and neural heat. Destroy three psychic anchors. | 45 → 36 | 350 |
+| The Age of Apostasy · Ideology | Destroy three guarded transmitters before your starting faith loses its last believer. Each transmitter silenced reduces the certainty drain. | 45 → 36 | 300 |
+| The Living Scripture · Ideology | Live under six accumulating commandments. The first applies on acceptance. Another arrives every five days. | 30 | 350 |
+| The Wandering Faith · Ideology | Carry the relic to three shrines in any order. Stay three days and defeat hunters at each one, then return to your original home tile. | 60 → 48 | 325 |
+| The False Prophet · Ideology | Collect evidence from three guarded caches before a majority converts. Killing the prophet sparks an uprising. | 45 → 36 | 325 |
+| A God Among Men · Ideology | Keep the chosen companion above 70% mood for 45 consecutive days. Protect them from assassins and celebrate their ascension in a temple. | 60 → 54 | 400 |
 | No Safe Harbor · Odyssey | Land at three hunter relays, clear their defenders and use the navigation fragments to find and destroy the tracking core aboard the orbital flagship. | 45 | 350 |
 | The Exodus · Odyssey | Reach orbit with the surviving starting crew in seven days. Survive the planetary freeze. | 60–75 | 350 |
 | The Leviathan · Odyssey | Fight off hunter drones, disable three orbital weapons platforms and destroy the flagship reactor. | 60 | 350 |
@@ -333,6 +338,10 @@ Saves from the Mythical Trials beta use the same encounters. Back up your save b
 | The Black Box · Odyssey | Recover three archive fragments, defeat copies of the boarding party and recover the flight recording in orbit. | 45 | 300 |
 
 **Encounter tips**
+
+- **The Living Scripture** checks the colony before drawing commandments. Hover over the accepted trial for the full list of active restrictions. You have one day to shut off affected electrical devices when a power or lighting ban starts.
+- **The Wandering Faith** accepts companions carrying the relic, including on gravship expeditions. If you can no longer land at the original tile, take the relic there by caravan.
+- **A God Among Men** chooses a companion and brings in a temporary one for a solo colony. Once the vigil ends, gather the chosen and a witness in a temple of your starting faith with at least 120 impressiveness. Select the altar or ideogram and choose **Hold ascension**. Keep both pawns there for an hour.
 
 - Keep the original home during settlement encounters. The five Odyssey encounters allow relocation. Abandoning a trial or reincarnating ends the encounter without a payout. Attackers already on the map can remain. Trial sites still occupied by your expedition stay loaded until you leave.
 - While the God Sleeps requires two able companions. Each recovered artifact travels with a named companion until they return. Losing a bearer fails the trial. The protagonist wakes when the trial ends, including on abandonment.
@@ -700,6 +709,50 @@ Each trial requires its expansion. Machine Lord requires a mechanitor and a gest
 | --- | --- | --- | --- | ---: | ---: |
 | Holy Dominion | Rare | Convert 3 different pawns to the protagonist’s ideology. | Quantity | 60 days | 25 |
 | Divine Celebration | Uncommon | Complete 3 rituals with positive outcomes. | Quantity | 60 days | 18 |
+
+The following 37 trials and five [hidden Mythical encounters](#mythical-encounters) require Ideology. Classic mode can still offer tree, dryad and augmentation trials if their requirements are met. The board checks the colony's roles, research, facilities and reachable destinations. Companions can contribute, and trials that need visitors, patients or pilgrims can supply them. Compatible mods can supply roles, rituals, styled furnishings, dryad castes and equipment through the usual RimWorld systems.
+
+Ranges show how requirements and deadlines change from starting wealth to the top of the wealth curve. The normal [forfeiture penalties](#forfeiture-penalties) apply.
+
+| Trial | Tier | Objective | Days | Base permanent MP |
+| --- | --- | --- | ---: | ---: |
+| A Higher Calling | Common | Assign a colonist to an ideological role. | 10 → 8 | 8 |
+| Sacred Gathering | Common | Finish a ritual with at least 80–100% of local colonists attending. | 15 → 12 | 10 |
+| Inspired Preaching | Uncommon | Reassure 3–5 different colonists. Visiting believers can participate. | 30 → 38 | 15 |
+| Guiding Light | Uncommon | Successfully counsel 3–5 different colonists. Visiting believers can participate. | 45 → 56 | 18 |
+| A Moving Speech | Uncommon | Give a leader speech with a positive outcome. | 25 → 20 | 15 |
+| Divine Revelation | Rare | Achieve the best positive outcome in a ritual. | 30 → 24 | 30 |
+| Unwavering Faith | Rare | Keep average certainty above 90% for 15–25 consecutive days. | 30 → 40 | 35 |
+| Shepherd of Souls | Rare | Convert and then recruit 3–6 prisoners into your faith. Wounded enemies arrive if needed. | 60 → 75 | 40 |
+| The Faithful | Epic | Keep 10 followers of one ideology above 90% certainty for 20–35 consecutive days. Visitors can help. | 45 → 60 | 75 |
+| Hallowed Ground | Common | Build an altar or ideogram for your ideology. | 15 → 12 | 8 |
+| House of Worship | Uncommon | Build or improve a dedicated temple to 60–110 impressiveness. | 20 → 25 | 18 |
+| Holy Artisan | Rare | Make 3–5 religious furnishings or styled artworks (Excellent or better, rising to Masterwork). | 30 → 38 | 35 |
+| Divine Architecture | Epic | Build or improve a temple to 170 impressiveness with 3–5 Masterwork or better furnishings. | 55 → 44 | 80 |
+| The Grand Basilica | Legendary | Build the supplied basilica plan and protect its altar against three waves of desecrators. | 45 → 36 | 150 |
+| Roots of Faith | Common | Plant a new Gauranlen tree from a seed. A pod will sprout if you lack a seed. | 12 → 10 | 10 |
+| The Connection | Uncommon | Form a new Gauranlen bond and raise its connection strength to 60–85%. | 25 → 20 | 18 |
+| Children of Nature | Uncommon | Raise 3–5 new dryads from trees connected to colonists. | 35 → 44 | 20 |
+| Gifts of the Forest | Rare | Have dryads produce 300–700 resources for the colony. | 35 → 44 | 35 |
+| The Living Grove | Epic | Maintain 3 or more connected Gauranlen trees and 10–14 living dryads at once. | 50 → 63 | 75 |
+| The World Tree | Legendary | Protect a special Gauranlen tree for 30–40 days against three attacks, blight and fire. Defeat all attackers. | 30 → 40 | 175 |
+| Beyond Flesh | Common | Install an artificial body part on a colonist. | 15 → 12 | 10 |
+| Neural Awakening | Uncommon | Complete 10–25 neural supercharges. | 25 → 31 | 18 |
+| The Perfect Sleep | Uncommon | Accumulate 20–45 nights of accelerated sleep. Each colonist needs four hours per night. | 40 → 50 | 15 |
+| Rejuvenation | Rare | Complete 3–6 biosculpter age reversal cycles. | 45 → 56 | 35 |
+| Biological Reconstruction | Rare | Heal 3–4 permanent injuries through biosculpter bioregeneration. | 90 → 113 | 40 |
+| Mechanical Evolution | Rare | Install 8–14 artificial parts on colonists. Each installation site counts once per pawn. | 40 → 50 | 35 |
+| Synthetic Society | Epic | Give every adult colonist at least 3–4 artificial body parts. | 60 → 48 | 80 |
+| The Flesh Is Weak | Legendary | For 30–40 days, keep every adult fitted with 5 artificial parts and neural supercharge them at least every 3 days. | 60 → 70 | 150 |
+| Alms for the Poor | Common | Fulfil the arriving beggars’ request before they leave. | 5 → 4 | 10 |
+| Open Doors | Uncommon | Host 3 visiting guests for 5–10 consecutive days. Give them indoor beds and keep them fed. | 12 → 17 | 20 |
+| Religious Tolerance | Rare | Maintain 3 different ideologies for 15–25 consecutive days. Visitors can help. | 30 → 40 | 35 |
+| Mercy Above All | Rare | Capture, treat and release 5–9 different enemy combatants. Wounded enemies will arrive. | 25 → 31 | 40 |
+| Common Ground | Epic | Maintain 4 ideologies for 20–35 consecutive days without conversion attempts or social fights. Visitors can help. | 45 → 60 | 80 |
+| Relic Hunters | Rare | Recover the sacred relic from the marked ancient complex and bring it to a home map. | 25 → 20 | 45 |
+| Guardians of the Faith | Epic | Keep the entrusted relic in this settlement and repel three waves of thieves. | 20 → 16 | 85 |
+| The Inquisition | Epic | Defeat a raid of armored zealots with incendiary weapons and heavy melee gear. | 10 → 8 | 85 |
+| War of Beliefs | Legendary | Clear three marked strongholds and defeat the high priest at the final fortress. | 45 → 36 | 175 |
 
 #### Royalty
 

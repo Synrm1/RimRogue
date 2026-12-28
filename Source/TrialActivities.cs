@@ -111,6 +111,8 @@ namespace RimRogue
 
         internal void CheckDiet(Thing food)
         {
+            if(Commanded("drugs") && Recreational(food.def))TrialViolation("im67","recreational drug use");
+            if(Commanded("meat") && DietViolations(food).Any(d=>d.id=="vegetarian"))TrialViolation("im67","ate meat");
             if(Running("vegetarian")==null && Running("carnivore")==null)return;
             foreach(var rule in DietViolations(food))TrialViolation(rule.id,rule.reason);
         }
@@ -148,6 +150,8 @@ namespace RimRogue
         internal void CheckAttack(Thing attacker,bool ranged,bool psycast=false)
         {
             if(attacker==null || attacker.Faction!=Faction.OfPlayer)return;
+            if(attacker is Building_Turret)CheckCommand("turrets","an automated defense fired");
+            else if(ranged && !psycast && attacker is Pawn)CheckCommand("shots","a ranged weapon was fired");
             bool InRaid(string id) => Running(id) is TrialState state && state.raiders.Count>0 &&
                 attacker.MapHeld==TrialMap(state);
             if(ranged && InRaid("melee")) TrialViolation("melee","a ranged weapon was used");

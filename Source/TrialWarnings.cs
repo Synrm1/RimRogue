@@ -58,6 +58,8 @@ namespace RimRogue
             if(job.def==JobDefOf.Ingest && pawn.IsFreeColonist && target!=null)
             {
                 if(Recreational(target.def))Risk("drugs","using recreational drugs");
+                if(Commanded("drugs") && Recreational(target.def))Risk("im67","using recreational drugs");
+                if(Commanded("meat") && DietViolations(target).Any(rule=>rule.id=="vegetarian"))Risk("im67","eating meat");
                 foreach(var rule in DietViolations(target))Risk(rule.id,rule.reason);
             }
             if(job.def==JobDefOf.TendPatient)
@@ -79,6 +81,7 @@ namespace RimRogue
                 {
                     Risk("melee","firing a ranged weapon",true);
                     Risk("mindover","firing a ranged weapon",true);
+                    if(Commanded("shots"))Risk("im67","firing a ranged weapon");
                 }
                 if(target is Pawn victim && victim.RaceProps.Humanlike && pawn.IsFreeColonist)
                     Risk("pacifism","killing a humanlike pawn");

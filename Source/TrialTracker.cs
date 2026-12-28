@@ -36,6 +36,7 @@ namespace RimRogue
         internal static float WavePoints(float first,int index) => first*(1f+.2f*index);
         internal string TrialProgress(TrialState state)
         {
+            if(state.id=="im74")return Math.Min(45,(int)state.progress)+" / 45 days of devotion";
             var t=Trial.Get(state.id);
             if(t.id=="hospital")return state.guestSaved+" evacuated   ·   "+state.guestArrived+" / 30 arrived";
             if(t.id=="sanctuary")return (int)state.progress+" / 6 groups departed";
@@ -68,6 +69,7 @@ namespace RimRogue
         internal string RemainingObjectives(TrialState s)
         {
             if(Trial.Get(s.id)?.RoyalOrder==true)return RoyalDetail(s);
+            if(Trial.Get(s.id)?.IdeologyOrder==true)return IdeologyDetail(s);
             if(Trial.Get(s.id)?.Encounter==true)return EncounterDetail(s);
             if(s.id=="gravrobber")return "Recover site gravcores with any colonist. Shop purchases do not count.";
             switch(s.id)

@@ -1,0 +1,14 @@
+<Defs>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RimRogue_ApostasyRelay</defName>
+    <graphicData><texPath>Things/Building/Ruins/AncientEnemyTerminal</texPath><graphicClass>Graphic_Multi</graphicClass></graphicData>
+    <label>apostasy transmitter</label>
+    <description>This transmitter undermines faith across the colony. Destroy or deconstruct it to weaken the broadcast.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RimRogue_ProphetEvidence</defName>
+    <graphicData><texPath>Things/Building/Ruins/AncientSecurityCrate</texPath><graphicClass>Graphic_Multi</graphicClass></graphicData>
+    <label>sealed testimony</label>
+    <description>Witnesses hid proof of the prophet's deception here. Break open this container or deconstruct it to recover the evidence.</description>
+  </ThingDef>
+</Defs>

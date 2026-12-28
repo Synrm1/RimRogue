@@ -52,6 +52,7 @@ namespace RimRogue
             RogueRun.Live?.CheckWarExit(this);
             RogueRun.Live?.CheckEmperorExit(this);
             RogueRun.Live?.CheckRebelExit(this);
+            RogueRun.Live?.CheckCrusadeExit(this);
             base.Notify_MyMapAboutToBeRemoved();
         }
     }

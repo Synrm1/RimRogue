@@ -103,6 +103,13 @@ namespace RimRogue
         }
         internal int Days(double scale)
         {
+            if(IdeologyOrder)
+            {
+                if(id=="im67")return days;
+                if(id=="im74")return Reward(days,100-10*scale*scale);
+                if(rule==TrialRule.Quantity)return Reward(days,100+25*scale*scale);
+                if(rule is TrialRule.Deadline or TrialRule.Encounter)return Reward(days,100-20*scale*scale);
+            }
             if(RoyalOrder)
             {
                 if(id=="rbSanctuary" || id=="rbInquisition")
@@ -135,6 +142,8 @@ namespace RimRogue
         internal int QualityBonus(double scale) => QualitySteps(scale)*25;
 
         internal QualityCategory MinimumQuality(double scale) =>
+            id=="if16" || id=="if14" && scale>=.85 ? QualityCategory.Masterwork :
+            id=="if14" ? QualityCategory.Excellent :
             id is "rcattire" or "rcmusic" ? CourtQuality(scale) :
             (QualityCategory)TrialWealth.Round((int)QualityCategory.Legendary*scale);
 
@@ -343,6 +352,7 @@ namespace RimRogue
             new Trial(TrialGroup.Ordeal,TrialRule.Quantity,TrialTier.Mythical,"migration","The Great Migration","Abandon this settlement. Found a new one at least 100 tiles away and reach {0:N0} wealth there.",300,100000,60),
             new Trial(TrialGroup.Ordeal,TrialRule.Survive,TrialTier.Mythical,"mortal","True Mortal","Disable Rogue purchases, psycasts and purchased Anomaly powers for {1} days.",225,0,60)
         }.Concat(MindTrials()).Concat(CourtTrials()).Concat(BattleTrials()).Concat(PsychicEncounters())
+            .Concat(BeliefTrials()).Concat(GroveTrials()).Concat(CrusadeTrials()).Concat(DoctrineTrials())
             .Where(t=>t.conditionIncident==null || EventOffer.ExpansionIncident(t.conditionIncident)?.gameCondition?.defName==t.conditionIncident).ToArray();
         internal static Trial Get(string id) => id==null ? null : All.FirstOrDefault(t=>t.id==id);
         internal static int Reward(int amount,double percent) => (int)Math.Round(amount*percent/100d,MidpointRounding.AwayFromZero);
@@ -401,6 +411,7 @@ namespace RimRogue
         public void ExposeData()
         {
             Scribe_Values.Look(ref id,"active");
+            if(Trial.Get(id)?.IdeologyOrder==true)ExposeIdeologyOrder();
             if(Trial.Get(id)?.RoyalOrder==true)ExposeRoyal();
             if(id is "hospital" or "sanctuary" or "exile") ExposeGuests();
             if(id is "usurper" or "totalwar" or "undying") ExposeWar();
@@ -431,6 +442,7 @@ namespace RimRogue
             Scribe_Values.Look(ref qualityBonus,"qualityBonus");
             if(Trial.Get(id)?.GradedOrder==true) Scribe_Values.Look(ref minQuality,"weaponQuality",QualityCategory.Excellent);
             if(id is "rcattire" or "rcmusic")Scribe_Values.Look(ref minQuality,"courtQuality",QualityCategory.Normal);
+            if(id is "if14" or "if16")Scribe_Values.Look(ref minQuality,"templeQuality",QualityCategory.Excellent);
             // Feast of Kings always required Fine meals before tiered orders.
             if(id=="feast") Scribe_Values.Look(ref minQuality,"mealQuality",QualityCategory.Normal);
             if(Scribe.mode==LoadSaveMode.LoadingVars && goal<0 && Trial.Get(id) is Trial old)

@@ -19,7 +19,7 @@ namespace RimRogue
 
         internal void BreakFleetNode(Site site,int thing)
         {
-            if(site is WarCamp camp && ClaimPsychicNode(camp,thing))return;
+            if(site is WarCamp camp && (ClaimPsychicNode(camp,thing) || ClaimDoctrineNode(camp,thing)))return;
             var s=Running("leviathan") ?? Running("eater") ?? Running("blackbox");
             if(s==null || !s.nodes.TryGetValue(site.ID,out int target) || target!=thing ||
                 TrialTime(s)==0 || !s.destinations.Contains(site.ID) || s.bearers.Contains(site.ID))return;

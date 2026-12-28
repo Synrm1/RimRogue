@@ -57,7 +57,8 @@ namespace RimRogue
         internal int TrialTime(TrialState state) => Math.Max(0,state.start+state.duration*Day-Now);
         internal Trial ShopRestriction => Running("rebellion")!=null ? Trial.Get("rebellion") :
             Running("mortal")!=null ? Trial.Get("mortal") :
-            Running("reject")!=null ? Trial.Get("reject") : Running("shop")!=null ? Trial.Get("shop") : null;
+            Running("reject")!=null ? Trial.Get("reject") : Running("shop")!=null ? Trial.Get("shop") :
+            Commanded("shop") ? Trial.Get("im67") : null;
         internal bool TrialShopLocked => ShopRestriction!=null;
         internal bool HasCalamity => ActiveTrials.Any(t=>t.Calamity || t.id is "eye" or "sun" or "silence");
         internal bool TrialPsyLocked => Running("psy")!=null || Running("mortal")!=null;
@@ -104,6 +105,7 @@ namespace RimRogue
         private static bool Overlap(string a,string b)
         {
             if(RoyalOverlap(a,b) || RoyalOverlap(b,a))return true;
+            if(IdeologyOverlap(a,b) || IdeologyOverlap(b,a))return true;
             bool NeedsFlight(string id)=>id is "harbor" or "nomad" or "firstflight" or "pilot" or "haul" or "fumes" or "orbitalhome" or "exodus" or "leviathan" or "blackbox";
             if(a=="blockade" && NeedsFlight(b) || b=="blockade" && NeedsFlight(a))return true;
             if(a=="fumes" && b=="blackbox" || b=="fumes" && a=="blackbox")return true;
@@ -134,6 +136,7 @@ namespace RimRogue
             if(overlap!=null)return "Conflicts with "+Trial.Get(overlap.id).title;
             if(t.group==TrialGroup.Royalty && !ModsConfig.RoyaltyActive)return "Requires Royalty";
             if(t.RoyalOrder)return RoyalRequirement(t,map);
+            if(t.IdeologyOrder)return IdeologyRequirement(t,map);
             if(t.group==TrialGroup.Odyssey && !ModsConfig.OdysseyActive)return "Requires Odyssey";
             if(t.OdysseyWork)
             {
@@ -282,7 +285,7 @@ namespace RimRogue
                 minQuality=t.MinimumQuality(scale),qualityBonus=t.QualityBonus(scale),moodPercent=t.MoodPercent(scale),
                 mapId=map.uniqueID,origin=map.Tile.tileId,
                 wealth=t.id=="wealth" ? HomeWealth() : 0,threat=Find.Storyteller.difficulty.threatScale,
-                raidPoints=t.Encounter || t.RoyalOrder || t.id is "blockade" or "gravrobber" or "orbitalhome" ? Math.Max(350,TrialThreat())*(1f+.3f*(float)scale) : t.Raid ? raidPoints : 0 };
+                raidPoints=t.Encounter || t.RoyalOrder || t.IdeologyCombat || t.id is "blockade" or "gravrobber" or "orbitalhome" ? Math.Max(350,TrialThreat())*(1f+.3f*(float)scale) : t.Raid ? raidPoints : 0 };
             if(t.id=="migration") trials.oldHomes=Find.Maps.Where(m=>m.IsPlayerHome).Select(m=>m.Tile.tileId).ToList();
             if(t.id=="recruits") trials.recruits=People.Select(p=>p.thingIDNumber).ToList();
             StartActivity(t,trials);
@@ -291,6 +294,10 @@ namespace RimRogue
             if(t.RoyalOrder)
             {
                 if(!BeginRoyal(trials,map))return;
+            }
+            else if(t.IdeologyOrder)
+            {
+                if(!BeginIdeologyOrder(trials,map))return;
             }
             else if(t.Encounter && !BeginEncounter(trials,map))return;
             if(t.OdysseyWork && !BeginOdyssey(t,trials,map))return;
@@ -322,6 +329,7 @@ namespace RimRogue
             if(!board.active.Remove(last)) return;
             Trial t=Trial.Get(last.id);
             if(t?.RoyalOrder==true)EndRoyal(last);
+            else if(t?.IdeologyOrder==true)EndIdeologyOrder(last);
             else if(t?.Encounter==true)EndEncounter(last);
             else if(t?.OdysseyWork==true)EndOdyssey(t,last);
             else EndConditions(last);
@@ -362,7 +370,7 @@ namespace RimRogue
             var t=Trial.Get(trials.id);
             if(t==null || !board.active.Contains(trials))return;
             if(Find.Storyteller.difficulty.threatScale+.0001f<trials.threat ||
-                ((t.Raid || t.id=="blockade" || (t.RoyalOrder ? RoyalCombat(t) : t.Encounter && EncounterCombat(t.id))) && !RaidsEnabled))
+                ((t.Raid || t.id=="blockade" || (t.RoyalOrder ? RoyalCombat(t) : t.IdeologyOrder ? t.IdeologyCombat : t.Encounter && EncounterCombat(t.id))) && !RaidsEnabled))
             { FinishTrial(trials,false,"difficulty reduced");return; }
             if(t.Raid && trials.hurt)
             { FinishTrial(trials,false,t.id=="flawless" ? "a colonist took damage" : t.id=="defense" ? "the protagonist fought" : "the protagonist took damage");return; }
@@ -373,6 +381,11 @@ namespace RimRogue
                 return;
             }
             var map=TrialMap(trials);
+            if(t.IdeologyOrder)
+            {
+                TickIdeologyOrder(t,trials,map);
+                return;
+            }
             if(t.RoyalOrder)
             {
                 TickRoyal(t,trials,map);

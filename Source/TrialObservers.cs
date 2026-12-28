@@ -72,6 +72,7 @@ namespace RimRogue
         static void BeforeMining(Mineable __instance,Pawn __0,out (Map map,ThingDef def,int count) __state)
         {
             __state=default;
+            if(__0?.Faction==Faction.OfPlayer)RogueRun.Live?.CheckCommand("ore","mined rock or ore");
             if(__0?.Faction!=Faction.OfPlayer || RogueRun.Live?.Running("mine")==null)return;
             var def=__instance.def.building?.mineableThing;
             Map map=__instance.Map;
@@ -99,6 +100,7 @@ namespace RimRogue
             if(!__result || !__0 || TradeSession.giftMode)return;
             var run=RogueRun.Live;
             run?.TrialViolation("embargo","trade completed");
+            run?.CheckCommand("trade","trade completed");
             run?.TrialCount("sales",__state);
         }
         static void BeforeTravel(Caravan ___caravan,out PlanetTile __state) => __state=___caravan.Tile;

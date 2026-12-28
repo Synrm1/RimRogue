@@ -1,0 +1,45 @@
+<Defs>
+  <ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RimRogue_SacredRelic</defName>
+    <thingClass>RimRogue.SacredRelic</thingClass>
+    <label>sacred relic</label>
+    <description>A sacred tablet entrusted to the colony for a Rogue Trial. Its custodians reclaim it at the end of the trial.</description>
+    <graphicData>
+      <texPath>Things/Item/Relic/RelicInertTablet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <thingCategories><li>InertRelics</li></thingCategories>
+    <statBases>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>250</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>500</MarketValue>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RimRogue_BasilicaStone</defName>
+    <thingClass>RimRogue.BasilicaStone</thingClass>
+    <label>basilica altar</label>
+    <description>The center of the Grand Basilica. Install it in a broad clearing and select Plan basilica to place the blueprints. Its custodians reclaim the altar after the trial.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/Altars/Altar1x1</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsSpecial</li></thingCategories>
+    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+    <statBases>
+      <Mass>25</Mass>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <MarketValue>250</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+</Defs>

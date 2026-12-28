@@ -25,6 +25,12 @@ namespace RimRogue
             }
             Watch(typeof(MapTemperature),"get_OutdoorTemp",nameof(ParadiseTemperature));
             ObserveTrials(Watch);
+            if(ModsConfig.IdeologyActive)
+            {
+                InstallGrove(h);
+                InstallBelief(h);
+                InstallAscension(h);
+            }
             if(ModsConfig.OdysseyActive)
             {
                 InstallOdysseyResources(h);

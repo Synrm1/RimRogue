@@ -76,6 +76,7 @@ namespace RimRogue
         internal void WorkshopProduct(Thing item)
         {
             if(item==null || ActiveCount==0)return;
+            BeliefProduct(item);
             var d=item.def;
             if(Running("wararms")!=null && IndustrialGun(d))MarkTrial("wararms",d.defName);
             if(Running("bionics")!=null && IsBionic(d))TrialCount("bionics",item.stackCount);
