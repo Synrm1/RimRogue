@@ -28,7 +28,9 @@ namespace RimRogue
         {
             double scale=state?.scale ?? TrialScale;
             int bonus=state?.qualityBonus ?? t.QualityBonus(scale);
-            return Trial.Reward(Scaled(t.Earnings(scale,bonus),wallet.trialFraction,out remainder),10);
+            int tenths=Scaled(t.Earnings(scale,bonus),wallet.trialFraction,out remainder);
+            // Apply the current reduction once, before rounding the preview or actual award.
+            return TrialWealth.Round((long)tenths*(100-TrialCut)/1000d);
         }
         // Include all home maps so moving the protagonist to an outpost cannot lower the challenge.
         internal double TrialScale
@@ -262,7 +264,8 @@ namespace RimRogue
         {
             if(GravshipInFlight)return "Wait for landing";
             if(t==null || !board.offers.Contains(t.id) || Now>=board.next) return "Offer expired";
-            if(ActiveCount>=QuestSlots) return "Slots full";
+            int locked=LockedQuestSlots;
+            if(ActiveCount+locked>=QuestSlots) return locked>0 ? "Slot opens in "+TrialClock(FirstUnlock) : "Slots full";
             if(!Here || !hero.Map.IsPlayerHome) return "Return home";
             if(TrialRequirement(t,hero.Map) is string requirement) return requirement;
             if(t.id=="power" && UsingPower()) return "Switch off power";
@@ -308,7 +311,9 @@ namespace RimRogue
 
         internal void AbandonTrial(Trial t)
         {
-            if(t!=null && Running(t.id) is TrialState state) FinishTrial(state,false,"abandoned");
+            if(t==null || Running(t.id) is not TrialState state)return;
+            ApplyForfeit(t,state);
+            FinishTrial(state,false,"abandoned");
         }
 
         private void FinishTrial(TrialState last,bool success,string why)
@@ -346,6 +351,7 @@ namespace RimRogue
 
         private void TickTrials()
         {
+            if(board.forfeits.Count>0)board.forfeits.RemoveAll(f=>f.until<=Now);
             if(ActiveCount>0)
                 foreach(var state in board.active.ToArray()) CheckTrial(state);
             EnsureTrials();

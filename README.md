@@ -238,17 +238,34 @@ Browse **170 standard trials**, [**22 Mythical encounters**](#mythical-encounter
 - **Tracking** — Use **Pin to map** to follow an accepted trial while playing. Trial cards show remaining objectives and, for scheduled attacks, wave timing and strength. You get a reminder with one day left. The game warns about actions such as trading during Isolationism or ordering work that risks a restriction.
 - **Miracles** — Divine Intervention warns which active combat trials you will forfeit by dismissing their attackers. Absolute Loyalty recruits and Divine Revelation conversions do not advance the matching trial objectives. Crops grown with Bountiful Harvest still count when harvested.
 - **Rewards** — The tables list **base permanent MP** at starting wealth. Visible payouts include wealth, quality and prestige. The game rounds to the nearest whole MP, with halves rounded up. [Prestige Challenges](#prestige-challenges) apply to that payout. Your RP balance has no effect. Completed trials have a 30-day cooldown.
-- **Progress** — Saving and loading preserves progress within the same life. Lowering the threat scale fails active trials. Failing or abandoning a trial pays nothing. Each trial’s reward is independent of previous wins or losses.
+- **Progress** — Saving and loading preserves progress within the same life. Lowering the threat scale fails active trials. Failed and abandoned trials pay nothing. Only confirming **Abandon trial** applies the [forfeiture penalties](#forfeiture-penalties).
 - **Time and risk** — Long commitments, dangerous conditions and multiple raids pay more permanent MP. The Shepherd starts at **150 permanent MP** for 60 days. At an 80% wealth bonus it pays **270 permanent MP** for 79 days. You can finish a task early, so a long deadline alone carries less weight than a mandatory survival period.
 - **Reincarnation** — Death and forced reincarnation end all unfinished trials without rewards. Each new life starts with fresh offers and empty quest slots. Progress, timers, restrictions and cooldowns from the previous life expire. Permanent MP already earned and unlocked quest slots carry over.
 
 The **time limit** starts at acceptance. Only new progress counts. When an objective calls for consecutive days, finish that stretch within the time limit. For example, at its starting difficulty A Place Called Home gives you 35 days to maintain high mood for 5 days in a row.
 
+#### Forfeiture penalties
+
+Abandoning a trial locks its slot for the duration below. The confirmation shows the exact RP loss based on the trial’s rarity at acceptance and your maximum RP when you abandon it. The game rounds to the nearest whole RP, rounds halves up and stops at zero.
+
+| Rarity | Slot locked | RP lost (% of maximum) | Temporary reduction to permanent MP from trials |
+|---|---:|---:|---:|
+| Common | 1 day | None | None |
+| Uncommon | 3 days | 2% | None |
+| Rare | 5 days | 5% | None |
+| Epic | 10 days | 10% | 10% for 10 days |
+| Legendary | 15 days | 20% | 25% for 15 days |
+| Mythical | 30 days | 30% | 50% for 30 days |
+
+Each slot unlocks independently. Hover over the countdown on the trial board to see every timer. The board still refreshes with the usual number of offers.
+
+Only the strongest active reduction applies when you **complete** a trial. The displayed payout updates as penalties expire. Permanent MP you already earned and rewards from other sources stay intact. Reincarnation clears the timers.
+
 ### Gravship travel with Odyssey
 
 Active trials keep their progress, pins, deadlines, difficulty and permanent MP rewards when the protagonist moves by gravship. If the ship leaves an anchored settlement without the protagonist, that settlement keeps its local trials.
 
-- **Raids** — Defeat the current attackers before lifting off. Leaving an active trial attack forfeits that trial. You can fly between waves. The next attack follows the original schedule and point budget at the new home. A wave due in flight waits for landing, provided the trial has time left.
+- **Raids** — Defeat the current attackers before lifting off. Leaving an active trial attack fails that trial. You can fly between waves. The next attack follows the original schedule and point budget at the new home. A wave due in flight waits for landing, provided the trial has time left.
 - **Calamities** — Trial conditions follow the ship for the remaining time. Unrelated conditions stay on their original maps. Ending a trial condition early still fails the trial.
 - **Travel time** — The deadline keeps running. Time aboard the ship neither breaks nor advances a consecutive mood or population goal. Passenger lists are checked again after landing.
 - **Prosperity** — Wealth is measured across all home maps. Moving the same cargo between homes does not count as growth.

@@ -10,7 +10,7 @@ namespace RimRogue
     {
         private Vector2 trialScroll;
         private readonly System.Collections.Generic.Dictionary<Trial,string> trialBlocks=new System.Collections.Generic.Dictionary<Trial,string>();
-        private int availabilityTick=-1, previousActive=-1;
+        private int availabilityTick=-1, previousActive=-1, previousLocks=-1;
         private double previousScale=-1;
         private float previewThreat;
         private Map previewMap;
@@ -24,7 +24,9 @@ namespace RimRogue
             var active=owner.ActiveTrials.ToList();
             var choices=owner.TrialOffers.ToList();
             double scale=owner.TrialScale;
-            if(previousScale!=scale || previewMap!=Find.CurrentMap || availabilityRun!=owner || previousActive!=active.Count || availabilityTick!=Find.TickManager.TicksGame/60)
+            int locked=owner.LockedQuestSlots;
+            if(previousScale!=scale || previewMap!=Find.CurrentMap || availabilityRun!=owner || previousActive!=active.Count ||
+                previousLocks!=locked || availabilityTick!=Find.TickManager.TicksGame/60)
             {
                 previousScale=scale;
                 previewMap=Find.CurrentMap;
@@ -32,11 +34,14 @@ namespace RimRogue
                 availabilityRun=owner;
                 availabilityTick=Find.TickManager.TicksGame/60;
                 previousActive=active.Count;
+                previousLocks=locked;
                 trialBlocks.Clear();
             }
 
             var slots=new Rect(0,area.y,area.width*.5f,34);
-            RogueUI.Label(slots,"Quest slots   "+active.Count+" / "+owner.QuestSlots,RogueUI.Cyan);
+            string usage=locked==0 ? active.Count+" / "+owner.QuestSlots :
+                (owner.QuestSlots-active.Count-locked)+" free of "+owner.QuestSlots;
+            RogueUI.Label(slots,"Quest slots   "+usage,RogueUI.Cyan);
             if(Prefs.DevMode)slots.width-=70;
             TooltipHandler.TipRegion(slots,RogueRun.StartingQuestSlots+" starting slots  ·  +"+(owner.QuestSlots-RogueRun.StartingQuestSlots)+" from endings\n"+
                 "Up to "+owner.TrialOfferLimit+" offers per refresh. Each extra slot adds one offer.\n"+
@@ -46,7 +51,15 @@ namespace RimRogue
                 owner.MythicalEncounterMenu();
             RogueUI.Label(new Rect(slots.xMax,area.y,area.width-slots.width,34),"Refresh in "+when,RogueUI.Muted,GameFont.Small,TextAnchor.MiddleRight);
 
-            var body=new Rect(0,area.y+38,area.width,area.height-38);
+            float header=38;
+            if(locked>0)
+            {
+                var row=new Rect(0,area.y+header,area.width,26);
+                RogueUI.Label(row,owner.LockedSlotSummary().Truncate(row.width),RogueUI.Gold);
+                TooltipHandler.TipRegion(row,owner.LockedSlotDetails());
+                header+=30;
+            }
+            var body=new Rect(0,area.y+header,area.width,area.height-header);
             float height=body.width<740 ? 166 : 132;
             float total=(active.Count+choices.Count)*height+(active.Count>0?30:0)+30+(choices.Count==0?48:0);
             var view=new Rect(0,0,body.width-18,Math.Max(body.height,total));
@@ -79,7 +92,8 @@ namespace RimRogue
             RogueUI.Label(new Rect(15,card.y+6,width,26),"???   /   Mythical trial",tint);
             RogueUI.Label(new Rect(15,card.y+34,width,card.height-70),MythicalWarning,RogueUI.Gold);
             RogueUI.Label(new Rect(15,card.yMax-32,width,24),"Details revealed on acceptance.",RogueUI.Muted);
-            string message=MythicalWarning+"\n\nThe objective, deadline and permanent MP reward are hidden until you accept. Effects may begin immediately. Abandoning the trial may leave lasting consequences.";
+            string message=MythicalWarning+"\n\nThe objective, deadline and permanent MP reward are hidden until you accept. Effects may begin immediately and can outlast the trial."+
+                "\n\nIf you abandon this trial\n"+run.ForfeitTerms(TrialTier.Mythical,false);
             TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),message);
             var action=new Rect(card.xMax-168,card.center.y-18,156,36);
             if(!RogueUI.Button(action,block==null ? "Accept the unknown" : "Unavailable",block==null,block==null,
@@ -159,9 +173,11 @@ namespace RimRogue
             string wealth=tier+"   ·   "+t.RatedMP(scale,qualityBonus).ToString("0.##")+" base permanent MP"+
                 "\nColony wealth   +"+TrialWealth.Bonus(scale)+"% permanent MP";
             if(qualityBonus>0) wealth+="\nBase includes the larger of the tier minimum and the +"+qualityBonus+"% quality adjustment.";
+            string cut=owner.TrialCutNotice();
+            if(cut!="")wealth+="\n"+cut+". The reduction applies at completion.";
             TooltipHandler.TipRegion(payout,wealth+"\nThe reward includes any prestige bonus.\n"+
                 "Difficulty and permanent MP follow the storyteller’s wealth curve.\n"+
-                "Accepting locks your terms. The wealth bonus reaches +150% at most.");
+                "Accepting locks the wealth bonus, up to +150%.");
             if(active && RogueUI.Button(new Rect(payout.x,payout.yMax+3,156,34),state.pinned ? "Unpin from map" : "Pin to map",selected:state.pinned))
                 state.pinned=!state.pinned;
             if(RogueUI.Button(new Rect(payout.x,active ? payout.yMax+42 : card.center.y-4,156,36),active?"Abandon trial":
@@ -171,11 +187,12 @@ namespace RimRogue
                 string text=active ? "Abandon "+t.title+"? You will lose your progress on this trial and receive no reward." :
                     t.title+"   ·   "+days+" days\n"+impact+"\n\n"+objective+"\n\n"+wealth+"\nReward   +"+mp+" permanent MP. "+
                     "Lowering the threat scale fails this trial. Unfinished trials expire at reincarnation.";
+                text+=(active ? "\n\n" : "\n\nIf you abandon this trial\n")+run.ForfeitTerms(tier,active);
                 if(!active && t.Encounter)text+="\n\n"+RogueRun.EncounterNotice(t.id);
                 if(!active && t.Raid)
                 {
                     text+="\n\n"+RogueRun.WavePlan(t,points)+"\nAbandoning the trial leaves attackers on the map. Dismissing them with Divine Intervention forfeits this reward.";
-                    if(ModsConfig.OdysseyActive)text+="\nLeaving by gravship during an attack forfeits this trial. Future waves follow you between attacks.";
+                    if(ModsConfig.OdysseyActive)text+="\nLeaving by gravship during an attack fails this trial. Future waves follow you between attacks.";
                 }
                 if(!active && t.id=="breach") text+="\n\nAll eligible captives will be released immediately. Abandoning the trial does not put them back.";
                 if(!active && t.id=="pandora") text+="\n\nThe first event triggers immediately. Further events arrive on days 3, 6, 9 and 12.";
@@ -183,7 +200,10 @@ namespace RimRogue
                     text+="\n\nThis calamity follows your gravship until the trial ends.";
                 var offerMap=Find.CurrentMap;
                 var confirm=Dialog_MessageBox.CreateConfirmation(text,()=>{
-                    if(active) run.AbandonTrial(t);
+                    if(active)
+                    {
+                        if(run.Running(t.id)==state) run.AbandonTrial(t);
+                    }
                     else if(offerMap!=Find.CurrentMap || run.TrialScale!=scale || run.TrialReward(t)!=mp)
                         Messages.Message("Trial terms changed. Review the new offer before accepting.",MessageTypeDefOf.RejectInput,false);
                     else run.AcceptTrial(t,points);
