@@ -291,7 +291,7 @@ namespace RimRogue
             new Trial(TrialGroup.Odyssey,TrialRule.Quantity,TrialTier.Epic,"nomad","Sky Nomad","Land a gravship in {0} different biomes.",55,3,60,8),
             new Trial(TrialGroup.Ordeal,TrialRule.Survive,TrialTier.Legendary,"longwinter","The Long Winter","Survive volcanic winter, a cold snap and an eclipse together.",150,0,30),
             new Trial(TrialGroup.Ordeal,TrialRule.Quantity,TrialTier.Mythical,"conquer","World Conqueror","Destroy {0} hostile settlements.",300,5,90,10),
-            new Trial(TrialGroup.Ordeal,TrialRule.Raid,TrialTier.Mythical,"rebellion","Mortal Rebellion","Survive 5 raids, 6 days apart. No shops, miracles or purchased powers.",275,5,30),
+            new Trial(TrialGroup.Ordeal,TrialRule.Raid,TrialTier.Mythical,"rebellion","Mortal Rebellion","Survive 5 raids, 6 days apart. No shops or purchased powers. Miracles remain available.",275,5,30),
             new Trial(TrialGroup.Ordeal,TrialRule.Survive,TrialTier.Mythical,"deathless","A World Without Death","Keep 10+ colonists. No colonist or prisoner may die.",350,0,120),
 
             new Trial(TrialGroup.Community,TrialRule.Survive,TrialTier.Legendary,"shepherd","The Shepherd","Keep at least 5 of your current colonists for {1} days without any colonist deaths.",150,0,60),

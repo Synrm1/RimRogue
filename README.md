@@ -627,7 +627,7 @@ The four optional trials use the installed mod’s conditions. Accepting one sta
 
 ### Ordeals
 
-The Last Man Standing, Wrath of the System, Mortal Rebellion, The Price of Power, The Final Bastion and Heaven’s Wrath require surviving the full time limit, even if you defeat the last wave early. Mortal Rebellion disables Rogue purchases, miracles, shop-bought psycasts and purchased Anomaly powers. The Long Winter starts all three conditions immediately.
+The Last Man Standing, Wrath of the System, Mortal Rebellion, The Price of Power, The Final Bastion and Heaven’s Wrath require surviving the full time limit, even if you defeat the last wave early. Mortal Rebellion disables Rogue purchases, shop-bought psycasts and purchased Anomaly powers. The Long Winter starts all three conditions immediately.
 
 | Trial | Tier | Objective | Scaling | Time limit | Base permanent MP |
 | --- | --- | --- | --- | ---: | ---: |
@@ -637,7 +637,7 @@ The Last Man Standing, Wrath of the System, Mortal Rebellion, The Price of Power
 | True Mortal | Mythical | Go without Rogue purchases, psycasts and purchased Anomaly powers. | Survival | 60 days | 225 |
 | The Long Winter | Legendary | Survive volcanic winter, a cold snap and an eclipse together. | Survival | 30 days | 150 |
 | World Conqueror | Mythical | Destroy 5 hostile settlements. | Quantity | 90 days | 300 |
-| Mortal Rebellion | Mythical | Survive 5 raids, 6 days apart. No shops, miracles or purchased powers. | Waves | 30 days | 275 |
+| Mortal Rebellion | Mythical | Survive 5 raids, 6 days apart. No shops or purchased powers. Miracles remain available. | Waves | 30 days | 275 |
 | A World Without Death | Mythical | Keep 10+ colonists. No colonist or prisoner may die. | Survival | 120 days | 350 |
 | Pandora’s Box | Legendary | Survive 15 days of random negative events, one every 3 days. | Fixed schedule | 15 days | 125 |
 | The Four Horsemen | Legendary | Survive a disease outbreak, toxic fallout, a psychic drone and an elite raid. | Elite raid | 15 days | 160 |
@@ -903,12 +903,13 @@ For example, with a +25% challenge, earning 200 permanent MP in the first 30 day
 | --- | ---: | --- |
 | Mortal Beginnings | +25% | Start with zero base skill levels and keep passions. Afterward, recover your lifetime peaks, including any new records from the challenge. At equal levels, keep the better XP progress. |
 | Sealed Vault | +10% | No deposits, repairs or withdrawals. Stored items stay safe. |
-| Forsaken | +15% | Miracles are unavailable. |
 | Genetic Purity | +15% | Suspend purchased endogenes and close the xenogene shop. Gene reservations stay in place. Requires Biotech. |
 | The Long Road | +25% | Begin with full RP. Daily RP recovery is halved after prestige bonuses. At the base rate, 100 available MP restores 1 RP every two days. |
-| A True Mortal | +30% | Suspend inherited psylinks, psycasts, Anomaly powers, beneficial Anomaly traits and Void touched. Requires Royalty or Anomaly. Miracles remain available unless you take Forsaken. |
+| A True Mortal | +30% | Suspend inherited psylinks, psycasts, Anomaly powers, beneficial Anomaly traits and Void touched. Requires Royalty or Anomaly. |
 
 ### Miracle Points
+
+Once unlocked, Miracles stay available through every Prestige Challenge and during trials that close the shops. The Exodus still blocks Paradise, and The Death of the Sun blocks Paradise on the affected map.
 
 Every prestige permanently increases your maximum by **1 Miracle Point**, plus **1 more for each full 10,000 Max Points sacrificed** in that prestige. The 500 Max Points you keep do not count. Sacrificing 9,999 earns 1 Miracle Point, 10,000 earns 2, and 20,000 earns 3. Leftover amounts do not carry into the next prestige.
 

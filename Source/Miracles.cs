@@ -60,7 +60,6 @@ namespace RimRogue
         internal string MiracleBlock(Miracle power)
         {
             if(Live!=this || hero.Dead || openingPending)return "Unavailable";
-            if(ChallengeActive("forsaken"))return "Forsaken";
             if(MissingExpansion(power) is string dlc)return "Requires "+dlc;
             if(LocalMiracle(power) && Find.CurrentMap==null)return "Select a map";
             if(power==Miracle.Paradise && Running("exodus")!=null)return "The Exodus";
@@ -71,7 +70,6 @@ namespace RimRogue
             if(power==Miracle.Paradise && Find.CurrentMap.gameConditionManager.GetActiveCondition(MiracleDefs.RimRogue_Paradise) is GameCondition climate)
                 return DaysRemaining(climate.TicksLeft);
             if(power==Miracle.SecondChance && secondChanceArmed)return "Armed";
-            if(TrialShopLocked)return "Trial restriction";
             return MiraclePoints<MiracleCost(power) ? "Insufficient points" : null;
         }
 
