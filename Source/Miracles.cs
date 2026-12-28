@@ -203,6 +203,8 @@ namespace RimRogue
             }
             if(power==Miracle.RewriteReality && HasCalamity)
                 return "Ending a required calamity early will fail the affected trials.";
+            if(power==Miracle.RewriteReality && Running("rpSuppress") is TrialState field && field.mapId==map?.uniqueID)
+                return "Removing a required condition will fail The Great Suppression.";
             if(power==Miracle.AbsoluteLoyalty)
             {
                 var solo=Running("solo") ?? Running("last");

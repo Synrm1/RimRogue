@@ -225,7 +225,7 @@ The Cryptoforge stern and bow pay equally in either order. Deadlife pays for the
 
 ## Rogue Trials
 
-Browse **144 standard trials**, [**15 Mythical encounters**](#mythical-encounters) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). Odyssey adds [20 trials](#odyssey-trials) in addition to Sky Nomad and No Safe Harbor.
+Browse **170 standard trials**, [**22 Mythical encounters**](#mythical-encounters), [**8 optional Royalty trials**](#expanded-royalty-trials) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). See the [Royalty](#royalty) and [Odyssey](#odyssey-trials) tables for expansion-specific objectives.
 
 **Mythical offers are a blind choice.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map.
 
@@ -283,7 +283,7 @@ Fishing counts actual catches, including fish added to local waters by mods. Ast
 
 ### Mythical encounters
 
-These encounters appear in the normal Mythical offer pool. Each occupies one quest slot. You can run one encounter at a time alongside compatible standard trials. All except The Exodus have fixed deadlines. The rewards are **base permanent MP** before wealth, prestige and challenge bonuses.
+These encounters appear in the normal Mythical offer pool. Each occupies one quest slot. You can run one encounter at a time alongside compatible standard trials. Arrows indicate how deadlines change from starting wealth to maximum difficulty. Rewards are **base permanent MP** before wealth, prestige and challenge bonuses.
 
 Saves from the Mythical Trials beta use the same encounters. Back up your save before updating. Older builds without these encounters cannot load the new world objects and conditions reliably.
 
@@ -302,6 +302,13 @@ Saves from the Mythical Trials beta use the same encounters. Back up your save b
 | The Death of the Sun | Survive without daylight, outdoor crop growth or solar power. The temperature drops 2°C per day to 60°C below normal. | 60 | 300 |
 | The Age of Silence | Hold a powered settlement through a blackout and four raids. Colony mechs, powered limbs and implant bonuses go offline. Vital replacements retain basic function. | 45 | 300 |
 | The Crown in Exile · Royalty | Protect a noble and three retainers through two attacks, then escort the four visitors by caravan to the designated port. | 30 | 300 |
+| The Divine Right · Royalty | Protect the chosen noble. Meet rising demands every 10 days. Keep mood above 70% for the last 15 days. | 60 | 300 |
+| The Inquisition · Royalty | Endure 45–60 days of patrols. Each psycast increases suspicion and brings stronger imperial pursuers. | 45 → 60 | 325 |
+| The Crown of Madness · Royalty | Bring the crown’s wearer to the shrine of silence. The crown strengthens its wearer and torments those nearby. | 45 → 36 | 350 |
+| The Long Rebellion · Royalty | Destroy three imperial forward bases and defeat the expeditionary force. Imperial trade and aid are suspended. | 60 → 48 | 350 |
+| The Psychic Plague · Royalty | Recover samples from three sites and earn 500–2,500 research points to cure the colony. | 45 → 36 | 325 |
+| The God Emperor · Royalty | Defeat three lieutenants and their level-six commander while a psychic drone and enthralled raiders threaten the colony. | 60 → 48 | 350 |
+| The Fractured Mind · Royalty | The colony shares pain, mental strain and neural heat. Destroy three psychic anchors. | 45 → 36 | 350 |
 | No Safe Harbor · Odyssey | Land at three hunter relays, clear their defenders and use the navigation fragments to find and destroy the tracking core aboard the orbital flagship. | 45 | 350 |
 | The Exodus · Odyssey | Reach orbit with the surviving starting crew in seven days. Survive the planetary freeze. | 60–75 | 350 |
 | The Leviathan · Odyssey | Fight off hunter drones, disable three orbital weapons platforms and destroy the flagship reactor. | 60 | 350 |
@@ -321,6 +328,9 @@ Saves from the Mythical Trials beta use the same encounters. Back up your save b
 - In The Leviathan, each destroyed platform weakens future drone attacks. Keep enough fuel to reach the final signal.
 - In The World Eater, marked regions have a radius of 12–25 tiles. Infested settlements suspend trade and occupied maps risk mechanoid raids. Clearing the trial ends the infestation.
 - In The Black Box, the three faults stack. Flights cost 50% more fuel, launch cooldowns increase by 50% and landing accident chance rises by 15 percentage points. The faults end with the trial.
+- The Crown of Madness changes bearers when removed. Keep some distance from the wearer and bring them within five cells of the shrine. The Inquisition escalates at 3, 6, 9 and 12 casts.
+- The Psychic Plague spreads at close range and worsens when the afflicted cast. Once you have all three samples, ordinary research counts. You can also select a research bench and choose **Study psychic samples** even after finishing the tech tree.
+- Each lieutenant you defeat before facing the God Emperor removes one of his powers. The Emperor grows stronger in three phases.
 
 </details>
 
@@ -682,6 +692,56 @@ Each trial requires its expansion. Machine Lord requires a mechanitor and a gest
 | Psychic Ascension | Epic | Gain 2 psylink levels on the protagonist without buying them. | Deadline | 60 days | 60 |
 | Psychic Brotherhood | Epic | Have 3 companions with psylinks of level 3 or higher. | Deadline | 45 days | 70 |
 | Mind Over Matter | Epic | Win the raid using only melee attacks and psycasts. | Single raid | 10 days | 55 |
+
+The following 26 trials join the four above. Royalty also adds seven [Mythical encounters](#mythical-encounters) alongside The Crown in Exile. Any eligible colonist can contribute to ordinary tasks. Short-handed colonies can receive temporary visitors for court duties, speeches and guard assignments.
+
+The board checks research, workbenches, specialists, available powers, reachable sites and imperial relations as relevant. Trials supply their visitors, attacks, shipments, monuments and expedition sites. A champion can use a bonded persona weapon in a duel. Psychic Warfare forbids conventional weapon damage.
+
+Arrows show how deadlines change from starting wealth to maximum difficulty. Wealth can also raise the workload, quality requirement, survival period or enemy strength. The last column shows **base permanent MP**.
+
+| Trial | Rarity | Objective | Days | Base permanent MP |
+| --- | --- | --- | ---: | ---: |
+| Inner Peace | Common | Spend 12–60 hours meditating across the colony. | 15 → 19 | 5 |
+| Psychic Exercise | Common | Successfully perform 5–40 psycasts. | 15 → 19 | 8 |
+| Growing Power | Common | Grow 5–18 new patches of anima grass. | 15 → 19 | 10 |
+| Court Musician | Common | Play musical instruments for 6–30 hours across the colony. | 15 → 19 | 8 |
+| Noble Attire | Uncommon | Make 3–8 pieces of royal clothing (minimum grade rises from Normal to Excellent). | 20 → 25 | 15 |
+| The Royal Court | Uncommon | Build a throne room meeting Acolyte requirements. | 20 → 14 | 20 |
+| Mental Fortitude | Uncommon | Generate 500–2,000 neural heat by psycasting without a psychic breakdown. | 30 → 38 | 18 |
+| Cultivating Potential | Uncommon | Grow 20–60 new patches of anima grass. | 45 → 56 | 20 |
+| Imperial Connections | Uncommon | Use 3–5 different imperial permits. | 45 → 56 | 20 |
+| Words of Wisdom | Uncommon | Use 5–8 distinct noncombat psycasts. | 30 → 38 | 20 |
+| The Royal Orchestra | Uncommon | Craft a harp, a harpsichord and a piano (minimum grade rises from Normal to Excellent). | 30 → 21 | 24 |
+| Royal Hospitality | Rare | Meet a visiting noble’s bedroom, throne and clothing needs for 10–15 consecutive days. | 20 → 25 | 45 |
+| The King's Speech | Rare | Give 3–4 encouraging or inspirational throne speeches. | 90 → 113 | 30 |
+| Imperial Architect | Rare | Build the marked monument. Protect it for 10–15 days. | 30 → 35 | 45 |
+| The Praetorian Guard | Epic | Equip 3–5 colonists or visiting guards with matching prestige suits and helmets at the same time. | 45 → 56 | 75 |
+| Psychic Warfare | Epic | Defeat the raiders using psycasts alone. Mind-controlled enemies may harm one another. | 10 → 7 | 90 |
+| The Broken Shuttle | Epic | Stabilize the wounded imperial delegation. Repel the pursuit and escort the guests to their shuttle. | 15 → 11 | 70 |
+| The Witch Hunters | Epic | Defeat melee troops wearing psychic foil helmets and shield belts. | 10 → 7 | 75 |
+| The Emperor’s Commission | Epic | Make a matching Excellent+ prestige suit and helmet, and a Masterwork+ royal garment. | 60 → 42 | 85 |
+| The Psychic Duel | Epic | Choose one champion to defeat a hostile psycaster without help. | 10 → 7 | 85 |
+| The Imperial Banquet | Legendary | Prepare 100–200 lavish meals, an extremely impressive dining room and 4–8 beds by day 15. Keep guests safe, fed and free of mental breaks. | 20 → 27 | 125 |
+| The King's Ransom | Legendary | Clear the stronghold, rescue the noble and survive a counterattack before shuttle extraction. | 30 → 21 | 150 |
+| The Psychic Storm | Legendary | Destroy three psychic emitters. Colonists suffer double neural heat, mood loss and psychic disturbances. | 30 → 21 | 150 |
+| The Royal Treasury | Legendary | Defend 20–60 bullion parcels against 3–5 raids. Return at least 95% of the shipment. | 30 → 45 | 125 |
+| The Last Sanctuary | Legendary | Protect the new anima tree for 30–40 days. Grow 40–65 grass near it and complete a linking ritual there. | 30 → 40 | 150 |
+| The Great Suppression | Legendary | Destroy the psychic suppressor, toxic spewer, EMI dynamo and sun blocker affecting your settlement. | 30 → 21 | 180 |
+
+#### Expanded Royalty trials
+
+These eight trials require Royalty and the listed mod. VPE means Vanilla Psycasts Expanded. Empire and Deserters are the corresponding Vanilla Factions Expanded modules. The board checks the relevant progression system, faction or campaign before offering a trial.
+
+| Mod | Trial | Rarity | Objective | Days | Base permanent MP |
+| --- | --- | --- | --- | ---: | ---: |
+| VPE | The Psychic Scholar | Rare | Spend level points to learn 5–10 new VPE psycasts. | 60 → 75 | 40 |
+| VPE | Master of the Mind | Epic | Finish learning every psycast in one incomplete VPE path. | 90 → 63 | 90 |
+| VPE | The Psychic Triumvirate | Legendary | Develop three different VPE specialists with 2–4 powers each in distinct paths. | 60 → 42 | 125 |
+| Empire | Blood of the Empire | Epic | Advance one colonist by three imperial ranks. | 90 → 63 | 90 |
+| Empire | The Imperial Dynasty | Legendary | Maintain three nobles of Baron rank or higher for 5–15 consecutive days. | 60 → 70 | 150 |
+| Deserters | Wanted Criminal | Legendary | Maintain at least 75 imperial visibility for 30–45 consecutive days. | 60 → 75 | 125 |
+| Deserters | Behind Enemy Lines | Epic | Complete 3–5 successful Deserter operations. | 60 → 75 | 90 |
+| Deserters | Public Enemy Number One | Legendary | Reach 100 visibility, repel imperial retaliation and survive 15–25 days. | 45 → 55 | 200 |
 
 #### Anomaly
 

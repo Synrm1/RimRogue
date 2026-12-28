@@ -67,6 +67,7 @@ namespace RimRogue
 
         internal string RemainingObjectives(TrialState s)
         {
+            if(Trial.Get(s.id)?.RoyalOrder==true)return RoyalDetail(s);
             if(Trial.Get(s.id)?.Encounter==true)return EncounterDetail(s);
             if(s.id=="gravrobber")return "Recover site gravcores with any colonist. Shop purchases do not count.";
             switch(s.id)

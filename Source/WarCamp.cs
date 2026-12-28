@@ -50,6 +50,8 @@ namespace RimRogue
         {
             // The caravan can depart between two trial polls.
             RogueRun.Live?.CheckWarExit(this);
+            RogueRun.Live?.CheckEmperorExit(this);
+            RogueRun.Live?.CheckRebelExit(this);
             base.Notify_MyMapAboutToBeRemoved();
         }
     }

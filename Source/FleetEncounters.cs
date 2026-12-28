@@ -19,6 +19,7 @@ namespace RimRogue
 
         internal void BreakFleetNode(Site site,int thing)
         {
+            if(site is WarCamp camp && ClaimPsychicNode(camp,thing))return;
             var s=Running("leviathan") ?? Running("eater") ?? Running("blackbox");
             if(s==null || !s.nodes.TryGetValue(site.ID,out int target) || target!=thing ||
                 TrialTime(s)==0 || !s.destinations.Contains(site.ID) || s.bearers.Contains(site.ID))return;
@@ -104,11 +105,22 @@ namespace RimRogue
         private static bool InstallNode(TrialState s,Site site,Pawn visitor,string key)
         {
             var cell=TargetCell(site.Map,visitor,false);
+            // Drop pods can leave the first visitor inside a sealed pocket.
+            if(cell==default && site is WarCamp)
+            {
+                var map=site.Map;
+                cell=map.AllCells.Where(c=>c!=default && NodeCell(c,map) && !c.GetTerrain(map).IsSubstructure &&
+                    map.terrainGrid.FoundationAt(c)?.IsSubstructure!=true)
+                    .OrderBy(c=>c.DistanceToSquared(map.Center))
+                    .FirstOrDefault(c=>map.reachability.CanReachMapEdge(c,TraverseParms.For(TraverseMode.PassDoors)));
+            }
             if(cell==default)return false;
             var node=GenSpawn.Spawn(FleetDef(key),cell,site.Map);
             s.nodes[site.ID]=node.thingIDNumber;
-            Find.LetterStack.ReceiveLetter(node.LabelCap,"Destroy or deconstruct the marked "+node.Label+
-                " while your expedition is here.",LetterDefOf.NeutralEvent,node);
+            string instruction=key=="RoyalShrine"
+                ? "Bring the wearer of the crown of madness within five cells of the shrine."
+                : "Destroy or deconstruct the marked "+node.Label+" while your expedition is here.";
+            Find.LetterStack.ReceiveLetter(node.LabelCap,instruction,LetterDefOf.NeutralEvent,node);
             return true;
         }
 

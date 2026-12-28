@@ -42,6 +42,7 @@ namespace RimRogue
 
         internal static bool Listed(ThingDef d) => !Filters.Blocked(d) && Eligible(d);
         internal static bool Eligible(ThingDef d) => ThingSetMakerUtility.CanGenerate(d)
+            && d.defName is not ("RimRogue_RoyalGold" or "RimRogue_RoyalSilver" or "RimRogue_CursedCrown")
             && d.BaseMarketValue > 0f && !float.IsInfinity(d.BaseMarketValue);
 
         internal static Thing Make(ThingDef def, ThingDef stuff, QualityCategory quality)

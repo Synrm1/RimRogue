@@ -33,7 +33,8 @@ namespace RimRogue
         internal void MythicalEncounterMenu()
         {
             if(!Prefs.DevMode || !Here)return;
-            var choices=Trial.All.Where(t=>t.Encounter && (t.group!=TrialGroup.Odyssey || ModsConfig.OdysseyActive)).Select((t,index)=>
+            var choices=Trial.All.Where(t=>t.Encounter && (t.group!=TrialGroup.Odyssey || ModsConfig.OdysseyActive)
+                && (t.group!=TrialGroup.Royalty || ModsConfig.RoyaltyActive)).Select((t,index)=>
             {
                 string reason=board.offers.Contains(t.id) ? "Already offered" : TrialRequirement(t,hero.Map);
                 return new FloatMenuOption("Unknown encounter "+(index+1)+(reason==null ? "" : "  ·  Unavailable"),reason!=null ? null : ()=>

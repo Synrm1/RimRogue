@@ -50,6 +50,10 @@ namespace RimRogue
             Watch(typeof(Thing),"Ingested",null,nameof(Ate));
             if(ModsConfig.RoyaltyActive)
             {
+                InstallRoyalMind(h);
+                InstallRoyalBattle(h);
+                InstallRoyalCourt(h);
+                InstallRoyalPsychic(h);
                 Watch(typeof(Psycast),"get_CanCast",nameof(CastAllowed));
                 Watch(typeof(Psycast),"GizmoDisabled",nameof(DisablePsycast));
             }
@@ -212,6 +216,7 @@ namespace RimRogue
                 if(__state.companion)r.CompanionDied(__instance);
                 r.DeathDuringTrial(__instance,__0,__state.loss);
                 r.UndyingCasualty(__instance,__state.loss);
+                if(__state.loss)r.LinkedShock(__instance,true);
             }
             if (__instance == r.Hero)
             {

@@ -1,0 +1,31 @@
+<Defs>
+  <!-- Sealed consignments raise map wealth and are stealable. They are never mixed with the colony's own metals. -->
+  <ThingDef Name="RimRogue_CourtCargo" ParentName="ResourceBase" Abstract="True">
+    <description>A sealed imperial bullion shipment. Keep the consignment safe until its collection date.</description>
+    <tradeability>None</tradeability>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <Mass>12</Mass>
+      <MaxHitPoints>120</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_CourtCargo" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalGold</defName>
+    <label>sealed imperial gold</label>
+    <graphicData>
+      <texPath>Things/Item/Resource/Gold</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_CourtCargo" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalSilver</defName>
+    <label>sealed imperial silver</label>
+    <graphicData>
+      <texPath>Things/Item/Resource/Silver</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+  </ThingDef>
+</Defs>

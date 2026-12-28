@@ -103,6 +103,14 @@ namespace RimRogue
         }
         internal int Days(double scale)
         {
+            if(RoyalOrder)
+            {
+                if(id=="rbSanctuary" || id=="rbInquisition")
+                    return days+TrialWealth.Round((id=="rbSanctuary"?10:15)*scale*scale);
+                if(id=="rcchosen")return days;
+                if(rule==TrialRule.Encounter)return Reward(days,100-20*scale*scale);
+                if(rule==TrialRule.Quantity)return Reward(days,100+25*scale*scale);
+            }
             if(id is "exodus" or "fumes" or "blockade")
                 return days+TrialWealth.Round((id=="blockade" ? 5 : 15)*scale*scale);
             if(id is "firstflight" or "alphahunt" or "alphatame")return Reward(days,100-30*scale);
@@ -127,6 +135,7 @@ namespace RimRogue
         internal int QualityBonus(double scale) => QualitySteps(scale)*25;
 
         internal QualityCategory MinimumQuality(double scale) =>
+            id is "rcattire" or "rcmusic" ? CourtQuality(scale) :
             (QualityCategory)TrialWealth.Round((int)QualityCategory.Legendary*scale);
 
         // Meals use the recipe's food preference, including when a mod adds CompQuality.
@@ -333,7 +342,8 @@ namespace RimRogue
             new Trial(TrialGroup.Ordeal,TrialRule.Raid,TrialTier.Legendary,"wrath","Wrath of the System","Defeat 6 increasingly strong raids, 5 days apart.",150,6,30),
             new Trial(TrialGroup.Ordeal,TrialRule.Quantity,TrialTier.Mythical,"migration","The Great Migration","Abandon this settlement. Found a new one at least 100 tiles away and reach {0:N0} wealth there.",300,100000,60),
             new Trial(TrialGroup.Ordeal,TrialRule.Survive,TrialTier.Mythical,"mortal","True Mortal","Disable Rogue purchases, psycasts and purchased Anomaly powers for {1} days.",225,0,60)
-        }.Where(t=>t.conditionIncident==null || EventOffer.ExpansionIncident(t.conditionIncident)?.gameCondition?.defName==t.conditionIncident).ToArray();
+        }.Concat(MindTrials()).Concat(CourtTrials()).Concat(BattleTrials()).Concat(PsychicEncounters())
+            .Where(t=>t.conditionIncident==null || EventOffer.ExpansionIncident(t.conditionIncident)?.gameCondition?.defName==t.conditionIncident).ToArray();
         internal static Trial Get(string id) => id==null ? null : All.FirstOrDefault(t=>t.id==id);
         internal static int Reward(int amount,double percent) => (int)Math.Round(amount*percent/100d,MidpointRounding.AwayFromZero);
     }
@@ -387,6 +397,7 @@ namespace RimRogue
         public void ExposeData()
         {
             Scribe_Values.Look(ref id,"active");
+            if(Trial.Get(id)?.RoyalOrder==true)ExposeRoyal();
             if(id is "hospital" or "sanctuary" or "exile") ExposeGuests();
             if(id is "usurper" or "totalwar" or "undying") ExposeWar();
             if(id is "eye" or "sun" or "silence") ExposeDisasters();
@@ -415,6 +426,7 @@ namespace RimRogue
             // A missing bonus preserves the original payout of an older accepted trial.
             Scribe_Values.Look(ref qualityBonus,"qualityBonus");
             if(Trial.Get(id)?.GradedOrder==true) Scribe_Values.Look(ref minQuality,"weaponQuality",QualityCategory.Excellent);
+            if(id is "rcattire" or "rcmusic")Scribe_Values.Look(ref minQuality,"courtQuality",QualityCategory.Normal);
             // Feast of Kings always required Fine meals before tiered orders.
             if(id=="feast") Scribe_Values.Look(ref minQuality,"mealQuality",QualityCategory.Normal);
             if(Scribe.mode==LoadSaveMode.LoadingVars && goal<0 && Trial.Get(id) is Trial old)

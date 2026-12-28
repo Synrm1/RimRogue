@@ -1,0 +1,149 @@
+<Defs>
+  <HediffDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_Thrall</defName>
+    <label>imperial enthrallment</label>
+    <description>The Emperor's voice drowns out pain and fear.</description>
+    <stages><li><painFactor>0.3</painFactor></li></stages>
+  </HediffDef>
+  <JobDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_StudySamples</defName>
+    <driverClass>RimRogue.StudyPsychicSamples</driverClass>
+    <reportString>researching a cure for the psychic plague.</reportString>
+  </JobDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalEmitter</defName>
+    <graphicData><texPath>Things/Building/Misc/PsychicDroner</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>psychic emitter</label>
+    <description>Break the emitter to weaken the psychic storm.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalAnchor</defName>
+    <graphicData><texPath>Things/Building/Mech/ActivatorProximity</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>psychic anchor</label>
+    <description>Break this anchor to sever part of the psychic link.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalSample</defName>
+    <graphicData><texPath>Things/Building/Mech/ActivatorCountdown</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>psychic sample cache</label>
+    <description>Break open this cache to recover a sample for the cure.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalShrine</defName>
+    <graphicData><texPath>Things/Building/Misc/WeatherController</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>shrine of silence</label>
+    <description>Bring the wearer of the cursed crown within five cells of this shrine.</description>
+    <useHitPoints>false</useHitPoints>
+    <building><deconstructible>false</deconstructible></building>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalSuppressor</defName>
+    <graphicData><texPath>Things/Building/Misc/PsychicSuppressor</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>psychic suppressor</label>
+    <description>Destroy this machine to end the psychic suppression.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalSpewer</defName>
+    <graphicData><texPath>Things/Building/Misc/ToxicSpewer</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>toxic spewer</label>
+    <description>Destroy this machine to stop the toxic fallout.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalDynamo</defName>
+    <graphicData><texPath>Things/Building/Misc/EMIDynamo</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>EMI dynamo</label>
+    <description>Destroy this machine to restore electronic equipment.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalBlocker</defName>
+    <graphicData><texPath>Things/Building/Misc/SunBlocker</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <label>sun blocker</label>
+    <description>Destroy this machine to let the sun return.</description>
+  </ThingDef>
+  <ThingDef ParentName="ApparelBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_CursedCrown</defName>
+    <label>crown of madness</label>
+    <description>Whispers from the crown bend the wearer's mind. Remove it and it will choose another bearer. Bring it to the shrine of silence to break the curse.</description>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/CrownStellic/CrownStellic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases><MarketValue>0</MarketValue><Mass>0.9</Mass><EquipDelay>1</EquipDelay></statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>1.5</PsychicSensitivity><MeleeHitChance>0.35</MeleeHitChance>
+      <MeleeDodgeChance>0.35</MeleeDodgeChance><ShootingAccuracyPawn>0.25</ShootingAccuracyPawn>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>UpperHead</li></bodyPartGroups>
+      <parentTagDef>ApparelHead</parentTagDef>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/CrownStellic/CrownStellic</wornGraphicPath>
+      <layers><li>Overhead</li></layers>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+  </ThingDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_PsyPlague</defName>
+    <label>psychic plague</label>
+    <description>Nearby minds and psychic exertion feed this affliction. Recover the three caches and research the cure.</description>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>whispers</label></li>
+      <li><minSeverity>0.4</minSeverity><label>hallucinations</label><painOffset>0.1</painOffset></li>
+      <li><minSeverity>0.75</minSeverity><label>delirium</label><painOffset>0.2</painOffset></li>
+      <li><minSeverity>1</minSeverity><label>coma</label><capMods><li><capacity>Consciousness</capacity><setMax>0.2</setMax></li></capMods></li>
+    </stages>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_Sovereign</defName>
+    <label>imperial ascendance</label>
+    <description>Archotech augmentations protect the God Emperor. His defenses intensify as he takes damage.</description>
+    <isBad>false</isBad>
+    <initialSeverity>0.1</initialSeverity>
+    <stages>
+      <li><statFactors><IncomingDamageFactor>0.7</IncomingDamageFactor></statFactors><painFactor>0.25</painFactor></li>
+      <li><minSeverity>0.4</minSeverity><label>wrath</label><statFactors><IncomingDamageFactor>0.55</IncomingDamageFactor><MoveSpeed>1.3</MoveSpeed></statFactors><painFactor>0.2</painFactor></li>
+      <li><minSeverity>0.8</minSeverity><label>last stand</label><statFactors><IncomingDamageFactor>0.4</IncomingDamageFactor><MoveSpeed>1.5</MoveSpeed></statFactors><painFactor>0.1</painFactor></li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_EchoStorm</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>psychic storm</label><description>The air is full of screaming minds.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_EchoCrown</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>whispers from the crown</label><description>I can hear what it wants.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_EchoBreak</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>shared distress</label><description>Their thoughts became my own.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_EchoLoss</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>a severed mind</label><description>I felt the moment their mind went silent.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_EchoDrone</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>the imperial voice</label><description>A single voice commands me to kneel.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+</Defs>

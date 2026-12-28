@@ -149,7 +149,7 @@ namespace RimRogue
             RogueUI.Label(new Rect(15,card.yMax-34,width,24),detail.Truncate(width),RogueUI.Cyan);
             string impact=tier+"   ·   "+Trial.Impact(tier);
             string tip=impact+"\n\n"+objective+"\n"+detail+(extra!=null ? "\n"+extra : "");
-            if(t.Encounter)tip+="\n\n"+RogueRun.EncounterNotice(t.id);
+            if(t.Encounter && !t.RoyalOrder)tip+="\n\n"+RogueRun.EncounterNotice(t.id);
             if(t.Raid && (active || points>0))tip+="\n"+RogueRun.WavePlan(t,state?.raidPoints ?? points);
             TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),tip);
             int mp=owner.TrialReward(t);

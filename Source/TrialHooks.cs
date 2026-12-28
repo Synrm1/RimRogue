@@ -45,6 +45,7 @@ namespace RimRogue
         }
         static void MoodBreak(Pawn ___pawn,bool __result,bool __4)
         {
+            if(__result && ___pawn?.IsFreeColonist==true)RogueRun.Live?.LinkedShock(___pawn,false);
             if(__result && __4 && ___pawn.IsFreeColonist) RogueRun.Live?.TrialViolation("breaks","mental break");
         }
         static void Ate(Thing __instance,Pawn __0)
@@ -75,6 +76,7 @@ namespace RimRogue
             d?.ingestible?.drugCategory==DrugCategory.Hard;
         internal void TrialCount(string key,float amount)
         {
+            if(key=="science" && amount>0)CureResearch(amount);
             if(amount>0 && Running(key) is TrialState state && TrialTime(state)>0) state.progress+=amount;
         }
         internal void TrialViolation(string key,string reason)
