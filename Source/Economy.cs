@@ -103,6 +103,7 @@ namespace RimRogue
                 if(lastRPDay<0) lastRPDay=Math.Max(0,(Now-started)/Day);
             }
             if (Active && wallet == null) InitializeEconomy();
+            if(Running("rpSuppress")!=null)LongEventHandler.ExecuteWhenFinished(RestoreSuppressionSites);
         }
 
         private void ExposeEconomy()

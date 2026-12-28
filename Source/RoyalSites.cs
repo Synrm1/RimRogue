@@ -63,7 +63,8 @@ namespace RimRogue
                 for(int i=0;i<4;i++)
                 {
                     var d=MachineCondition(i);
-                    if(d==null || present.Any(c=>c.def==d || !c.def.CanCoexistWith(d) || !d.CanCoexistWith(c.def)))return "Conflicting map condition";
+                    if(d==null || FleetDef(machines[i])==null || FleetDef(machines[i]+"Site")==null)return "Missing suppression equipment";
+                    if(present.Any(c=>c.def==d || !c.def.CanCoexistWith(d) || !d.CanCoexistWith(c.def)))return "Conflicting map condition";
                 }
             }
             if(t.id=="rpCrown" && (CrownDef==null || !crew.Any(CanBearCrown)))return "No eligible bearer";
@@ -123,6 +124,76 @@ namespace RimRogue
             return true;
         }
 
+        // Generate the objective with its camp, before caravan or pod passengers spawn.
+        // The trial already owns one condition per machine on the original home map.
+        internal void PrepareSuppressionSite(WarCamp camp)
+        {
+            var s=Running("rpSuppress");
+            if(s==null || !camp.HasMap || s.rescued.Contains(camp.ID))return;
+            int index=s.warSites.IndexOf(camp.ID);
+            if(index>=0 && index<machines.Length)EnsureMachine(s,camp,index);
+        }
+
+        private void RestoreSuppressionSites()
+        {
+            var s=Running("rpSuppress");
+            if(s==null)return;
+            foreach(int id in s.warSites)
+                if(WarSite(id) is WarCamp camp)PrepareSuppressionSite(camp);
+        }
+
+        private static IntVec3 MachinePosition(Map map,ThingDef def)
+        {
+            bool compact=def.size.x==1;
+            var bounds=new CellRect(2,2,map.Size.x-4,map.Size.z-4);
+            bool Clear(IntVec3 cell)=>NodeCell(cell,map) && !cell.GetTerrain(map).IsSubstructure &&
+                map.terrainGrid.FoundationAt(cell)?.IsSubstructure!=true && !cell.Fogged(map) &&
+                (compact || !cell.Roofed(map));
+            var candidates=GenRadial.RadialCellsAround(map.Center,60f,true);
+            if(compact)candidates=candidates.Concat(map.AllCells);
+            foreach(var cell in candidates)
+            {
+                if(!Clear(cell))continue;
+                var rect=GenAdj.OccupiedRect(cell,Rot4.North,def.size);
+                if(!rect.FullyContainedWithin(bounds) || !rect.All(Clear))continue;
+                // Leave an approach outside the footprint, even for an enclosed camp.
+                if(rect.AdjacentCellsCardinal.Any(c=>c.Standable(map) && !c.Fogged(map) &&
+                    map.reachability.CanReachMapEdge(c,TraverseParms.For(TraverseMode.PassDoors))))return cell;
+            }
+            return IntVec3.Invalid;
+        }
+
+        private static void EnsureMachine(TrialState s,WarCamp camp,int index)
+        {
+            var map=camp.Map;
+            var compact=FleetDef(machines[index]);
+            var full=FleetDef(machines[index]+"Site");
+            if(compact==null || full==null)return;
+            // Reconnect existing targets even if the save is missing its node ID.
+            var node=map.listerThings.ThingsOfDef(full).FirstOrDefault() ?? map.listerThings.ThingsOfDef(compact).FirstOrDefault();
+            if(node!=null)
+            {
+                s.nodes[camp.ID]=node.thingIDNumber;
+                return;
+            }
+            // Preserve existing buildings and cargo on crowded or modded maps.
+            var def=full;
+            var cell=MachinePosition(map,def);
+            if(!cell.IsValid)
+            {
+                def=compact;
+                cell=MachinePosition(map,def);
+            }
+            if(!cell.IsValid)return;
+            node=GenSpawn.Spawn(def,cell,map);
+            s.nodes[camp.ID]=node.thingIDNumber;
+            LongEventHandler.ExecuteWhenFinished(()=>{
+                if(node.Spawned)Find.LetterStack.ReceiveLetter("The Great Suppression · "+node.LabelCap,
+                    "Destroy or deconstruct the marked "+node.Label+" while your expedition is here to end its effect at home.",
+                    LetterDefOf.NeutralEvent,node);
+            });
+        }
+
         internal bool ClaimPsychicNode(WarCamp camp,int thing)
         {
             var s=board.active.FirstOrDefault(x=>x.id.StartsWith("rp",StringComparison.Ordinal) && x.warSites.Contains(camp.ID));
@@ -157,6 +228,7 @@ namespace RimRogue
                 var camp=WarSite(id);
                 if(camp==null){FinishTrial(s,false,"a marked site was lost");return;}
                 if(!camp.HasMap)continue;
+                if(s.id=="rpSuppress"){EnsureMachine(s,camp,i);continue;}
                 var visitor=camp.Map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>!p.Downed && !p.IsQuestLodger());
                 if(visitor==null)continue;
                 if(s.id=="rpEmperor"){TickCommander(s,camp,i);continue;}

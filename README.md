@@ -817,6 +817,8 @@ Arrows show how deadlines change from starting wealth to maximum difficulty. Wea
 | The Last Sanctuary | Legendary | Protect the new anima tree for 30–40 days. Grow 40–65 grass near it and complete a linking ritual there. | 30 → 40 | 150 |
 | The Great Suppression | Legendary | Destroy the psychic suppressor, toxic spewer, EMI dynamo and sun blocker affecting your settlement. | 30 → 21 | 180 |
 
+**The Great Suppression** creates four guarded sites. Each site generates its machine when you enter the map. Use the arrival letter to jump to the machine. Destroy or deconstruct it while your expedition is present to end the corresponding condition at home. You can tackle the four sites in any order.
+
 #### Expanded Royalty trials
 
 These eight trials require Royalty and the listed mod. VPE means Vanilla Psycasts Expanded. Empire and Deserters are the corresponding Vanilla Factions Expanded modules. The board checks the relevant progression system, faction or campaign before offering a trial.

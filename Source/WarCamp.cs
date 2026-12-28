@@ -27,6 +27,7 @@ namespace RimRogue
         {
             base.PostMapGenerate();
             var map=Map;
+            Current.Game?.GetComponent<RogueRun>()?.PrepareSuppressionSite(this);
             if(duplicate!=null)
             {
                 try

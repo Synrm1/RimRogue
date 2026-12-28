@@ -36,29 +36,54 @@
     <useHitPoints>false</useHitPoints>
     <building><deconstructible>false</deconstructible></building>
   </ThingDef>
-  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+  <ThingDef ParentName="RimRogue_ObjectiveBase" Name="RimRogue_SuppressorBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>RimRogue_RoyalSuppressor</defName>
-    <graphicData><texPath>Things/Building/Misc/PsychicSuppressor</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <graphicData><texPath>Things/Building/Misc/PsychicSuppressor</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.7,1.7)</drawSize></graphicData>
     <label>psychic suppressor</label>
     <description>Destroy this machine to end the psychic suppression.</description>
   </ThingDef>
-  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+  <ThingDef ParentName="RimRogue_ObjectiveBase" Name="RimRogue_SpewerBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>RimRogue_RoyalSpewer</defName>
-    <graphicData><texPath>Things/Building/Misc/ToxicSpewer</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <graphicData><texPath>Things/Building/Misc/ToxicSpewer</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.7,1.7)</drawSize></graphicData>
     <label>toxic spewer</label>
     <description>Destroy this machine to stop the toxic fallout.</description>
   </ThingDef>
-  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+  <ThingDef ParentName="RimRogue_ObjectiveBase" Name="RimRogue_DynamoBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>RimRogue_RoyalDynamo</defName>
-    <graphicData><texPath>Things/Building/Misc/EMIDynamo</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <graphicData><texPath>Things/Building/Misc/EMIDynamo</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.7,1.7)</drawSize></graphicData>
     <label>EMI dynamo</label>
     <description>Destroy this machine to restore electronic equipment.</description>
   </ThingDef>
-  <ThingDef ParentName="RimRogue_ObjectiveBase" MayRequire="Ludeon.RimWorld.Royalty">
+  <ThingDef ParentName="RimRogue_ObjectiveBase" Name="RimRogue_BlockerBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>RimRogue_RoyalBlocker</defName>
-    <graphicData><texPath>Things/Building/Misc/SunBlocker</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <graphicData><texPath>Things/Building/Misc/SunBlocker</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.7,1.7)</drawSize></graphicData>
     <label>sun blocker</label>
     <description>Destroy this machine to let the sun return.</description>
+  </ThingDef>
+  <!-- Give generated machines their full footprint. Existing one-cell targets stay safe on reload. -->
+  <ThingDef ParentName="RimRogue_SuppressorBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalSuppressorSite</defName>
+    <size>(6,6)</size>
+    <passability>Impassable</passability>
+    <graphicData><drawSize>(8.5,8.5)</drawSize><drawOffset>(0,0,0.2)</drawOffset></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_SpewerBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalSpewerSite</defName>
+    <size>(6,5)</size>
+    <passability>Impassable</passability>
+    <graphicData><drawSize>(7.5,7.5)</drawSize><drawOffset>(0,0,0.4)</drawOffset></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DynamoBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalDynamoSite</defName>
+    <size>(6,4)</size>
+    <passability>Impassable</passability>
+    <graphicData><drawSize>(7.5,7.5)</drawSize><drawOffset>(0,0,-0.2)</drawOffset></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_BlockerBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>RimRogue_RoyalBlockerSite</defName>
+    <size>(6,4)</size>
+    <passability>Impassable</passability>
+    <graphicData><drawSize>(8.8,8.8)</drawSize><drawOffset>(0,0,0.6)</drawOffset></graphicData>
   </ThingDef>
   <ThingDef ParentName="ApparelBase" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>RimRogue_CursedCrown</defName>
