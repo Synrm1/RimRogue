@@ -31,6 +31,7 @@ namespace RimRogue
                 {
                     int index=s.warSites.IndexOf(site.ID);
                     if(index<0 || s.rescued.Contains(site.ID))continue;
+                    if(BioSiteTrial(s.id)){PrepareBioSite(s,camp);return;}
                     switch(s.id)
                     {
                         case "rpStorm":case "rpCrown":case "rpLinked":case "rpPlague":case "rpSuppress" when index<machines.Length:

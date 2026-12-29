@@ -139,7 +139,8 @@ namespace RimRogue
             boughtPsycasts.Clear();
             foreach(var active in previousBoard.active)
             {
-                if(Trial.Get(active.id)?.RoyalOrder==true) EndRoyal(active);
+                if(Trial.Get(active.id)?.Bio==true) EndBio(active);
+                else if(Trial.Get(active.id)?.RoyalOrder==true) EndRoyal(active);
                 else if(Trial.Get(active.id)?.IdeologyOrder==true) EndIdeologyOrder(active);
                 else if(Trial.Get(active.id)?.Encounter==true) EndEncounter(active);
                 else if(Trial.Get(active.id) is Trial t && t.OdysseyWork) EndOdyssey(t,active);

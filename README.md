@@ -227,9 +227,9 @@ The Cryptoforge stern and bow pay equally in either order. Deadlife pays for the
 
 ## Rogue Trials
 
-Browse **207 standard trials**, [**27 Mythical encounters**](#mythical-encounters), [**8 optional Royalty trials**](#expanded-royalty-trials) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). See the [Ideology](#ideology), [Royalty](#royalty) and [Odyssey](#odyssey-trials) tables for expansion-specific objectives.
+Browse **256 standard trials**, [**36 Mythical encounters**](#mythical-encounters), [**8 optional Royalty trials**](#expanded-royalty-trials) and up to **4 optional calamity trials** from [event packs](#optional-event-packs). See the [Biotech](#biotech), [Ideology](#ideology), [Royalty](#royalty) and [Odyssey](#odyssey-trials) tables for expansion-specific objectives.
 
-**Mythical offers are a blind choice in regular play.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map. Development mode reveals all Mythical offers for [testing](#testing-and-building).
+**Mythical offers are a blind choice in regular play.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map. Free and purchased offers stay hidden even in development mode. The [trial tester](#testing-and-building) shows the full catalog.
 
 [Trial rarity](#trial-rarity) · [Wealth scaling](#wealth-scaling) · [Task targets](#task-targets-by-wealth) · [Combat](#combat-trials) · [Production](#production-trials) · [Colony](#colony-trials) · [Restriction](#restriction-trials) · [Calamity](#calamity-trials) · [Ordeals](#ordeals) · [Community](#community-trials) · [Exploration](#exploration-trials) · [DLC](#dlc-trials)
 
@@ -360,6 +360,15 @@ Saves from the Mythical Trials beta use the same encounters. Back up your save b
 | The Leviathan · Odyssey | Fight off hunter drones, disable three orbital weapons platforms and destroy the flagship reactor. | 60 | 350 |
 | The World Eater · Odyssey | Destroy three controllers as mechanoid infestations spread every seven days. | 45 | 350 |
 | The Black Box · Odyssey | Recover three archive fragments, defeat copies of the boarding party and recover the flight recording in orbit. | 45 | 300 |
+| The Great Mutation · Biotech | Survive 45 days of accumulating temporary mutations. Every five days each colonist receives another genetic change. | 45 | 350 |
+| The Machine Uprising · Biotech | Destroy three transmission stations. A growing number of your mechanoids will turn hostile every few days. Save at least one. | 55 → 44 | 400 |
+| The Last Humans · Biotech | Recover samples at three laboratories to cure a worsening plague. Human recruitment is blocked for 60 days. Survive until quarantine ends. | 60 | 350 |
+| The Red Sun · Biotech | Survive 45 days of toxic sunlight. Shelter under roofs or use genetic toxin resistance. | 45 | 375 |
+| The Blood Moon · Biotech | Defeat hunting parties to reveal 3 → 4 strongholds. Clear them and destroy the ancient progenitor to end the eclipse. | 55 → 44 | 400 |
+| The Perfect Replica · Biotech | Repel 3 → 4 generations of enhanced replicas at ten-day intervals, then destroy the laboratory. | 60 → 72 | 350 |
+| The Poisoned World · Biotech | Destroy three Waster industrial facilities. Pollution spreads at every settlement until the last facility falls. Pumps slow the spread. | 55 → 44 | 450 |
+| The Genesis Project · Biotech | Operate an assembler with two linked gene banks and a gene processor. Recover both laboratories' gene samples and implant 3 → 6 colonists with enhanced designs using the recovered material. Repel rival assaults. Designs require 2 → 6 complexity. | 65 → 52 | 500 |
+| The Mechanical God · Biotech | Defeat scouting waves, simultaneous bosses amid electronic interference, and hostile factories. Destroy the mechanical intelligence inside its fortress. | 70 → 56 | 600 |
 
 **Encounter tips**
 
@@ -719,6 +728,12 @@ Each trial requires its expansion. Machine Lord requires a mechanitor and a gest
 
 #### Biotech
 
+Biotech adds 49 more standard trials and nine [Mythical encounters](#mythical-encounters). Arrows show the change from starting wealth to maximum difficulty. The board checks your colony’s facilities, research and available pawns again when you accept. Companions can do ordinary work, fight and clear sites.
+
+Visiting donors, children, volunteer recipients and specialists are temporary. Keep visitors alive and on the home map, including during gravship moves. Leaving attackers or hostile factories behind fails the trial. Only the marked trial sites count. Destroy or deconstruct a marked terminal while a colonist is on the site map.
+
+Gene assembly trials check whole packs in linked, powered banks, the assembler’s complexity limit and any required archite capsules. Only implants assembled for the trial count when the objective requires both steps. Trial mutations disappear on completion, failure, abandonment and reincarnation. They never enter the protagonist’s permanent upgrades.
+
 | Trial | Tier | Objective | Scaling | Time limit | Base permanent MP |
 | --- | --- | --- | --- | ---: | ---: |
 | Machine Lord | Rare | Construct 5 new mechanoids. Resurrections do not count. | Quantity | 60 days | 35 |
@@ -726,6 +741,55 @@ Each trial requires its expansion. Machine Lord requires a mechanitor and a gest
 | Designer Life | Rare | Assemble and implant a xenogerm with at least 8 genes. | Quantity | 30 days | 40 |
 | Machine Supremacy | Epic | Defeat the raid using only your controlled mechanoids. | Single raid | 10 days | 55 |
 | Heavy Industry | Rare | Gestate 1 High or Ultra Mechtech mechanoid. | Quantity | 30 days | 40 |
+| Battery Powered | Common | Fully recharge 3 → 8 controlled mechs from 25% energy or lower. A new discharge starts another cycle. | Quantity | 30 → 80 days | 8 |
+| Automated Agriculture | Uncommon | Harvest 120 → 900 units of food with mechs. Colonists must leave food harvesting to mechs. | Quantity | 15 → 12 days | 18 |
+| Industrial Revolution | Rare | Have mechs manufacture goods worth 750 → 5500 silver. | Quantity | 20 → 16 days | 32 |
+| Expanding Influence | Rare | Increase total mechanitor bandwidth by 2 → 10 above the starting capacity. | Quantity | 25 → 20 days | 30 |
+| Reassembled | Rare | Resurrect 1 → 4 destroyed friendly mechanoids. | Quantity | 25 → 20 days | 40 |
+| The Machine Collective | Legendary | Keep three controlled mechanoids per human colonist for 30 → 40 consecutive days. | Duration | 48 → 53 days | 140 |
+| Post-Scarcity | Legendary | Rely on an active mech workforce for 20 → 30 days. Humans may not build, mine, farm, haul, clean or produce goods. | Duration | 20 → 30 days | 155 |
+| Scythe Squadron | Rare | Defeat a mass assault of scythers. | Enemy strength | 10 → 8 days | 35 |
+| Death from Afar | Rare | Repel a combined pikeman and lancer firing line. | Enemy strength | 10 → 8 days | 40 |
+| Walking Fortresses | Epic | Destroy an armored column of centipedes and legionaries. | Enemy strength | 15 → 12 days | 75 |
+| The Swarm | Epic | Defend against 3 → 6 waves of militors, two days apart. | Waves and strength | 18 → 14 days | 85 |
+| The Unholy Trinity | Legendary | Defeat a Diabolus, War Queen and Apocriton with their escorts in one assault. | Enemy strength | 20 → 16 days | 185 |
+| Genetic Diversity | Common | Acquire 3 → 7 new genepacks with distinct gene combinations. Visiting donors are provided. | Quantity | 15 → 12 days | 8 |
+| The Gene Bank | Uncommon | Store 6 → 24 different genes in powered gene banks at the same time. | Quantity | 20 → 16 days | 18 |
+| Genetic Research | Uncommon | Extract genepacks from 2 → 5 different xenotypes. Visiting donors are provided. | Quantity | 25 → 20 days | 22 |
+| Metabolic Equilibrium | Rare | Assemble and implant a xenogerm with zero metabolism and at least 3 → 12 complexity. | Complexity | 20 → 16 days | 40 |
+| Specialized Evolution | Rare | Assemble a xenogerm with 2 → 5 distinct skill-enhancing genes. | Quantity | 20 → 16 days | 35 |
+| Genetic Warfare | Rare | Assemble a xenogerm with 2 → 5 distinct combat enhancements. | Quantity | 20 → 16 days | 40 |
+| Adapt or Die | Rare | Implant a colonist with a new gene improving resistance to the local temperature extreme. | Deadline | 18 → 14 days | 38 |
+| Beyond the Genome | Epic | Assemble and implant a xenogerm with at least 7 → 22 complexity. | Complexity | 25 → 20 days | 65 |
+| Playing God | Epic | Assemble and implant a xenogerm containing at least 1 → 2 archite genes. | Quantity | 25 → 20 days | 75 |
+| A New Humanity | Epic | Implant the same newly assembled genetic design in 2 → 5 different colonists. Volunteer recipients are provided if needed. | Quantity | 30 → 24 days | 85 |
+| The Perfect Organism | Legendary | Assemble a xenogerm of complexity 10 → 24 or higher with at least two archite genes and nonnegative metabolism. | Complexity | 35 → 28 days | 170 |
+| Blood Bank | Common | Produce 3 → 10 hemogen packs by extraction. | Quantity | 15 → 12 days | 8 |
+| Well Fed | Uncommon | Keep every colonist who uses hemogen above 50% for 4 → 10 consecutive days. | Duration | 18 → 14 days | 20 |
+| Eternal Slumber | Uncommon | Complete 1 → 2 full deathrest cycles begun during the trial. | Quantity | 18 → 14 days | 22 |
+| The Crimson Chamber | Rare | Build a chamber with a deathrest bed and 2 → 5 functional deathrest devices, including a new device. | Quantity | 30 → 24 days | 40 |
+| A New Immortal | Epic | Create 1 → 2 new sanguophage colonists by gene implantation. Volunteers arrive if needed. | Quantity | 30 → 36 days | 70 |
+| The Sleeping Count | Epic | Protect a visiting sanguophage through a full deathrest and defeat the hunters. | Defense | 15 → 12 days | 75 |
+| Vampire Hunters | Epic | Destroy a hostile sanguophage and defeat the armed entourage at a marked stronghold. | Enemy strength | 24 → 19 days | 80 |
+| The Crimson Court | Legendary | Host a court of sanguophages for 15 → 21 days. Keep their hemogen above zero and repel the hunters. | Defense | 15 → 21 days | 150 |
+| Children of the Night | Legendary | Survive 30 → 40 days. Direct sunlight severely weakens every colonist. | Duration | 30 → 40 days | 130 |
+| Clean Industry | Rare | Maintain a working mech force for 20 → 28 days without increasing settlement pollution above the starting level. | Duration | 20 → 28 days | 40 |
+| Atomic Disposal | Epic | Destroy 25 → 120 wastepacks in wastepack atomizers. Wastepacks are supplied. | Quantity | 35 → 42 days | 75 |
+| Environmental Disaster | Legendary | Survive recurring pollution outbreaks for 25 → 40 days. Keep settlement pollution at or below 50%. | Duration | 25 → 40 days | 145 |
+| Eager Learner | Common | Keep one child's learning above 80% for 2 → 5 consecutive days. | Duration | 12 → 10 days | 10 |
+| Private Education | Uncommon | Have colonists complete 3 → 12 teaching sessions. | Quantity | 20 → 16 days | 20 |
+| Growing Minds | Rare | Help a child reach a growth moment at tier 5 → 8 or higher. | Growth tier | 35 → 42 days | 42 |
+| Artificial Childhood | Rare | Advance one child's biological age by 2 → 5 years inside a growth vat. | Quantity | 35 → 42 days | 45 |
+| The Orphanage | Epic | Shelter 3 → 6 orphaned children until their faction collects them. | Quantity | 12 → 17 days | 75 |
+| No Child Left Behind | Legendary | Defend 4 → 7 refugee children through repeated attacks. After the first day keep each child's mood and learning above 50%. | Defense | 18 → 25 days | 160 |
+| Neanderthal Onslaught | Rare | Defeat a mass melee assault of Neanderthals. | Enemy strength | 10 → 8 days | 40 |
+| Breathing Fire | Rare | Repel Impids armed with incendiary weapons. | Enemy strength | 10 → 8 days | 40 |
+| Chemical Warfare | Rare | Repel Wasters with tox gas weapons during a pollution outbreak. | Enemy strength | 12 → 10 days | 45 |
+| The Warborn | Epic | Defeat a heavily armed Hussar squad supplied with go-juice. | Enemy strength | 15 → 12 days | 75 |
+| Beneath the Mountain | Epic | Stop a Dirtmole breaching assault. | Enemy strength | 15 → 12 days | 70 |
+| The Genetic Menagerie | Epic | Survive 3 → 5 waves of distinct specialized xenotypes. | Waves and strength | 20 → 16 days | 85 |
+| Apex Humanity | Legendary | Defeat elite soldiers engineered for melee strength, speed, healing and damage resistance. | Enemy strength | 20 → 16 days | 150 |
+| The Blood Legion | Legendary | Defeat sanguophages and their armed human retainers during an eclipse. | Enemy strength | 20 → 16 days | 165 |
 
 #### Ideology
 
@@ -1015,7 +1079,7 @@ Enable development mode and open **Rim Rogue → Dev**. Use a spare save because
 - **Trial tester** lists the full trial catalog, including Mythical names and objectives. Search by name or internal ID and filter by group or rarity. Open the protagonist’s home map to spawn a trial.
   - **Spawn offer** puts the chosen trial first on the board without rerolling the other offers or changing the refresh timer. You can inspect an unavailable trial. Normal acceptance requirements apply.
   - **Start test** starts a real trial after confirmation. It skips the draw, slot limit and cooldown. The panel shows any unmet setup requirements or conflicts. Trial effects, permanent MP rewards and forfeiture penalties apply to this save.
-  - Turn off development mode to hide unaccepted Mythical offers again.
+  - Free and purchased Mythical offers stay concealed on the normal board until accepted.
 - **Add MP** adds the positive whole number you enter as permanent MP. The default is 1,000. Earnings bonuses do not multiply it. Use **Fill RP** separately to refill RP.
 - **Prestige** asks for confirmation, ends the life and opens the between-lives menu. It skips the ending and MP requirements, sets permanent MP to 500 and applies the usual upgrade reset, sacrifice bonus and Miracle Point rewards.
 - **Unlock everything** asks for confirmation and grants missing first-win milestones for enabled story endings, including trait and quest slots. It opens Miracles and Challenges and gives one Miracle Point if you have no capacity yet. Your colony keeps running. You get no story MP, purchases or additional prestige count. Repeating the action does not stack milestones.

@@ -138,7 +138,7 @@ namespace RimRogue
             var tier=t.TierAt(scale);
             var tint=tierColors[(int)tier];
             RogueUI.TrialFrame(card,tint,(int)tier);
-            if(!active && tier==TrialTier.Mythical && !Prefs.DevMode)
+            if(!active && tier==TrialTier.Mythical)
             {
                 DrawUnknownTrial(card,t,scale,tint);
                 return;
@@ -182,7 +182,7 @@ namespace RimRogue
             RogueUI.Label(new Rect(15,card.yMax-34,width,24),detail.Truncate(width),RogueUI.Cyan);
             string impact=tier+"   ·   "+Trial.Impact(tier);
             string tip=impact+"\n\n"+objective+"\n"+detail+(extra!=null ? "\n"+extra : "");
-            if(t.Encounter && !t.RoyalOrder && !t.IdeologyOrder)tip+="\n\n"+RogueRun.EncounterNotice(t.id);
+            if(t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio)tip+="\n\n"+RogueRun.EncounterNotice(t.id);
             if(t.Raid && (active || points>0))tip+="\n"+RogueRun.WavePlan(t,state?.raidPoints ?? points);
             TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),tip);
             int mp=owner.TrialReward(t);
@@ -216,7 +216,7 @@ namespace RimRogue
                     t.title+"   ·   "+days+" days\n"+impact+"\n\n"+objective+"\n\n"+wealth+"\nReward   +"+mp+" permanent MP. "+
                     "Lowering the threat scale fails this trial. Unfinished trials expire at reincarnation.";
                 text+=(active ? "\n\n" : "\n\nIf you abandon this trial\n")+run.ForfeitTerms(tier,active);
-                if(!active && t.Encounter && !t.RoyalOrder && !t.IdeologyOrder)text+="\n\n"+RogueRun.EncounterNotice(t.id);
+                if(!active && t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio)text+="\n\n"+RogueRun.EncounterNotice(t.id);
                 if(!active && t.Raid)
                 {
                     string wave=hunting ? "Immediate pack   ·   "+pack.count+" × "+pack.kind.LabelCap+"   ·   "+

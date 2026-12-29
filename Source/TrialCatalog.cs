@@ -105,6 +105,7 @@ namespace RimRogue
         }
         internal int Days(double scale)
         {
+            if(Bio)return BioDays(scale);
             if(IdeologyOrder)
             {
                 if(id=="im67")return days;
@@ -355,7 +356,7 @@ namespace RimRogue
             new Trial(TrialGroup.Ordeal,TrialRule.Quantity,TrialTier.Mythical,"migration","The Great Migration","Abandon this settlement. Found a new one at least 100 tiles away and reach {0:N0} wealth there.",300,100000,60),
             new Trial(TrialGroup.Ordeal,TrialRule.Survive,TrialTier.Mythical,"mortal","True Mortal","Disable Rogue purchases, psycasts and purchased Anomaly powers for {1} days.",225,0,60)
         }.Concat(MindTrials()).Concat(CourtTrials()).Concat(BattleTrials()).Concat(PsychicEncounters())
-            .Concat(BeliefTrials()).Concat(GroveTrials()).Concat(CrusadeTrials()).Concat(DoctrineTrials())
+            .Concat(BeliefTrials()).Concat(GroveTrials()).Concat(CrusadeTrials()).Concat(DoctrineTrials()).Concat(BiotechTrials())
             .Where(t=>t.conditionIncident==null || EventOffer.ExpansionIncident(t.conditionIncident)?.gameCondition?.defName==t.conditionIncident).ToArray();
         internal static Trial Get(string id) => id==null ? null : All.FirstOrDefault(t=>t.id==id);
         internal static int Reward(int amount,double percent) => (int)Math.Round(amount*percent/100d,MidpointRounding.AwayFromZero);
@@ -418,6 +419,7 @@ namespace RimRogue
         public void ExposeData()
         {
             Scribe_Values.Look(ref id,"active");
+            if(Trial.Get(id)?.Bio==true)ExposeBio();
             if(Trial.Get(id)?.IdeologyOrder==true)ExposeIdeologyOrder();
             if(Trial.Get(id)?.RoyalOrder==true)ExposeRoyal();
             if(id is "hospital" or "sanctuary" or "exile") ExposeGuests();

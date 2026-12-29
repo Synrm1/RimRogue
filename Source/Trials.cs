@@ -108,6 +108,7 @@ namespace RimRogue
         {
             if(RoyalOverlap(a,b) || RoyalOverlap(b,a))return true;
             if(IdeologyOverlap(a,b) || IdeologyOverlap(b,a))return true;
+            if(BioOverlap(a,b) || BioOverlap(b,a))return true;
             bool NeedsFlight(string id)=>id is "harbor" or "nomad" or "firstflight" or "pilot" or "haul" or "fumes" or "orbitalhome" or "exodus" or "leviathan" or "blackbox";
             if(a=="blockade" && NeedsFlight(b) || b=="blockade" && NeedsFlight(a))return true;
             if(a=="fumes" && b=="blackbox" || b=="fumes" && a=="blackbox")return true;
@@ -142,6 +143,7 @@ namespace RimRogue
             var overlap=board.active.FirstOrDefault(a=>Overlap(t.id,a.id));
             if(overlap!=null)return "Conflicts with "+Trial.Get(overlap.id).title;
             if(t.group==TrialGroup.Royalty && !ModsConfig.RoyaltyActive)return "Requires Royalty";
+            if(t.Bio)return BioRequirement(t,map);
             if(t.RoyalOrder)return RoyalRequirement(t,map);
             if(t.IdeologyOrder)return IdeologyRequirement(t,map);
             if(t.group==TrialGroup.Odyssey && !ModsConfig.OdysseyActive)return "Requires Odyssey";
@@ -306,13 +308,17 @@ namespace RimRogue
                 minQuality=t.MinimumQuality(scale),qualityBonus=t.QualityBonus(scale),moodPercent=t.MoodPercent(scale),
                 mapId=map.uniqueID,origin=map.Tile.tileId,
                 wealth=t.id=="wealth" ? HomeWealth() : 0,threat=Find.Storyteller.difficulty.threatScale,
-                raidPoints=t.Encounter || t.RoyalOrder || t.IdeologyCombat || t.id is "blockade" or "gravrobber" or "orbitalhome" ? Math.Max(350,TrialThreat())*(1f+.3f*(float)scale) : t.Raid ? raidPoints : 0 };
+                raidPoints=t.Encounter || t.RoyalOrder || t.IdeologyCombat || t.BioCombat || t.id is "blockade" or "gravrobber" or "orbitalhome" ? Math.Max(350,TrialThreat())*(1f+.3f*(float)scale) : t.Raid ? raidPoints : 0 };
             if(t.id=="migration") trials.oldHomes=Find.Maps.Where(m=>m.IsPlayerHome).Select(m=>m.Tile.tileId).ToList();
             if(t.id=="recruits") trials.recruits=People.Select(p=>p.thingIDNumber).ToList();
             StartActivity(t,trials);
             if(t.Milestone)StartMilestone(t,trials);
             if(t.group==TrialGroup.Community) StartCommunity(t,trials);
-            if(t.RoyalOrder)
+            if(t.Bio)
+            {
+                if(!BeginBio(trials,map))return false;
+            }
+            else if(t.RoyalOrder)
             {
                 if(!BeginRoyal(trials,map))return false;
             }
@@ -351,7 +357,8 @@ namespace RimRogue
             bool suppressed=SuspendsPowers;
             if(!board.active.Remove(last)) return;
             Trial t=Trial.Get(last.id);
-            if(t?.RoyalOrder==true)EndRoyal(last);
+            if(t?.Bio==true)EndBio(last);
+            else if(t?.RoyalOrder==true)EndRoyal(last);
             else if(t?.IdeologyOrder==true)EndIdeologyOrder(last);
             else if(t?.Encounter==true)EndEncounter(last);
             else if(t?.OdysseyWork==true)EndOdyssey(t,last);
@@ -393,7 +400,7 @@ namespace RimRogue
             var t=Trial.Get(trials.id);
             if(t==null || !board.active.Contains(trials))return;
             if(Find.Storyteller.difficulty.threatScale+.0001f<trials.threat ||
-                ((t.Raid || t.id=="blockade" || (t.RoyalOrder ? RoyalCombat(t) : t.IdeologyOrder ? t.IdeologyCombat : t.Encounter && EncounterCombat(t.id))) && !RaidsEnabled))
+                ((t.Raid || t.id=="blockade" || (t.Bio ? t.BioCombat : t.RoyalOrder ? RoyalCombat(t) : t.IdeologyOrder ? t.IdeologyCombat : t.Encounter && EncounterCombat(t.id))) && !RaidsEnabled))
             { FinishTrial(trials,false,"difficulty reduced");return; }
             if(t.Raid && trials.hurt)
             { FinishTrial(trials,false,t.id=="flawless" ? "a colonist took damage" : t.id=="defense" ? "the protagonist fought" : "the protagonist took damage");return; }
@@ -404,6 +411,11 @@ namespace RimRogue
                 return;
             }
             var map=TrialMap(trials);
+            if(t.Bio)
+            {
+                TickBio(t,trials,map);
+                return;
+            }
             if(t.IdeologyOrder)
             {
                 TickIdeologyOrder(t,trials,map);

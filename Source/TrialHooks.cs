@@ -10,7 +10,10 @@ namespace RimRogue
         static void Harvested(Pawn __0,Thing __1)
         {
             if(__0?.Faction==Faction.OfPlayer && __1?.def?.IsNutritionGivingIngestible==true)
+            {
                 RogueRun.Live?.TrialCount("harvest",__1.stackCount);
+                if(ModsConfig.BiotechActive)RogueRun.Live?.BioHarvest(__0,__1.stackCount);
+            }
         }
         static void Recruited(Pawn __0,Faction __1)
         {

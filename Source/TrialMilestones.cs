@@ -14,9 +14,10 @@ namespace RimRogue
             watch(typeof(Recipe_Surgery),"CheckSurgeryFail",nameof(TrialOperation),null);
             if(ModsConfig.BiotechActive)
             {
+                ObserveBiotech(watch);
                 watch(typeof(Building_GeneExtractor),"Finish",nameof(TrialGenepacks),nameof(BeforeTrialGenepacks));
                 watch(typeof(Building_GeneAssembler),"Finish",nameof(TrialXenogerms),nameof(BeforeTrialXenogerms));
-                watch(typeof(GeneUtility),"ImplantXenogermItem",nameof(TrialImplant),null);
+                watch(typeof(GeneUtility),"ImplantXenogermItem",nameof(TrialImplant),nameof(BeforeBioImplant));
             }
             if(ModsConfig.AnomalyActive)
                 watch(typeof(LordToil_PsychicRitual),"RitualCompleted",nameof(TrialPsychicRitual),null);
@@ -28,32 +29,44 @@ namespace RimRogue
             if(__result)RogueRun.Live?.TrialViolation("surgeon","a surgery failed");
             else RogueRun.Live?.TrialCount("surgeon",1);
         }
-        private static HashSet<Thing> GeneOutputBefore(Building source,ThingDef product,string id)
+        private static HashSet<Thing> GeneOutputBefore<T>(Building source,string id) where T:Thing
         {
-            if(source.Faction!=Faction.OfPlayer || !source.Spawned || RogueRun.Live?.Running(id)==null)return null;
-            return new HashSet<Thing>(source.Map.listerThings.ThingsOfDef(product));
+            var run=RogueRun.Live;
+            if(source.Faction!=Faction.OfPlayer || !source.Spawned || run==null ||
+                run.Running(id)==null && !(id=="extract" ? run.Running("bt27")!=null : run.MakingBioGerm))return null;
+            return new HashSet<Thing>(RogueRun.LooseGeneItems<T>(source.Map));
         }
-        private static void BeforeTrialGenepacks(Building_GeneExtractor __instance,out HashSet<Thing> __state)=>
-            __state=GeneOutputBefore(__instance,ThingDefOf.Genepack,"extract");
-        private static void TrialGenepacks(Building_GeneExtractor __instance,HashSet<Thing> __state)
+        private static void BeforeTrialGenepacks(Building_GeneExtractor __instance,out (HashSet<Thing> packs,Pawn donor) __state)=>
+            __state=(GeneOutputBefore<Genepack>(__instance,"extract"),__instance.innerContainer.OfType<Pawn>().FirstOrDefault());
+        private static void TrialGenepacks(Building_GeneExtractor __instance,(HashSet<Thing> packs,Pawn donor) __state)
         {
-            if(__state==null || !__instance.Spawned)return;
-            foreach(var pack in __instance.Map.listerThings.ThingsOfDef(ThingDefOf.Genepack).OfType<Genepack>())
-                if(!__state.Contains(pack) && pack.GeneSet!=null)
+            if(__state.packs==null || !__instance.Spawned)return;
+            foreach(var pack in RogueRun.LooseGeneItems<Genepack>(__instance.Map))
+                if(!__state.packs.Contains(pack) && pack.GeneSet!=null)
+                {
+                    if(__state.donor?.genes!=null)RogueRun.Live?.MarkTrial("bt27",RogueRun.Genotype(__state.donor));
                     foreach(var gene in pack.GeneSet.GenesListForReading)RogueRun.Live?.MarkTrial("extract",gene.defName);
+                }
         }
 
         private static void BeforeTrialXenogerms(Building_GeneAssembler __instance,out HashSet<Thing> __state)=>
-            __state=GeneOutputBefore(__instance,ThingDefOf.Xenogerm,"designer");
+            __state=GeneOutputBefore<Xenogerm>(__instance,"designer");
         private static void TrialXenogerms(Building_GeneAssembler __instance,HashSet<Thing> __state)
         {
-            if(__state==null || !__instance.Spawned || !(RogueRun.Live?.Running("designer") is TrialState state))return;
-            foreach(var germ in __instance.Map.listerThings.ThingsOfDef(ThingDefOf.Xenogerm).OfType<Xenogerm>())
-                if(!__state.Contains(germ) && germ.GeneSet?.GenesListForReading.Count>=state.goal)
-                    state.recruits.Add(germ.thingIDNumber);
+            if(__state==null || !__instance.Spawned)return;
+            foreach(var germ in RogueRun.LooseGeneItems<Xenogerm>(__instance.Map))
+                if(!__state.Contains(germ))
+                {
+                    RogueRun.Live?.BioAssembly(__instance,germ);
+                    if(RogueRun.Live?.Running("designer") is TrialState state && germ.GeneSet?.GenesListForReading.Count>=state.goal)
+                        state.recruits.Add(germ.thingIDNumber);
+                }
         }
-        private static void TrialImplant(Pawn __0,Xenogerm __1)
+        private static void BeforeBioImplant(Pawn __0,out HashSet<GeneDef> __state)=>__state=RogueRun.Live?.Running("bt31")!=null ?
+            __0.genes?.GenesListForReading.Where(g=>g.Active).Select(g=>g.def).ToHashSet() : null;
+        private static void TrialImplant(Pawn __0,Xenogerm __1,HashSet<GeneDef> __state)
         {
+            if(__0!=null)RogueRun.Live?.BioImplanted(__0,__1,__state);
             if(__0?.genes==null || __1==null || !(RogueRun.Live?.Running("designer") is TrialState state) ||
                 !state.recruits.Contains(__1.thingIDNumber))return;
             if(__1.GeneSet.GenesListForReading.Count(g=>__0.genes.Xenogenes.Any(x=>x.def==g))>=state.goal)
