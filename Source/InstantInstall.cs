@@ -25,6 +25,31 @@ namespace RimRogue
 
         internal static decimal Price(decimal silver) => decimal.Ceiling(decimal.Ceiling(silver / 10m) * 1.20m);
 
+        internal bool Same(InstallTarget other) => recipe==other?.recipe && part==other.part;
+
+        internal bool Available(Pawn pawn, ThingDef item) => Choices(pawn,Recipes(pawn,item)).Any(Same);
+
+        // A replacement removes the old limb and everything below it. Different
+        // implants can share a site (e.g. several brain implants).
+        internal bool Replaces(BodyPartRecord site)
+        {
+            if (!(recipe.Worker is Recipe_InstallArtificialBodyPart)) return false;
+            for (var p=site;p!=null;p=p.parent)
+                if (part==p) return true;
+            return false;
+        }
+
+        internal IEnumerable<Hediff> Displaced(Pawn pawn) =>
+            pawn.health.hediffSet.hediffs.Where(h=>Replaces(h.Part) &&
+                (h is Hediff_AddedPart || h is Hediff_Implant || h.def.countsAsAddedPartOrImplant));
+
+        private bool Excludes(InstallTarget other) =>
+            recipe.incompatibleWithHediffTags?.Any(t=>other.recipe.addsHediff.tags?.Contains(t)==true)==true;
+
+        internal bool Conflicts(InstallTarget other) =>
+            part==other.part && recipe.addsHediff==other.recipe.addsHediff ||
+            Replaces(other.part) || other.Replaces(part) || Excludes(other) || other.Excludes(this);
+
         internal static List<RecipeDef> Recipes(Pawn pawn, ThingDef item)
         {
             // Raw materials such as wood also occur in surgery recipes for improvised parts.
@@ -58,24 +83,38 @@ namespace RimRogue
             if (!Here || target == null || item == null || !ShopCart.Listed(item) || quote <= 0 || quote > RP) return false;
             // Validate again after the location menu and confirmation, including any
             // changes to anatomy, balance or settings while the menu was open.
-            if (!InstallTarget.Choices(hero,InstallTarget.Recipes(hero,item))
-                .Any(c => c.recipe == target.recipe && c.part == target.part)) return false;
+            if (!target.Available(hero,item)) return false;
             Thing unit = null;
             try
             {
                 unit = ShopCart.Make(item,material,quality);
                 if (InstallTarget.Price((decimal)unit.MarketValue) != quote) return false;
+                return InstallUnit(item,unit,target,quote);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[Rim Rogue] Could not prepare " + item.defName + " — " + ex);
+                return false;
+            }
+            finally { ReleaseUnit(unit); }
+        }
+
+        private static void ReleaseUnit(Thing unit)
+        {
+            if (unit != null && !unit.Destroyed && !unit.Spawned && unit.ParentHolder == null && unit.def.destroyable)
+                unit.Destroy();
+        }
+
+        private bool InstallUnit(ThingDef item, Thing unit, InstallTarget target, decimal quote)
+        {
+            try
+            {
                 // RimWorld's no-surgeon path handles missing parts and displaced implants.
                 target.recipe.Worker.ApplyOnPawn(hero,target.part,null,new List<Thing> { unit },null);
             }
             catch (Exception ex)
             {
                 Log.Warning("[Rim Rogue] Could not install " + item.defName + " — " + ex);
-            }
-            finally
-            {
-                if (unit != null && !unit.Destroyed && !unit.Spawned && unit.ParentHolder == null && unit.def.destroyable)
-                    unit.Destroy();
             }
             if (!hero.health.hediffSet.HasHediff(target.recipe.addsHediff,target.part)) return false;
             wallet.rp -= (int)quote;

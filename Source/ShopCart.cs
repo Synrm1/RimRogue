@@ -189,11 +189,9 @@ namespace RimRogue
             decimal available=10m*budget-Silver;
             foreach(var spec in list.goods)
             {
-                var item=DefDatabase<ThingDef>.GetNamedSilentFail(spec.item);
-                var material=spec.material==null ? null : DefDatabase<ThingDef>.GetNamedSilentFail(spec.material);
-                if(item==null || !Listed(item) || (spec.material!=null && material==null) ||
-                    item.MadeFromStuff!=(material!=null) ||
-                    (material!=null && !GenStuff.AllowedStuffsFor(item,TechLevel.Archotech,false).Contains(material)))
+                var item=spec.Item;
+                var material=spec.Material;
+                if(!spec.Available(item,material))
                 {
                     staged.Clear();
                     report="Unavailable item or material · "+spec.item;
