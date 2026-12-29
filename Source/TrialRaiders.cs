@@ -36,9 +36,10 @@ namespace RimRogue
         }
 
         private static AbilityDef CombatCast(string name) => DefDatabase<AbilityDef>.GetNamedSilentFail(name);
-        private static string SpecialistRequirement(Trial t,Map map)
+        private string SpecialistRequirement(Trial t,Map map)
         {
-            if(t.id=="hunt")return Predators(map).Any() ? null : "No suitable predators in this biome";
+            if(t.id=="hunt")return HuntPack(map,t.FirstRaidPoints(TrialThreatAt(map),TrialScale)).kind!=null ?
+                null : "No local predator pack fits the current threat points";
             for(int i=0;i<t.target;i++)
             {
                 string id=Squad(t.id,i);

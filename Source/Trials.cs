@@ -44,12 +44,13 @@ namespace RimRogue
                 return TrialWealth.Scale(silver);
             }
         }
-        internal float TrialThreat()
+        internal float TrialThreat() => Here ? TrialThreatAt(hero.Map) : 0;
+        private static float TrialThreatAt(Map map)
         {
-            if(!Here || !hero.Map.IsPlayerHome || !RaidsEnabled) return 0;
+            if(map==null || !map.IsPlayerHome || !RaidsEnabled) return 0;
             // Previewing an offer must not advance the game's random sequence.
             Rand.PushState();
-            try { return StorytellerUtility.DefaultThreatPointsNow(hero.Map); }
+            try { return StorytellerUtility.DefaultThreatPointsNow(map); }
             finally { Rand.PopState(); }
         }
         internal int TrialReward(Trial t) => PreviewWithChallenges(TrialPayout(t,Running(t.id),out _));
@@ -289,6 +290,11 @@ namespace RimRogue
         internal void AcceptTrial(Trial t,int raidPoints)
         {
             if(TrialBlock(t)!=null || (t.Raid && raidPoints<=0)) return;
+            if(t.id=="hunt" && raidPoints>t.FirstRaidPoints(TrialThreat(),TrialScale))
+            {
+                Messages.Message("Threat points changed. Review the pack again.",MessageTypeDefOf.RejectInput,false);
+                return;
+            }
             StartTrial(t,raidPoints);
         }
 

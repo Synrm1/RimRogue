@@ -63,6 +63,8 @@ namespace RimRogue
             Simultaneous || id is "horde" or "gauntlet" ? 0 : id=="nightterror" ? 3 : 5;
         internal int FirstRaidPoints(float threat,double scale)
         {
+            // A manhunter pack spends the map's actual storyteller budget, already scaled for wealth.
+            if(id=="hunt")return threat>0 && float.IsFinite(threat) ? (int)Math.Floor(threat) : 0;
             // Multi-wave trials already use the full storyteller budget. Single raids
             // blend its growth with the stable wealth points of all player homes.
             if(id=="odds") return Math.Max(1,TrialWealth.Round(1.5*threat));
@@ -74,7 +76,7 @@ namespace RimRogue
                 id=="army" ? 600 : id=="melee" ? 180 : id=="flawless" ? 200 :
                 id switch {
                     "marksmen"=>330, "mindstorm"=>360, "vanguard" or "shieldwall" or "bloodlust"=>440,
-                    "demolition"=>450, "blackout" or "mindover"=>400, "firestorm" or "hunt"=>350,
+                    "demolition"=>450, "blackout" or "mindover"=>400, "firestorm"=>350,
                     "ghosts" or "droppods" or "immortals" or "civilwar" or "machinesonly"=>500,
                     "juggernauts" or "livingdead"=>600, "horsemen"=>700,
                     "perfectsoldier"=>1200, _=>250

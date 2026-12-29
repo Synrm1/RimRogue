@@ -499,11 +499,13 @@ The trial lists below show starting values. Check the offer in-game for the exac
 
 **Raid trials send the first attack immediately**, except The Four Horsemen, which opens with a disease outbreak. Abandoning a trial leaves its attackers on the map. Extermination targets an existing settlement.
 
-Against the Odds uses 150% of the storyteller’s current threat budget and a deadline that falls from 10 days to 7. Other single raids combine the trial’s base points, your colony’s wealth points and the storyteller’s current threat budget. The storyteller also considers population, difficulty and recent setbacks. Check the raid points on the offer before accepting.
+Against the Odds uses 150% of the storyteller’s current threat budget and a deadline that falls from 10 days to 7. The Hunt uses 100% of the current budget. Other single raids combine the trial’s base points, your colony’s wealth points and the storyteller’s current threat budget. The storyteller also considers population, difficulty and recent setbacks. Check the raid points on the offer before accepting.
 
 Multi-wave trials start with the storyteller’s current threat points multiplied by `1 + 0.3 × √p`. The minimum starting budget before this multiplier is 100 points for ordinary waves, 300 for Night of Terror, 500 for The Gauntlet, The Price of Power, The Final Bastion, Heaven’s Wrath and Ragnarök, and 850 for Siege Masters. Each additional force adds 20% of the first force’s strength.
 
-**Specialist raids** check for a suitable hostile faction and the required equipment, genes and powers. The Swarm needs a hostile tribal faction. The Hunt draws predators from the local biome. The raid budget determines squad size. Special equipment, abilities and training apply only to the trial attackers.
+**Specialist raids** check for a suitable hostile faction and the required equipment, genes and powers. The Swarm needs a hostile tribal faction. The raid budget determines squad size. Special equipment, abilities and training apply only to the trial attackers.
+
+**The Hunt** uses RimWorld’s manhunter selection weights and pack sizes for local predators, including modded animals. The full pack must fit the map’s wealth-based storyteller budget. At 350 points, for example, four 75-point wolves fit but two 200-point bears do not. If no eligible pair fits, the trial is unavailable. Review the species, count and combat power per animal before confirming. A mod can give an animal abilities that its listed combat power understates.
 
 Bloodlust gives its fighters 40% more speed and melee damage and reduces pain by 70% for one day. Juggernauts take 40% less damage for one day. Ghost Division starts with two hours of psychic invisibility. Civil War copies combat skills and equipment quality from local colonists, repeating the roster when the raid is larger. Siege Masters sends two siege groups at once, each with its own mortar supplies.
 
@@ -532,7 +534,7 @@ Bloodlust gives its fighters 40% more speed and melee damage and reduces pain by
 | The Swarm | Epic | Defeat a tribal horde at 250% of normal threat points. | 250% threat | 10 days | 65 |
 | Bloodlust | Epic | Defeat swift melee raiders with reduced pain and increased damage. | Single raid | 10 days | 50 |
 | Behind Enemy Lines | Epic | Repel a drop-pod raid targeting the heart of your colony. | Single raid | 10 days | 65 |
-| The Hunt | Uncommon | Defeat a pack of manhunting predators. | Single raid | 10 days | 20 |
+| The Hunt | Uncommon | Defeat a pack of manhunting predators. | 100% of storyteller threat | 10 days | 20 |
 | Siege Masters | Legendary | Break two simultaneous sieges with mortars and ammunition. | Two siege camps | 15 days | 110 |
 | The Immortals | Epic | Defeat robust, fast-healing raiders with reduced pain. Requires Biotech. | Single raid | 10 days | 60 |
 | Civil War | Epic | Defeat a force mirroring your colonists’ combat skills and gear quality. | Single raid | 10 days | 75 |

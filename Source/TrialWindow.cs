@@ -203,6 +203,15 @@ namespace RimRogue
                 block==null ? "Accept trial" : block.Truncate(148),block==null,!active && block==null,block))
             {
                 var run=owner;
+                var offerMap=Find.CurrentMap;
+                bool hunting=!active && t.id=="hunt";
+                var pack=hunting ? run.HuntPack(offerMap,points) : default;
+                if(hunting && pack.kind==null)
+                {
+                    availabilityTick=-1;
+                    Messages.Message("No local predator pack fits the current threat points.",MessageTypeDefOf.RejectInput,false);
+                    return;
+                }
                 string text=active ? "Abandon "+t.title+"? You will lose your progress on this trial and receive no reward." :
                     t.title+"   ·   "+days+" days\n"+impact+"\n\n"+objective+"\n\n"+wealth+"\nReward   +"+mp+" permanent MP. "+
                     "Lowering the threat scale fails this trial. Unfinished trials expire at reincarnation.";
@@ -210,20 +219,22 @@ namespace RimRogue
                 if(!active && t.Encounter && !t.RoyalOrder && !t.IdeologyOrder)text+="\n\n"+RogueRun.EncounterNotice(t.id);
                 if(!active && t.Raid)
                 {
-                    text+="\n\n"+RogueRun.WavePlan(t,points)+"\nAbandoning the trial leaves attackers on the map. Dismissing them with Divine Intervention forfeits this reward.";
+                    string wave=hunting ? "Immediate pack   ·   "+pack.count+" × "+pack.kind.LabelCap+"   ·   "+
+                        pack.kind.combatPower.ToString("0.##")+" points each" : RogueRun.WavePlan(t,points);
+                    text+="\n\n"+wave+"\nAbandoning the trial leaves attackers on the map. Dismissing them with Divine Intervention forfeits this reward.";
                     if(ModsConfig.OdysseyActive)text+="\nLeaving by gravship during an attack fails this trial. Future waves follow you between attacks.";
                 }
                 if(!active && t.id=="breach") text+="\n\nAll eligible captives will be released immediately. Abandoning the trial does not put them back.";
                 if(!active && t.id=="pandora") text+="\n\nThe first event triggers immediately. Further events arrive on days 3, 6, 9 and 12.";
                 if(!active && t.Calamity && ModsConfig.OdysseyActive)
                     text+="\n\nThis calamity follows your gravship until the trial ends.";
-                var offerMap=Find.CurrentMap;
                 var confirm=Dialog_MessageBox.CreateConfirmation(text,()=>{
                     if(active)
                     {
                         if(run.Running(t.id)==state) run.AbandonTrial(t);
                     }
-                    else if(offerMap!=Find.CurrentMap || run.TrialScale!=scale || run.TrialReward(t)!=mp)
+                    else if(offerMap!=Find.CurrentMap || run.TrialScale!=scale || run.TrialReward(t)!=mp ||
+                        hunting && run.HuntPack(offerMap,points)!=pack)
                         Messages.Message("Trial terms changed. Review the new offer before accepting.",MessageTypeDefOf.RejectInput,false);
                     else run.AcceptTrial(t,points);
                     trialScroll=Vector2.zero;

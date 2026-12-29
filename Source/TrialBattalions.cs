@@ -131,15 +131,31 @@ namespace RimRogue
             }
         }
 
-        private static IEnumerable<PawnKindDef> Predators(Map map) => map.Biome.AllWildAnimals.Where(k=>
-            k.RaceProps.Animal && k.RaceProps.predator && k.combatPower>=30 && k.RaceProps.IsFlesh &&
-            !k.RaceProps.IsAnomalyEntity);
-
-        private static bool LaunchPredators(Map map,TrialState state,float points)
+        // Use the same pack for offer checks, confirmation and spawning. Opening or
+        // cancelling the dialog must neither reroll the species nor advance game RNG.
+        internal (PawnKindDef kind,int count) HuntPack(Map map,float points)
         {
-            if(!Predators(map).TryRandomElement(out var kind) ||
-                !RCellFinder.TryFindRandomPawnEntryCell(out var center,map,0))return false;
-            int count=Math.Max(3,(int)(points/kind.combatPower));
+            if(map==null || !float.IsFinite(points) || points<=0)return default;
+            Rand.PushState(Gen.HashCombineInt(map.uniqueID,board.next));
+            try
+            {
+                // RimWorld rounds the count and can force at least two animals.
+                // Exclude unaffordable pairs first, then cap the actual pack at the budget.
+                var candidates=map.Biome.AllWildAnimals.Where(k=>k?.race?.race is {Animal:true,predator:true,IsFlesh:true,IsAnomalyEntity:false}
+                    && k.canArriveManhunter && k.combatPower>=30 && k.combatPower*2<=points);
+                if(!candidates.TryRandomElementByWeight(k=>AggressiveAnimalIncidentUtility.AnimalWeight(k,points),out var kind))
+                    return default;
+                int count=Math.Min(AggressiveAnimalIncidentUtility.GetAnimalsCount(kind,points),
+                    (int)Math.Floor((double)points/kind.combatPower));
+                return count>=2 ? (kind,count) : default;
+            }
+            finally { Rand.PopState(); }
+        }
+
+        private bool LaunchPredators(Map map,TrialState state,float points)
+        {
+            var (kind,count)=HuntPack(map,points);
+            if(kind==null || !RCellFinder.TryFindRandomPawnEntryCell(out var center,map,0))return false;
             for(int i=0;i<count;i++)
             {
                 var pawn=PawnGenerator.GeneratePawn(kind);
@@ -149,7 +165,7 @@ namespace RimRogue
                 else pawn.Destroy();
             }
             if(state.raiders.Count==0)return false;
-            Find.LetterStack.ReceiveLetter("The Hunt","A pack of "+state.raiders.Count+" manhunting predators has arrived.",
+            Find.LetterStack.ReceiveLetter("The Hunt","Manhunting predators have arrived.\n\n"+state.raiders.Count+" × "+kind.LabelCap,
                 LetterDefOf.ThreatBig,state.raiders);
             return true;
         }
