@@ -51,6 +51,12 @@ namespace RimRogue
             Post(typeof(GravshipUtility),"NegativeLandingOutcomeFromQuality",nameof(BoxAccident));
             Post(typeof(Settlement),"get_CanTradeNow",nameof(InfestedTrade));
             Post(typeof(Settlement),"GetInspectString",nameof(InfestedInfo));
+            Post(typeof(Site),"PostMapGenerate",nameof(GeneratedExpeditionSite));
+        }
+        private static void GeneratedExpeditionSite(Site __instance)
+        {
+            // WarCamp has its own post-generation work after calling the base implementation.
+            if(__instance is not WarCamp)Current.Game?.GetComponent<RogueRun>()?.PrepareTrialSite(__instance);
         }
         private static void CorePickedUp(ThingOwner __instance,Thing __0)
         {

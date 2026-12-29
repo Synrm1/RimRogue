@@ -19,7 +19,7 @@ namespace RimRogue
             if(camp.rival is Pawn p && (p.Dead || p.IsPrisonerOfColony || p.Downed))CompleteSite(s,camp);
         }
 
-        private void TickCommander(TrialState s,WarCamp camp,int index)
+        private void DeployCommander(TrialState s,WarCamp camp,int index)
         {
             var map=camp.Map;
             bool boss=index==3;
@@ -30,7 +30,7 @@ namespace RimRogue
                 var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(SpecialistKind("industrial"),camp.Faction,
                     tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowAddictions:false,
                     developmentalStages:DevelopmentalStage.Adult));
-                pawn.Name=new NameSingle(commanders[index].CapitalizeFirst());
+                SetSiteTitle(pawn,commanders[index].CapitalizeFirst());
                 GenSpawn.Spawn(pawn,cell,map);
                 camp.rival=pawn;
                 EquipSpecialist("vanguard",pawn);
@@ -56,6 +56,13 @@ namespace RimRogue
                 LordMaker.MakeNewLord(camp.Faction,new LordJob_DefendBase(camp.Faction,cell,0),map,new[]{pawn});
                 Find.LetterStack.ReceiveLetter(pawn.LabelShortCap,"Defeat the commander at this stronghold. Death, capture or incapacitation counts.",LetterDefOf.ThreatBig,pawn);
             }
+        }
+
+        private void TickCommander(TrialState s,WarCamp camp,int index)
+        {
+            if(camp.rival==null)DeployCommander(s,camp,index);
+            var map=camp.Map;
+            bool boss=index==3;
             var rival=camp.rival;
             if(rival.DeadOrDowned || rival.IsPrisonerOfColony)
             {CompleteSite(s,camp);return;}

@@ -102,28 +102,6 @@ namespace RimRogue
                     TraverseParms.For(TraverseMode.PassDoors)));
         }
 
-        private static bool InstallNode(TrialState s,Site site,Pawn visitor,string key)
-        {
-            var cell=TargetCell(site.Map,visitor,false);
-            // Drop pods can leave the first visitor inside a sealed pocket.
-            if(cell==default && site is WarCamp)
-            {
-                var map=site.Map;
-                cell=map.AllCells.Where(c=>c!=default && NodeCell(c,map) && !c.GetTerrain(map).IsSubstructure &&
-                    map.terrainGrid.FoundationAt(c)?.IsSubstructure!=true)
-                    .OrderBy(c=>c.DistanceToSquared(map.Center))
-                    .FirstOrDefault(c=>map.reachability.CanReachMapEdge(c,TraverseParms.For(TraverseMode.PassDoors)));
-            }
-            if(cell==default)return false;
-            var node=GenSpawn.Spawn(FleetDef(key),cell,site.Map);
-            s.nodes[site.ID]=node.thingIDNumber;
-            string instruction=key=="RoyalShrine"
-                ? "Bring the wearer of the crown of madness within five cells of the shrine."
-                : "Destroy or deconstruct the marked "+node.Label+" while your expedition is here.";
-            Find.LetterStack.ReceiveLetter(node.LabelCap,instruction,LetterDefOf.NeutralEvent,node);
-            return true;
-        }
-
         private bool LaunchHunters(TrialState s,Map map,float points)
         {
             var victim=map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>!p.Downed);
@@ -203,25 +181,16 @@ namespace RimRogue
                 var site=Destination(id);
                 if(site==null){FinishTrial(s,false,"an objective was lost");return;}
                 var m=site.Map;
-                // A regenerated map or a stray explosion can remove an unclaimed objective.
-                if(m==null || (s.nodes.TryGetValue(id,out int nodeId) &&
-                    m.listerThings.AllThings.OfType<FleetObjective>().Any(n=>n.thingIDNumber==nodeId)))continue;
-                var visitor=m.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>!p.Downed && !p.IsQuestLodger());
-                if(visitor==null)continue;
+                if(m==null)continue;
                 bool last=s.destinations.Count==4 && id==s.destinations[3];
-                if(last && s.id=="blackbox")
+                if(last && s.id=="blackbox" && s.wave==0)
                 {
-                    if(s.wave==0)
-                    {
-                        if(!DeployDuplicates(s,m,visitor))FinishTrial(s,false,"could not locate the crew");
-                        return;
-                    }
-                    if(AttackersRemain(m,s))continue;
+                    var visitor=m.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>!p.Downed && !p.IsQuestLodger());
+                    if(visitor==null)continue;
+                    if(!DeployDuplicates(s,m,visitor))FinishTrial(s,false,"could not locate the crew");
+                    return;
                 }
-                string kind=s.id switch {
-                    "eater"=>"Controller", "blackbox"=>last ? "Recorder" : "Cipher", _=>last ? "Reactor" : "Battery"
-                };
-                if(!InstallNode(s,site,visitor,kind)){FinishTrial(s,false,"no accessible objective location");return;}
+                PrepareFleetTarget(s,site);
             }
             if(s.id=="eater")TickEater(s);
             else if(s.id=="leviathan" && Now>=s.nextWave)

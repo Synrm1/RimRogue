@@ -98,7 +98,7 @@ namespace RimRogue
                 GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(position,map,5),map);
                 if(priest)
                 {
-                    p.Name=new NameSingle("High Priest");
+                    SetSiteTitle(p,"High Priest");
                     if(DefDatabase<ThingDef>.GetNamedSilentFail("Apparel_PowerArmor")!=null)Gear(p,"Apparel_PowerArmor");
                     Train(p,SkillDefOf.Melee,14+TrialWealth.Round(6*s.scale));
                     site.rival=p;

@@ -27,7 +27,6 @@ namespace RimRogue
         {
             base.PostMapGenerate();
             var map=Map;
-            Current.Game?.GetComponent<RogueRun>()?.PrepareSuppressionSite(this);
             if(duplicate!=null)
             {
                 try
@@ -45,6 +44,7 @@ namespace RimRogue
                 }
             }
             defended=GenHostility.AnyHostileActiveThreatToPlayer(map,true,true);
+            Current.Game?.GetComponent<RogueRun>()?.PrepareTrialSite(this);
         }
 
         public override void Notify_MyMapAboutToBeRemoved()

@@ -184,20 +184,6 @@ namespace RimRogue
             return true;
         }
 
-        private bool InstallCore(TrialState s,Map map)
-        {
-            var cells=map.AllCells.Where(c=>c.GetTerrain(map).defName=="MechanoidPlatform" &&
-                c.Standable(map) && c.GetEdifice(map)==null && !c.Roofed(map)).ToList();
-            if(cells.Count==0)cells=map.AllCells.Where(c=>c.GetTerrain(map).defName=="MechanoidPlatform" &&
-                c.Standable(map) && c.GetEdifice(map)==null).ToList();
-            if(cells.Count==0)return false;
-            var target=cells.OrderBy(c=>c.DistanceToSquared(map.Center)).First();
-            var core=GenSpawn.Spawn(TrackerDef,target,map);
-            s.coreId=core.thingIDNumber;
-            Find.LetterStack.ReceiveLetter("Tracking core exposed","Destroy this antenna to stop the hunters.",LetterDefOf.ThreatBig,core);
-            return true;
-        }
-
         private void TickPursuit(TrialState s,Map map)
         {
             if(s.progress>=4)return;
@@ -210,7 +196,7 @@ namespace RimRogue
                 if(site.Map!=map || !map.mapPawns.FreeColonistsSpawned.Any())continue;
                 if(s.progress>=3)
                 {
-                    if(s.coreId<0 && !InstallCore(s,map)){FinishTrial(s,false,"no location for the core");return;}
+                    EnsureTrackingCore(s,map);
                     break;
                 }
                 if(GenHostility.AnyHostileActiveThreatToPlayer(map,true,true))continue;

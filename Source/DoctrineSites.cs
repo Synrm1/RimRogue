@@ -135,10 +135,7 @@ namespace RimRogue
                 var camp=WarSite(id);
                 if(camp==null){FinishTrial(s,false,"a marked site was lost");return;}
                 if(!camp.HasMap)continue;
-                var p=camp.Map.mapPawns.FreeColonistsSpawned.FirstOrDefault(x=>!x.Downed && !x.IsQuestLodger());
-                if(p==null)continue;
-                if(!s.nodes.TryGetValue(id,out int n) || !camp.Map.listerThings.AllThings.OfType<FleetObjective>().Any(o=>o.thingIDNumber==n))
-                    InstallNode(s,camp,p,DoctrineNode(s.id));
+                EnsureSiteNode(s,camp,DoctrineNode(s.id));
             }
         }
 

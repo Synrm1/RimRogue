@@ -96,8 +96,12 @@ namespace RimRogue
         {
             if(s.progress>=s.goal)return;
             foreach(int id in s.destinations)
-                if(Destination(id)==null && !s.milestones.Contains(id.ToString()))
-                { FinishTrial(s,false,"a marked gravcore was left behind");return; }
+            {
+                if(s.milestones.Contains(id.ToString()))continue;
+                var site=Destination(id);
+                if(site==null){FinishTrial(s,false,"a marked gravcore was left behind");return;}
+                if(site.HasMap)EnsureGravcore(s,site);
+            }
         }
     }
 }
