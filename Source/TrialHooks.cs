@@ -48,6 +48,7 @@ namespace RimRogue
         }
         static void MoodBreak(Pawn ___pawn,bool __result,bool __4)
         {
+            if(__result && ___pawn?.IsFreeColonist==true && ___pawn.MentalStateDef?.defName=="MurderousRage" && RogueRun.Live?.Running("an075") is TrialState rain)rain.hurt=true;
             if(__result && ___pawn?.IsFreeColonist==true)RogueRun.Live?.LinkedShock(___pawn,false);
             if(__result && __4 && ___pawn.IsFreeColonist) RogueRun.Live?.TrialViolation("breaks","mental break");
         }

@@ -1,0 +1,129 @@
+<Defs>
+  <ThingDef ParentName="RimRogue_ObjectiveBase" Name="RimRogue_DarkObjective" Abstract="True">
+    <graphicData><texPath>Things/Building/Misc/AncientTerminal/AncientTerminal</texPath></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_ContainmentDock</defName><label>quarantine dock</label>
+    <description>Open this dock with all sealed specimens present. Repel the ambushes before unloading.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_Distress</defName><label>distress recorder</label>
+    <description>Break the seal to recover the last message sent by this expedition.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_ShardCache</defName><label>sealed shard cache</label>
+    <description>Break the seal to recover a physical archotech shard.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_Pulse</defName><label>containment transmitter</label>
+    <description>Destroy this transmitter to disrupt the next containment breach.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_Outpost</defName><label>research archive</label>
+    <description>Break this seal to rescue the trapped researcher and recover the field notes.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_Nucleus</defName><label>fleshmass nucleus</label>
+    <description>Destroy the nucleus after recovering the research from both outposts.</description>
+    <graphicData><graphicClass>Graphic_Random</graphicClass><texPath>Things/Item/Special/FleshmassNeuralLump</texPath><drawSize>(3,3)</drawSize></graphicData>
+    <statBases><MaxHitPoints>1800</MaxHitPoints></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_Memory</defName><label>adaptive intelligence</label>
+    <description>Destroy this intelligence to end the pursuit.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_Signal</defName><label>breach component</label>
+    <description>Recover this component to disrupt the false awakening.</description>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_FalseGod</defName><label>false god</label>
+    <description>Destroy the intelligence and eliminate its defenders to seal the breach.</description>
+    <graphicData><graphicClass>Graphic_Random</graphicClass><texPath>Things/Item/MonolithFragment</texPath><drawSize>(3,3)</drawSize></graphicData>
+    <statBases><MaxHitPoints>1800</MaxHitPoints></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RimRogue_DarkObjective" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_Stabilizer</defName><label>void stabilizer</label>
+    <description>Construct this device from a research bench after investigating the hollowing. Defend it through the reversal.</description>
+    <thingClass>Building</thingClass><statBases><WorkToBuild>3200</WorkToBuild></statBases>
+    <costList><Steel>40</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>0</constructionSkillPrerequisite>
+  </ThingDef>
+  <JobDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_HollowStudy</defName><driverClass>RimRogue.StudyHollowing</driverClass>
+    <reportString>investigating the hollowing.</reportString>
+  </JobDef>
+  <ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_SpecimenCase</defName><label>sealed specimen</label>
+    <description>A living anomaly in transport stasis. Deliver all cases together to the quarantine dock.</description><stackLimit>1</stackLimit>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Item/Special/RevenantSpine</texPath></graphicData>
+    <statBases><MarketValue>0</MarketValue><Mass>3</Mass><MaxHitPoints>120</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_LostRelic</defName><label>lost labyrinth relic</label>
+    <description>Return this relic to the settlement.</description><stackLimit>1</stackLimit>
+    <graphicData><graphicClass>Graphic_Random</graphicClass><texPath>Things/Item/MonolithFragment</texPath></graphicData>
+    <statBases><MarketValue>0</MarketValue><Mass>1</Mass><MaxHitPoints>120</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+  </ThingDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_GhoulKing</defName><label>ghoul king</label>
+    <description>A crown of embedded bioferrite protects the leader of this pack.</description><hediffClass>HediffWithComps</hediffClass>
+
+    <stages><li><statFactors><IncomingDamageFactor>0.5</IncomingDamageFactor><MeleeDamageFactor>1.4</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_VoidFever</defName><label>void fever</label>
+    <description>Surgical inspection and medical tending are needed.</description><hediffClass>HediffWithComps</hediffClass>
+    <comps><li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>24</baseTendDurationHours></li></comps>
+    <stages><li><statFactors><MoveSpeed>0.65</MoveSpeed></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_NightTremor</defName><label>night tremor</label>
+    <description>Inspect the victim and tend the tremors.</description><hediffClass>HediffWithComps</hediffClass>
+    <comps><li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>24</baseTendDurationHours></li></comps>
+    <stages><li><statFactors><WorkSpeedGlobal>0.6</WorkSpeedGlobal></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_PsiCounter</defName><label>psychic interference</label>
+    <description>The intelligence is suppressing your link.</description><hediffClass>HediffWithComps</hediffClass>
+
+    <stages><li><statFactors><PsychicSensitivity>0.35</PsychicSensitivity></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_GeneCounter</defName><label>genetic interference</label>
+    <description>The intelligence has learned how to interfere with your enhancements.</description><hediffClass>HediffWithComps</hediffClass>
+
+    <stages><li><statFactors><MoveSpeed>0.75</MoveSpeed><IncomingDamageFactor>1.25</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_AimCounter</defName><label>predicted strikes</label>
+    <description>The intelligence anticipates your attacks.</description><hediffClass>HediffWithComps</hediffClass>
+
+    <stages><li><statFactors><AimingDelayFactor>1.4</AimingDelayFactor><MeleeDamageFactor>0.7</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RimRogue_TrialHollow</defName><label>hollowing</label>
+    <description>Rest becomes less restorative. Work, movement and eventually consciousness deteriorate. Research a stabilizer at a research bench.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>true</isBad><maxSeverity>1</maxSeverity>
+    <stages>
+      <li><minSeverity>0</minSeverity><label>restless</label>
+        <statFactors><WorkSpeedGlobal>0.85</WorkSpeedGlobal><MoveSpeed>0.95</MoveSpeed><RestFallRateFactor>1.15</RestFallRateFactor></statFactors>
+        <capMods><li><capacity>Consciousness</capacity><offset>0</offset></li></capMods>
+      </li>
+      <li><minSeverity>0.3</minSeverity><label>disconnected</label>
+        <statFactors><WorkSpeedGlobal>0.65</WorkSpeedGlobal><MoveSpeed>0.8</MoveSpeed><RestFallRateFactor>1.25</RestFallRateFactor></statFactors>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods>
+      </li>
+      <li><minSeverity>0.6</minSeverity><label>fading</label>
+        <statFactors><WorkSpeedGlobal>0.45</WorkSpeedGlobal><MoveSpeed>0.7</MoveSpeed><RestFallRateFactor>1.4</RestFallRateFactor></statFactors>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li></capMods>
+      </li>
+      <li><minSeverity>0.9</minSeverity><label>hollow</label>
+        <statFactors><WorkSpeedGlobal>0.3</WorkSpeedGlobal><MoveSpeed>0.6</MoveSpeed><RestFallRateFactor>1.55</RestFallRateFactor></statFactors>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

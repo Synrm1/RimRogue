@@ -29,10 +29,10 @@ To end a run early, use **Overview → Force reincarnate**. Review your [vault](
 
 ## Rogue Trials
 
-**[Browse all 304 trials](docs/trial-catalog.md)** by in-game group, including optional mod trials. Each group is sorted by rarity and name. Mythical objectives are tucked inside spoiler sections.
+**[Browse all 380 trials](docs/trial-catalog.md)** by in-game group, including optional mod trials. Each group is sorted by rarity and name. Mythical objectives are tucked inside spoiler sections.
 
 **By expansion**<br>
-[Royalty (46)](docs/trial-catalog.md#royalty) · [Ideology (44)](docs/trial-catalog.md#ideology) · [Biotech (63)](docs/trial-catalog.md#biotech) · [Anomaly (6)](docs/trial-catalog.md#anomaly) · [Odyssey (22)](docs/trial-catalog.md#odyssey)
+[Royalty (46)](docs/trial-catalog.md#royalty) · [Ideology (44)](docs/trial-catalog.md#ideology) · [Biotech (63)](docs/trial-catalog.md#biotech) · [Anomaly (82)](docs/trial-catalog.md#anomaly) · [Odyssey (22)](docs/trial-catalog.md#odyssey)
 
 **By activity**<br>
 [Combat (27)](docs/trial-catalog.md#combat) · [Production (23)](docs/trial-catalog.md#production) · [Colony (10)](docs/trial-catalog.md#colony) · [Restrictions (13)](docs/trial-catalog.md#restrictions) · [Calamities (10)](docs/trial-catalog.md#calamities) · [Ordeals (27)](docs/trial-catalog.md#ordeals) · [Community (10)](docs/trial-catalog.md#community) · [Exploration (3)](docs/trial-catalog.md#exploration)

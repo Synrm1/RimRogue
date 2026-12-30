@@ -2,14 +2,14 @@
 
 [Rim Rogue](../README.md) · [Reincarnation](rebirth.md) · [Shops](shops.md) · **Trials** · [Rules](trial-rules.md) · [Story](story.md)
 
-Find a trial by its in-game group. Each group is sorted by **rarity**, then by **name**. The **304 trials** include 292 from Rim Rogue, eight for Royalty mods and four for optional event packs. Your board only draws eligible trials.
+Find a trial by its in-game group. Each group is sorted by **rarity**, then by **name**. The **380 trials** include 368 from Rim Rogue, eight for Royalty mods and four for optional event packs. Your board only draws eligible trials.
 
 | Group | Trial types | Trials | Mythical |
 | --- | --- | ---: | ---: |
 | [Royalty](#royalty) | Psycasts, court duties and imperial conflicts, including eight optional mod trials | 46 | 8 |
 | [Ideology](#ideology) | Rituals, conversion, dryads and relics | 44 | 5 |
 | [Biotech](#biotech) | Mechs, genes, sanguophages, children and pollution | 63 | 9 |
-| [Anomaly](#anomaly) | Containment, rituals and hostile entities | 6 | — |
+| [Anomaly](#anomaly) | Entities, containment, psychic rituals, artifacts and visitors | 82 | 9 |
 | [Odyssey](#odyssey) | Gravships, fishing, expeditions and orbital combat | 22 | 5 |
 | [Combat](#combat) | Raids, specialist squads and manhunters | 27 | — |
 | [Production](#production) | Crafting, cooking, trade and industry | 23 | — |
@@ -22,7 +22,7 @@ Find a trial by its in-game group. Each group is sorted by **rarity**, then by *
 
 Single figures show starting values. Ranges show how targets and deadlines change with wealth. The last column gives **base permanent MP** before bonuses. Check the in-game offer for your colony’s actual target and payout.
 
-**Mythical objectives stay hidden** until you expand the spoiler section for their group. Of the 42 Mythical trials, 36 are [encounters](trial-rules.md#mythical-encounters) and six are other ordeals. Both free and purchased Mythical offers stay hidden in the game until you accept.
+**Mythical objectives stay hidden** until you expand the spoiler section for their group. Of the 51 Mythical trials, 45 are [encounters](trial-rules.md#mythical-encounters) and six are other ordeals. Both free and purchased Mythical offers stay hidden in the game until you accept.
 
 [Offers and slots](trial-rules.md#offers-and-slots) · [Prices](trial-rules.md#buying-trial-offers) · [Forfeiture](trial-rules.md#forfeiture-penalties) · [Scaling](trial-rules.md#wealth-scaling) · [Testing](../README.md#testing-and-building)
 
@@ -247,16 +247,100 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 
 ## Anomaly
 
-Containment Specialist needs a holding platform and counts newly contained entities. Containment Breach immediately releases all mobile hostile captives on the map and requires at least two. Night of Terror sends sightstealers on days 0, 3 and 6.
+[Anomaly rules](trial-rules.md#anomaly) cover playstyles, containment, guests, encounters and physical shards. Containment Breach releases mobile hostile captives immediately. Night of Terror sends sightstealers on days 0, 3 and 6.
 
 | Trial | Rarity | Objective | Days | Base permanent MP |
 | --- | --- | --- | ---: | ---: |
+| A Strange Visitor | Common | Surgically inspect a visiting stranger and keep them alive for 3 → 6 days. | 10 → 13 | 10 |
+| Field Research | Common | Study contained entities 2 → 6 times. | 15 → 12 | 8 |
+| First Extraction | Common | Manually extract 5 → 25 bioferrite from living captives. | 20 → 16 | 10 |
+| Forbidden Texts | Common | Spend 2 → 6 colonist-hours reading the supplied anomalous tome. | 12 → 10 | 8 |
+| Strange Materials | Common | Extract or harvest 10 → 40 bioferrite from entities or harbinger trees. | 20 → 16 | 8 |
+| The First Circle | Common | Successfully perform a psychic ritual. | 15 → 12 | 10 |
+| Carnivorous Appetite | Uncommon | Keep one ghoul at or above 40% food for 10 → 14 consecutive days. | 25 → 29 | 20 |
+| Dark Artistry | Uncommon | Make 1 → 4 void sculptures of Normal → Masterwork quality. | 25 → 35 | 22 |
+| Experimental Medicine | Uncommon | Synthesize 2 → 8 doses of anomalous serum. | 25 → 20 | 18 |
+| High Security | Uncommon | Keep 2 → 5 occupied platforms under active inhibitors for three consecutive days. | 20 → 28 | 18 |
+| Living Specimen | Uncommon | Subdue and contain the marked entity alive. A shock lance is supplied. | 12 → 10 | 20 |
+| Proper Attire | Uncommon | Finish a psychic ritual with every invoker and chanter in ritual apparel. | 18 → 14 | 20 |
+| Red Skies | Uncommon | Weather 3 → 7 days of blood rain without a colonist entering a murderous rage. | 12 → 16 | 20 |
+| Strange Geometry | Uncommon | Finish studying the marked obelisk. | 25 → 20 | 20 |
+| The Dark Harvest | Uncommon | Harvest 1 → 3 mature harbinger trees for twisted meat and bioferrite. | 30 → 42 | 20 |
+| Tripwire | Uncommon | Detect a trial sightstealer with a proximity detector, then clear the attack. | 10 → 8 | 20 |
+| A Gift from the Void | Rare | Use a beneficial creepjoiner ability on another colonist. | 25 → 20 | 45 |
+| A Strong Connection | Rare | Successfully perform a psychic ritual at 55 → 90% quality or better. | 25 → 35 | 40 |
+| An Unnatural Reflection | Rare | Investigate the supplied unnatural corpse until you discover how to destroy it. | 25 → 21 | 40 |
+| Artillery of Flesh | Rare | Defeat a ranged gorehulk assault. | 12 → 10 | 40 |
+| Beyond Humanity | Rare | Complete a ghoul infusion. | 25 → 20 | 40 |
+| Borrowed Time | Rare | Reclaim 2 → 8 biological years with chronophagy. | 35 → 49 | 40 |
+| Dangerous Cargo | Rare | Contain all 2 → 6 incoming incapacitated specimens alive. | 10 → 8 | 45 |
 | Dark Sciences | Rare | Complete 3 different psychic rituals successfully. | 30 | 40 |
 | Forbidden Knowledge | Rare | Complete 3 Anomaly research projects. | 60 | 35 |
+| Hellfire | Rare | Craft 2 → 6 hellcat rifles and incinerators of Normal → Masterwork quality. Make at least one of each. | 40 → 56 | 45 |
+| Humane Containment | Rare | Keep 2 → 6 starting captives alive and contained for 15 days. No deaths or escapes among the marked specimens. | 15 | 45 |
+| Industrialized Horror | Rare | Collect 30 → 160 bioferrite from automated harvesters only. | 35 → 49 | 40 |
+| Let There Be Light | Rare | Maintain light in every occupied interior room for 3 → 8 consecutive days of unnatural darkness. | 18 → 23 | 45 |
+| Maximum Security | Rare | Build a new holding platform with at least 100 → 180 containment strength. | 30 → 24 | 35 |
+| Reinforced Flesh | Rare | Install 2 → 3 different enhancements in a ghoul. | 40 → 56 | 40 |
+| Second Life | Rare | Successfully imbue a colonist with death refusal. | 25 → 20 | 45 |
+| Something in the Dark | Rare | Repel 3 → 5 sightstealer incursions from different directions. | 14 → 11 | 40 |
+| Stolen Knowledge | Rare | Transfer 1000 → 8000 skill XP to an invoker through philophagy. | 35 → 49 | 40 |
+| The Apothecary | Rare | Produce 2 → 4 different kinds of anomalous serum. | 30 → 42 | 45 |
+| The Collector | Rare | Recover 2 → 4 physical archotech shards from marked anomalous sites. | 35 → 30 | 45 |
+| The Distress Signal | Rare | Recover evidence from a generated distress site while a colonist is present. | 25 → 21 | 45 |
+| The Great Provocation | Rare | Complete Void Provocation and overcome the resulting threat. | 25 → 20 | 45 |
+| The Hunt Begins | Rare | Protect the marked herd from the chimera pack. All of the animals must survive. | 12 → 10 | 35 |
+| The Sanctum | Rare | Link 3 → 8 functional shard beacons and void sculptures to one indoor ritual spot. Include both types. | 30 → 42 | 40 |
+| The Screaming Grid | Rare | Generate 1000 → 10000 watt-days using electroharvesters. | 25 → 35 | 40 |
+| The Walking Cemetery | Rare | Dispose of 5 → 12 delivered corpses during a deathpall. Eliminate any that rise and dispose of their remains. | 15 → 12 | 45 |
+| Unwanted Guests | Rare | Use skip abduction, then imprison the abducted pawn. | 25 → 20 | 40 |
+| Weapons of Madness | Rare | Craft 1 → 4 shard insanity, shard shock or biomutation lances. | 40 → 56 | 40 |
+| A Perfect Ceremony | Epic | Complete a psychic ritual at 100% quality. | 30 → 24 | 90 |
+| A Spine in a Box | Epic | Defeat the revenant and keep its recovered spine contained for 5 → 12 days. | 30 → 37 | 80 |
+| Biological Warfare | Epic | Eliminate the fleshbeasts erupting inside the settlement. | 10 → 8 | 80 |
 | Containment Specialist | Epic | Capture and contain 3 different entity types. | 60 | 55 |
+| Flesh and Steel | Epic | Give one ghoul 3 → 5 enhancements including a ghoul implant and an artificial body part. | 45 → 63 | 85 |
+| Lost in Translation | Epic | Recover the marked artifact in the warped obelisk’s labyrinth and escape with it. | 30 → 24 | 90 |
+| Nocturnal Extermination | Epic | Destroy 2 → 5 marked noctoliths and defeat their noctol guardians. | 20 → 16 | 85 |
+| Predator and Prey | Epic | Defeat a coordinated assault of devourers, chimeras and sightstealers. | 12 → 10 | 85 |
+| Seeing Double | Epic | Duplicate a volunteer using the corrupted obelisk. Resolve any hostility and keep the original safe for three days. | 25 → 20 | 85 |
+| The Beast Below | Epic | Descend into the pit gate, kill the dreadmeld and bring the expedition back alive before collapse. | 30 → 24 | 90 |
+| The Exorcist | Epic | Permanently destroy the unnatural corpse while its marked victim is alive. | 30 → 26 | 80 |
+| The Golden Obsession | Epic | Study and deactivate the golden cube before too many colonists become obsessed. | 40 → 34 | 90 |
+| The Impossible Prison | Epic | Confine a supplied high-risk entity for 5 → 12 consecutive days under increased escape pressure. | 25 → 32 | 85 |
 | The Living Dead | Epic | Defeat a massive horde of shamblers. | 10 | 50 |
+| The Menagerie | Epic | Maintain 4 → 8 different captive species at once. Missing specimens arrive for capture. | 45 → 63 | 70 |
+| The Necromancer | Epic | Have your deadlife shamblers eliminate 2 → 6 marked attackers. | 15 → 21 | 85 |
+| The Stranger's Secret | Epic | Diagnose and resolve the visitor’s hidden condition without a colony casualty. | 20 → 16 | 80 |
+| The Thing Among Us | Epic | Inspect the visitors surgically, expose the metalhorror infection and destroy the parasites. | 20 → 16 | 85 |
+| The Unwelcome Guests | Epic | Host several strangers for 10 → 18 days. Diagnose and treat their supernatural ailments. | 25 → 33 | 85 |
+| Communion | Legendary | Complete five indicated psychic rituals in order. Repel each attempt to disrupt the circle. | 60 → 84 | 175 |
 | Containment Breach | Legendary | Stop all mobile hostile entities as they escape from your holding platforms. | 10 | 100 |
 | Night of Terror | Legendary | Survive 10 days of unnatural darkness and defeat 3 sightstealer waves. | 10 | 125 |
+| No Body Left Behind | Legendary | Survive 7 → 14 days of deathpall and three raids. No fallen friendly or guest may reanimate. | 7 → 14 | 175 |
+| The Ghoul King | Legendary | Defeat the augmented ghoul king and the royal pack. | 15 → 12 | 165 |
+| The Last Delivery | Legendary | Transport 3 → 6 sealed specimens, defend the delivery against two ambushes at the destination and open the dock. | 40 → 34 | 170 |
+| The Promised Death | Legendary | Survive a nociosphere onslaught and defeat the simultaneous raiders. | 15 → 12 | 160 |
+| The Unseen War | Legendary | Defeat a revenant and its sightstealers during a solar flare. | 12 → 10 | 170 |
+| Three Monuments | Legendary | Investigate and safely deactivate all three obelisks before any activates. | 55 → 47 | 175 |
+| War of the Occult | Legendary | Break 3 → 5 Horaxian ritual sieges, performing a successful psychic counter-ritual during each. | 40 → 56 | 160 |
+
+<details>
+<summary>Reveal 9 Mythical trials and objectives (spoilers)</summary>
+
+| Trial | Rarity | Objective | Days | Base permanent MP |
+| --- | --- | --- | ---: | ---: |
+| A City of Meat | Mythical | Rescue the researchers and recover their work from two outposts. Contain outbreaks at home and destroy the city’s central nucleus. | 50 → 43 | 500 |
+| The False Awakening | Mythical | Endure five stages of a false awakening. Recover three anomalous components, defeat the false god and seal the breach. | 60 → 51 | 600 |
+| The Funeral That Never Ends | Mythical | Research 2 → 4 marked corpses and complete a psychic ritual to destroy them together. Keep every victim alive. Failed disposal accelerates awakening. | 45 → 38 | 400 |
+| The Hollow Colony | Mythical | Investigate at a research bench, build a stabilizer and defend it for 3 → 6 days. Rest drains faster and work, movement and consciousness deteriorate. | 40 → 34 | 450 |
+| The Last Uninfected | Mythical | Find all hidden metalhorrors, destroy them and keep at least half the refugees alive through five clean days. | 35 → 30 | 400 |
+| The Orchard of the Dead | Mythical | Feed or contain the invading harbinger grove. Keep the colony fed, harvest three mature seeds and destroy the original tree. | 45 → 38 | 375 |
+| The Prison Is the Power Plant | Mythical | Survive 30 days without conventional generation. Maintain occupied containment and anomalous power, and repel sabotage every five days. | 30 | 375 |
+| The Siege From Within | Mythical | Recapture the escapees of each seven-day pulse and destroy all three transmitters. | 28 | 425 |
+| The Thing That Remembers | Mythical | Survive adaptive hunters and destroy the intelligence at its site. It counters the protagonist’s skills, powers, genes and wealth. | 40 → 34 | 500 |
+
+</details>
 
 [↑ Trial index](#rogue-trials)
 

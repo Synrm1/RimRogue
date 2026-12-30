@@ -31,6 +31,7 @@ namespace RimRogue
                 {
                     int index=s.warSites.IndexOf(site.ID);
                     if(index<0 || s.rescued.Contains(site.ID))continue;
+                    if(Trial.Get(s.id)?.Dark==true){PrepareDarkSite(s,camp);return;}
                     if(BioSiteTrial(s.id)){PrepareBioSite(s,camp);return;}
                     switch(s.id)
                     {

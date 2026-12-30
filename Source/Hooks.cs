@@ -219,6 +219,7 @@ namespace RimRogue
             if (r == null) return;
             if(__state.alive && __instance.Dead)
             {
+                if(ModsConfig.AnomalyActive)r.DarkKill(__instance,__0);
                 r.LegacyKill(__instance,__0);
                 if(__state.companion)r.CompanionDied(__instance);
                 r.DeathDuringTrial(__instance,__0,__state.loss);
@@ -236,6 +237,7 @@ namespace RimRogue
             if(__2?.Faction==Faction.OfPlayer && __result!=null && RogueRun.Live is RogueRun run)
             {
                 run.TrialProduct(__result,__1);
+                if(ModsConfig.AnomalyActive)run.DarkProduct(__result,__1);
                 if(ModsConfig.BiotechActive && __2.IsColonyMechPlayerControlled && __1?.products?.Any(p=>p.thingDef==__result.def)==true)
                     run.TrialCount("bt05",__result.MarketValue*__result.stackCount);
                 run.LegacyCraft(__2,__result);
@@ -243,6 +245,7 @@ namespace RimRogue
         }
         static void Rescued(JobCondition __0, Pawn ___pawn, Job ___curJob)
         {
+            if(ModsConfig.AnomalyActive && __0==JobCondition.Succeeded && ___curJob!=null)RogueRun.Live?.DarkJob(___pawn,___curJob);
             if(__0==JobCondition.Succeeded && ___curJob?.def.defName=="Lessongiving" && ___pawn.IsFreeColonist)
                 RogueRun.Live?.TrialCount("bt60",1);
             if (__0 != JobCondition.Succeeded || ___curJob?.def != JobDefOf.Rescue || !___pawn.IsFreeColonist) return;

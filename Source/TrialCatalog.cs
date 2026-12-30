@@ -105,6 +105,7 @@ namespace RimRogue
         }
         internal int Days(double scale)
         {
+            if(Dark)return DarkDays(scale);
             if(Bio)return BioDays(scale);
             if(IdeologyOrder)
             {
@@ -145,6 +146,7 @@ namespace RimRogue
         internal int QualityBonus(double scale) => QualitySteps(scale)*25;
 
         internal QualityCategory MinimumQuality(double scale) =>
+            id is "an018" or "an021" ? (QualityCategory)TrialWealth.Round(2+3*scale) :
             id=="if16" || id=="if14" && scale>=.85 ? QualityCategory.Masterwork :
             id=="if14" ? QualityCategory.Excellent :
             id is "rcattire" or "rcmusic" ? CourtQuality(scale) :
@@ -356,7 +358,7 @@ namespace RimRogue
             new Trial(TrialGroup.Ordeal,TrialRule.Quantity,TrialTier.Mythical,"migration","The Great Migration","Abandon this settlement. Found a new one at least 100 tiles away and reach {0:N0} wealth there.",300,100000,60),
             new Trial(TrialGroup.Ordeal,TrialRule.Survive,TrialTier.Mythical,"mortal","True Mortal","Disable Rogue purchases, psycasts and purchased Anomaly powers for {1} days.",225,0,60)
         }.Concat(MindTrials()).Concat(CourtTrials()).Concat(BattleTrials()).Concat(PsychicEncounters())
-            .Concat(BeliefTrials()).Concat(GroveTrials()).Concat(CrusadeTrials()).Concat(DoctrineTrials()).Concat(BiotechTrials())
+            .Concat(BeliefTrials()).Concat(GroveTrials()).Concat(CrusadeTrials()).Concat(DoctrineTrials()).Concat(BiotechTrials()).Concat(DarkTrials())
             .Where(t=>t.conditionIncident==null || EventOffer.ExpansionIncident(t.conditionIncident)?.gameCondition?.defName==t.conditionIncident).ToArray();
         internal static Trial Get(string id) => id==null ? null : All.FirstOrDefault(t=>t.id==id);
         internal static int Reward(int amount,double percent) => (int)Math.Round(amount*percent/100d,MidpointRounding.AwayFromZero);
@@ -419,6 +421,7 @@ namespace RimRogue
         public void ExposeData()
         {
             Scribe_Values.Look(ref id,"active");
+            if(Trial.Get(id)?.Dark==true)ExposeDark();
             if(Trial.Get(id)?.Bio==true)ExposeBio();
             if(Trial.Get(id)?.IdeologyOrder==true)ExposeIdeologyOrder();
             if(Trial.Get(id)?.RoyalOrder==true)ExposeRoyal();

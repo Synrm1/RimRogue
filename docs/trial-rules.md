@@ -86,7 +86,7 @@ The tier sets a minimum base reward before wealth, prestige and challenge bonuse
 
 **Mythical offers are a blind choice in regular play.** Their cards and confirmation dialogs warn that the trial could derail your story and change the course of history. Accept to reveal the name, objectives, deadline and permanent MP reward. You can then pin the trial and track it normally. Effects can begin immediately, and abandoning a trial can leave enemies on the map. Free and purchased offers stay hidden even in development mode. The [trial tester](../README.md#testing-and-building) shows the full catalog.
 
-You can run one Mythical encounter at a time alongside compatible standard trials. Each uses one quest slot. See the spoiler sections under [Ordeals](trial-catalog.md#ordeals), [Royalty](trial-catalog.md#royalty), [Ideology](trial-catalog.md#ideology), [Biotech](trial-catalog.md#biotech) and [Odyssey](trial-catalog.md#odyssey).
+You can run one Mythical encounter at a time alongside compatible standard trials. Each uses one quest slot. See the spoiler sections under [Ordeals](trial-catalog.md#ordeals), [Royalty](trial-catalog.md#royalty), [Ideology](trial-catalog.md#ideology), [Biotech](trial-catalog.md#biotech), [Anomaly](trial-catalog.md#anomaly) and [Odyssey](trial-catalog.md#odyssey).
 
 Keep the original home during settlement encounters. The five Odyssey encounters allow relocation. Abandoning a trial or reincarnating ends the encounter without a payout. Attackers already on the map can remain. Trial sites still occupied by your expedition stay loaded until you leave.
 
@@ -287,6 +287,17 @@ Machine Lord requires a mechanitor and a gestator. Gene Collector tracks distinc
 Visiting donors, children, volunteer recipients and specialists are temporary. Keep visitors alive and on the home map, including during gravship moves. Leaving attackers or hostile factories behind fails the trial. Only the marked trial sites count. Destroy or deconstruct a marked terminal while a colonist is on the site map.
 
 Gene assembly trials check whole packs in linked, powered banks, the assembler’s complexity limit and any required archite capsules. Only implants assembled for the trial count when the objective requires both steps. Trial mutations disappear on completion, failure, abandonment and reincarnation. They never enter the protagonist’s permanent upgrades.
+
+## Anomaly
+
+[View Anomaly trials](trial-catalog.md#anomaly)
+
+Standard and Ambient Horror support the new trials. In Standard, progress far enough to study entities before taking research objectives. Monolith-dependent objectives require a monolith. The board checks research, workbenches, containment, available workers, hostile factions and routes as each objective requires. A trial that needs a particular creature must fit the storyteller's threat budget. The same checks apply to purchased offers.
+
+- **Containment** uses living occupants. Keep the original marked subjects alive throughout a hold. For manual extraction, use the captive's extraction order. Emptying a bioferrite harvester counts toward Industrialized Horror.
+- **Rituals** use completed psychic rituals. Check the active trial for the next required ritual or counter-ritual. Shards used for offerings and recovered from marked sites are physical items. They do not change Rim Rogue’s Shard currency.
+- **Visitors** can bring medical help, patients or volunteers. Use surgical inspection under **Health → Operations** when a trial calls for a diagnosis. Temporary visitors leave after the trial. Trial cleanup never resurrects dead companions.
+- **Expeditions** can be led by companions. Destroy or deconstruct marked objectives with a colonist on the site. For The Last Delivery, bring the sealed cases together and clear both ambushes before opening the dock.
 
 ## Gravship travel with Odyssey
 

@@ -20,7 +20,10 @@ namespace RimRogue
                 watch(typeof(GeneUtility),"ImplantXenogermItem",nameof(TrialImplant),nameof(BeforeBioImplant));
             }
             if(ModsConfig.AnomalyActive)
+            {
+                WatchDark(watch);
                 watch(typeof(LordToil_PsychicRitual),"RitualCompleted",nameof(TrialPsychicRitual),null);
+            }
         }
 
         private static void TrialOperation(Pawn __0,Pawn __1,bool __result)
@@ -77,7 +80,10 @@ namespace RimRogue
         {
             var data=__instance.RitualData;
             if(data?.playerRitual==true && data.psychicRitual!=null && !data.psychicRitual.canceled)
+            {
                 RogueRun.Live?.MarkTrial("darkscience",data.psychicRitual.def.defName);
+                RogueRun.Live?.DarkRitual(data.psychicRitual);
+            }
         }
     }
 

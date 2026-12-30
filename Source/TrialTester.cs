@@ -180,7 +180,7 @@ namespace RimRogue
                     state?.moodPercent ?? t.MoodPercent(level));
                 string terms=days+" days   ·   +"+run.TrialReward(t)+" permanent MP";
                 if(t.Raid && startBlock==null)objective+="\n\n"+RogueRun.WavePlan(t,t.FirstRaidPoints(run.TrialThreat(),level));
-                if(t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio)objective+="\n\n"+RogueRun.EncounterNotice(t.id);
+                if(t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio && !t.Dark)objective+="\n\n"+RogueRun.EncounterNotice(t.id);
                 RogueUI.TrialFrame(panel,tint,(int)tier);
                 var inner=panel.ContractedBy(14);
                 var info=new Rect(inner.x,inner.y,inner.width,inner.height-55);

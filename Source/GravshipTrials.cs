@@ -11,7 +11,7 @@ namespace RimRogue
 
         private bool WaitForLanding(Trial t,TrialState state)
         {
-            if((t.MobileIdeology || t.Bio) && state.mapId==board.flightFrom)return true;
+            if((t.MobileIdeology || t.Bio || t.Dark) && state.mapId==board.flightFrom)return true;
             if((t.Raid || t.Calamity || t.id=="pandora") && state.mapId==board.flightFrom)return true;
             // Don't count missing passengers as departures, or an empty map as a failed hold.
             return t.rule==TrialRule.Hold || t.id is "wealth" or "migration" or "solo" or "deathless"
@@ -29,7 +29,7 @@ namespace RimRogue
             {
                 if(state.mapId!=board.flightFrom)continue;
                 var t=Trial.Get(state.id);
-                if(t.Bio)
+                if(t.Bio || t.Dark)
                 {
                     if(AttackersRemain(origin,state) || state.factories.Any(b=>b?.Spawned==true))
                         FinishTrial(state,false,"left an active attack or hostile factory behind");
@@ -80,7 +80,7 @@ namespace RimRogue
             {
                 var t=Trial.Get(state.id);
                 if(t.rule==TrialRule.Hold && state.holdSince>=0)state.holdSince+=elapsed;
-                if(state.mapId!=from || (!t.Raid && !t.Calamity && !t.MobileIdeology && !t.Bio && t.id!="pandora"))continue;
+                if(state.mapId!=from || (!t.Raid && !t.Calamity && !t.MobileIdeology && !t.Bio && !t.Dark && t.id!="pandora"))continue;
                 state.mapId=destination.uniqueID;
                 if(state.id=="bt53")state.bioBaseline=destination.pollutionGrid.TotalPollution;
                 if(t.Calamity && !StartConditions(t,destination,state))

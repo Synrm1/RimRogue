@@ -68,6 +68,7 @@ namespace RimRogue
 
         internal string RemainingObjectives(TrialState s)
         {
+            if(Trial.Get(s.id)?.Dark==true)return DarkDetail(s);
             if(Trial.Get(s.id)?.Bio==true)return BioDetail(s);
             if(Trial.Get(s.id)?.RoyalOrder==true)return RoyalDetail(s);
             if(Trial.Get(s.id)?.IdeologyOrder==true)return IdeologyDetail(s);
