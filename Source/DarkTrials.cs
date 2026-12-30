@@ -62,7 +62,7 @@ namespace RimRogue
             yield return new Trial(g,TrialRule.Deadline,TrialTier.Epic,"an041","A Perfect Ceremony","Complete a psychic ritual at 100% quality.",90,100,30,100);
             yield return new Trial(g,TrialRule.Deadline,TrialTier.Legendary,"an043","War of the Occult","Break {0} Horaxian ritual sieges, performing a successful psychic counter-ritual during each.",160,3,40,5);
             yield return new Trial(g,TrialRule.Deadline,TrialTier.Legendary,"an044","Communion","Complete five indicated psychic rituals in order. Repel each attempt to disrupt the circle.",175,5,60,5);
-            yield return new Trial(g,TrialRule.Deadline,TrialTier.Common,"an045","A Strange Visitor","Study the visiting stranger and keep them alive for {0} days.",10,3,10,6);
+            yield return new Trial(g,TrialRule.Deadline,TrialTier.Common,"an045","A Strange Visitor","Perform one surgical inspection on the visitor and keep them alive for {0} days.",10,3,10,6);
             yield return new Trial(g,TrialRule.Deadline,TrialTier.Uncommon,"an046","Carnivorous Appetite","Keep one ghoul at or above 40% food for {0} consecutive days.",20,10,25,14);
             yield return new Trial(g,TrialRule.Deadline,TrialTier.Rare,"an049","Beyond Humanity","Complete a ghoul infusion.",40,1,25,1);
             yield return new Trial(g,TrialRule.Deadline,TrialTier.Rare,"an050","Reinforced Flesh","Install {0} different enhancements in a ghoul.",40,2,40,3);

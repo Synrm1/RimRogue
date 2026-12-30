@@ -36,6 +36,12 @@ namespace RimRogue
         internal static float WavePoints(float first,int index) => first*(1f+.2f*index);
         internal string TrialProgress(TrialState state)
         {
+            if(state.id=="an045")
+            {
+                // The completion check caps progress until inspection. Show actual full days separately.
+                int days=Math.Min(state.goal,Math.Max(0,Now-state.start)/Day);
+                return $"Surgical inspection {state.recruits.Count}/{state.bioBaseline}  ·  {days}/{state.goal} days";
+            }
             if(state.id=="im74")return Math.Min(45,(int)state.progress)+" / 45 days of devotion";
             var t=Trial.Get(state.id);
             if(t.id=="hospital")return state.guestSaved+" evacuated   ·   "+state.guestArrived+" / 30 arrived";

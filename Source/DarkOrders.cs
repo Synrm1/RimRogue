@@ -133,7 +133,8 @@ namespace RimRogue
             if(n==43)return s.fought ? "Counter-ritual complete. Defeat the siege." : "Complete a psychic ritual during the siege.";
             if(n==44 && s.bioStage<s.steps.Count)return "Next ritual · "+DefDatabase<PsychicRitualDef>.GetNamed(s.steps[s.bioStage]).LabelCap;
             if(n==37 && s.fought)return "The ritual is complete. Resolve the provoked threat.";
-            if(n is 45 or 53 or 56 or 95)return "Surgical inspections · "+s.recruits.Count+" · Visitors "+s.subjects.Count;
+            if(n==45)return s.subjects.FirstOrDefault() is Pawn visitor ? "Visitor · "+visitor.LabelShortCap : null;
+            if(n is 53 or 56 or 95)return "Surgical inspections · "+s.recruits.Count+" · Visitors "+s.subjects.Count;
             if(n==60)return "Incursions sent "+s.wave+" / "+s.goal;
             if(n==59)return s.fought ? "Contact confirmed. Eliminate the sightstealers." : "Awaiting detection";
             if(n==67)return s.fought ? "Get the expedition back to the surface." : "Kill the dreadmeld below the gate.";
