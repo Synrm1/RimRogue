@@ -19,8 +19,22 @@ namespace RimRogue
             (d.layerWhitelist.NullOrEmpty() || d.layerWhitelist.Contains(map.Tile.LayerDef)) &&
             (!DarkNamed(d,"monolith") || Find.Anomaly.MonolithSpawned) &&
             d.minThreatPoints<=TrialThreatAt(map));
-        private static bool SequenceRitual(PsychicRitualDef def)=>def is PsychicRitualDef_InvocationCircle inv && inv.TargetRole==null &&
-            def.defName!="SummonPitGate";
+        private static bool SequenceRitual(PsychicRitualDef def,Map map)
+        {
+            if(def is not PsychicRitualDef_InvocationCircle inv || inv.TargetRole!=null ||
+                def.defName=="SummonPitGate" || !def.Visible)return false;
+            if(def.defName=="SkipAbductionPlayer" && !Find.FactionManager.AllFactionsVisible.Any(f=>
+                f.def.humanlikeFaction && !f.defeated && f.HostileTo(Faction.OfPlayer)))return false;
+            var crew=map.mapPawns.FreeColonistsSpawned.Where(p=>!p.Downed && !p.IsGhoul && p.ageTracker.Adult).ToList();
+            if(def.Roles.Sum(r=>r.MinCount)>crew.Count)return false;
+            foreach(var spot in BioBuildings(map).Where(b=>DarkNamed(b.def,"PsychicRitualSpot")))
+            {
+                var roles=def.BuildRoleAssignments(spot);
+                roles.TryAssignAnyUnassigned(crew.ToList());
+                if(!def.BlockingIssues(roles,map).Any())return true;
+            }
+            return false;
+        }
         private static string CircleName(int n)=>n switch {
             33=>"Philophagy",34=>"Chronophagy",35=>"SkipAbductionPlayer",36=>"ImbueDeathRefusal",37=>"VoidProvocation",_=>null
         };
@@ -32,7 +46,7 @@ namespace RimRogue
                 return "Requires a psychically sensitive adult invoker";
             var choices=DarkCircles(map).ToList();
             if(choices.Count==0 || CircleName(n) is string required && !choices.Any(d=>d.defName==required))return "Requires an available, researched psychic ritual";
-            if(n==44 && choices.Count(SequenceRitual)<5)return "Requires five unlocked rituals without a human target";
+            if(n==44 && choices.Where(d=>SequenceRitual(d,map)).Take(5).Count()<5)return "Requires five available rituals with valid participants and offerings";
             if(n==32 && (!Tech("VoidSculptures") || DarkDef("ShardBeacon").researchPrerequisites?.Any(r=>!r.IsFinished)==true))return "Requires shard beacons and void sculptures";
             if(n==29 && !map.listerThings.AllThings.Any(x=>x.def.IsApparel && RitualGarb(x.def)) &&
                 !map.mapPawns.FreeColonistsSpawned.Any(WearsGarb) && !CraftableProducts(map,RitualGarb,SkillDefOf.Crafting).Any())return "Requires ritual apparel";
@@ -65,7 +79,7 @@ namespace RimRogue
                 DarkGuest(s,map,SkillDefOf.Intellectual);
                 if(n==44)
                 {
-                    s.steps=DarkCircles(map).Where(SequenceRitual).InRandomOrder().Take(5).Select(d=>d.defName).ToList();
+                    s.steps=DarkCircles(map).Where(d=>SequenceRitual(d,map)).InRandomOrder().Take(5).Select(d=>d.defName).ToList();
                     if(s.steps.Count<5)return false;
                     DarkLetter(s,"Complete these rituals in order. Each opening of the circle draws attackers.\n\n"+
                         string.Join(" → ",s.steps.Select(x=>DefDatabase<PsychicRitualDef>.GetNamed(x).LabelCap.ToString())));
@@ -155,7 +169,12 @@ namespace RimRogue
                     case 36:
                         if(ritual.assignments.AllAssignedPawns.Any(p=>p.Faction==Faction.OfPlayer && p.health.hediffSet.hediffs.Any(h=>DarkNamed(h.def,"DeathRefusal") && !DarkNamed(h.def,"Sickness"))))s.progress=1;
                         break;
-                    case 37:s.fought=true;s.stageDue=Now+6*GenDate.TicksPerHour;break;
+                    case 37:
+                        s.fought=true;
+                        float delay=ritual.def is PsychicRitualDef_VoidProvocation provocation ?
+                            provocation.incidentDelayHoursRange.max : 0f;
+                        s.stageDue=Now+Mathf.CeilToInt(Math.Max(6f,delay+1f)*GenDate.TicksPerHour);
+                        break;
                     case 43:if(s.wave>0 && AttackersRemain(ritual.Map,s))s.fought=true;break;
                     case 44:
                         if(s.bioStage<s.steps.Count && s.steps[s.bioStage]==id)
@@ -165,7 +184,7 @@ namespace RimRogue
                         }
                         break;
                     case 105:
-                        if(s.subjects.All(p=>DarkTracker(p)?.CanDestroyViaResearch==true))s.fought=true;
+                        if(s.subjects.All(p=>StudiedCorpse(s,p)))s.fought=true;
                         break;
                 }
             }

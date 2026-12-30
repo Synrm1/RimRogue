@@ -18,9 +18,15 @@ namespace RimRogue
         private static readonly Type Pusher=FindType("CompResourceTrader_OxygenPusher");
         private static readonly MethodInfo ExtendedInfo=FindType("LaunchInfo_ExposeData_Patch")?.GetMethod("ExtendedInfo");
 
+        // VGE replaces the normal route quote with 20 units for a vertical launch.
+        internal static bool HasGravlift(Building_GravEngine engine)=>Active &&
+            engine.MapHeld?.Tile.LayerDef.isSpace==false &&
+            engine.GravshipComponents.Any(c=>c.parent?.def.defName=="VGE_Gravlift" &&
+                c.parent.TryGetComp<CompPowerTrader>()?.PowerOn!=false);
+        internal static float FumesMinimum(Building_GravEngine engine)=>HasGravlift(engine)?60f:150f;
         internal static bool IsFuel(ThingDef d) => d==ThingDefOf.Chemfuel || (Active && d?.defName=="VGE_Astrofuel");
         internal static string FumesRequirement => Active ?
-            "Requires 75 astrofuel or equivalent usable launch fuel" : "Requires at least 150 chemfuel";
+            "Requires 150 fuel for normal launches or 60 with an active surface gravlift. Astrofuel counts double." : "Requires at least 150 chemfuel";
 
         // A completely dry network disables its thrusters and reports zero range.
         // Fill the linked tanks directly through VGE, even in that state.

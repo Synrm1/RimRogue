@@ -120,6 +120,7 @@ namespace RimRogue
             var genes=packs.SelectMany(g=>g).Distinct().OrderBy(g=>g.biostatCpx).Take(goal).ToList();
             int limit=assembler.MaxComplexity();
             if(genes.Count<goal || genes.Sum(g=>g.biostatCpx)>limit)return false;
+            int capsules=AvailableCapsules(assembler.Map);
             int budget=2000;
             bool Fits(int start,List<GeneDef> selected)
             {
@@ -128,7 +129,7 @@ namespace RimRogue
                 for(int i=start;i<packs.Count && --budget>0;i++)
                 {
                     var next=selected.Union(packs[i]).ToList();
-                    if(next.Count==selected.Count || next.Sum(g=>g.biostatCpx)>limit ||
+                    if(next.Count==selected.Count || next.Sum(g=>g.biostatCpx)>limit || next.Sum(g=>g.biostatArc)>capsules ||
                         next.Any(a=>next.Any(b=>a!=b && a.ConflictsWith(b))))continue;
                     if(Fits(i+1,next))return true;
                 }
@@ -136,6 +137,9 @@ namespace RimRogue
             }
             return Fits(0,new List<GeneDef>());
         }
+
+        internal bool TrialResident(Pawn p)=>p!=null && (p==hero || Companion(p)) &&
+            !board.active.Any(s=>s.bioGuests.Contains(p) || s.Guests?.Contains(p)==true);
 
         private string MilestoneRequirement(Trial t,Map map)
         {
@@ -154,8 +158,8 @@ namespace RimRogue
                 case "ally":case "peace":return PotentialPartners(id).Any() ? null : "No eligible faction";
                 case "brotherhood":
                     if(!ModsConfig.RoyaltyActive)return "Requires Royalty";
-                    if(People.Count(p=>p!=hero && p.GetPsylinkLevel()>=3)>=3)return "Already achieved";
-                    return People.Count(p=>p!=hero && p.RaceProps.Humanlike && p.health.hediffSet.GetBrain()!=null)>=3 ?
+                    if(People.Count(p=>p!=hero && TrialResident(p) && p.GetPsylinkLevel()>=3)>=3)return "Already achieved";
+                    return People.Count(p=>p!=hero && TrialResident(p) && p.RaceProps.Humanlike && p.health.hediffSet.GetBrain()!=null)>=3 ?
                         null : "Requires three companions";
                 case "heavymech":
                     return map.listerBuildings.AllBuildingsColonistOfClass<Building_MechGestator>().Any(b=>UsableDevice(b) &&
@@ -172,7 +176,7 @@ namespace RimRogue
                 case "designer":
                     return colonists.Any(p=>p.genes!=null) && WorkshopWorkers(map).Any(p=>!p.skills.GetSkill(SkillDefOf.Medicine).TotallyDisabled) &&
                         map.listerBuildings.AllBuildingsColonistOfClass<Building_GeneAssembler>().Any(b=>CanAssemble(b,TrialTarget(t))) ?
-                        null : "Requires a powered assembler, gene packs and sufficient complexity";
+                        null : "Requires a viable design, powered assembler, gene packs and any required archite research and capsules";
                 case "darkscience":
                     if(!ModsConfig.AnomalyActive)return "Requires Anomaly";
                     return map.listerThings.ThingsOfDef(ThingDefOf.PsychicRitualSpot).Any() &&
@@ -201,7 +205,7 @@ namespace RimRogue
                         state.progress=1;
                     break;
                 case "brotherhood":
-                    state.progress=People.Count(p=>p!=hero && p.GetPsylinkLevel()>=3);
+                    state.progress=People.Count(p=>p!=hero && TrialResident(p) && p.GetPsylinkLevel()>=3);
                     break;
                 case "augment":
                     // Don't award credit for bionics a new recruit already had.

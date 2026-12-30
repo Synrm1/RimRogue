@@ -30,7 +30,7 @@ namespace RimRogue
             yield return new Trial(g,work,TrialTier.Uncommon,"bt04","Automated Agriculture","Harvest {0} units of food with mechs. Colonists must leave food harvesting to mechs.",18,120,15,900);
             yield return new Trial(g,work,TrialTier.Rare,"bt05","Industrial Revolution","Have mechs manufacture goods worth {0:N0} silver.",32,750,20,5500);
             yield return new Trial(g,work,TrialTier.Rare,"bt06","Expanding Influence","Increase total mechanitor bandwidth by {0} above the starting capacity.",30,2,25,10);
-            yield return new Trial(g,work,TrialTier.Rare,"bt07","Reassembled","Resurrect {0} destroyed friendly mechanoids.",40,1,25,4);
+            yield return new Trial(g,work,TrialTier.Rare,"bt07","Reassembled","Resurrect {0} destroyed friendly mechanoid{3}.",40,1,25,4);
             yield return new Trial(g,work,TrialTier.Legendary,"bt11","The Machine Collective","Keep three controlled mechanoids per human colonist for {0} consecutive days.",140,30,48,40);
             yield return new Trial(g,work,TrialTier.Legendary,"bt12","Post-Scarcity","Rely on an active mech workforce for {0} days. Humans may not build, mine, farm, haul, clean or produce goods.",155,20,20,30);
             yield return new Trial(g,work,TrialTier.Rare,"bt16","Scythe Squadron","Defeat a mass assault of scythers.",35,1,10,1);
@@ -46,12 +46,12 @@ namespace RimRogue
             yield return new Trial(g,work,TrialTier.Rare,"bt30","Genetic Warfare","Assemble a xenogerm with {0} distinct combat enhancements.",40,2,20,5);
             yield return new Trial(g,work,TrialTier.Rare,"bt31","Adapt or Die","Implant a colonist with a new gene improving resistance to the local temperature extreme.",38,1,18,1);
             yield return new Trial(g,work,TrialTier.Epic,"bt32","Beyond the Genome","Assemble and implant a xenogerm with at least {0} complexity.",65,7,25,22);
-            yield return new Trial(g,work,TrialTier.Epic,"bt33","Playing God","Assemble and implant a xenogerm containing at least {0} archite genes.",75,1,25,2);
+            yield return new Trial(g,work,TrialTier.Epic,"bt33","Playing God","Assemble and implant a xenogerm containing at least {0} archite gene{3}.",75,1,25,2);
             yield return new Trial(g,work,TrialTier.Epic,"bt34","A New Humanity","Implant the same newly assembled genetic design in {0} different colonists. Volunteer recipients are provided if needed.",85,2,30,5);
             yield return new Trial(g,work,TrialTier.Legendary,"bt36","The Perfect Organism","Assemble a xenogerm of complexity {0} or higher with at least two archite genes and nonnegative metabolism.",170,10,35,24);
             yield return new Trial(g,work,TrialTier.Common,"bt38","Blood Bank","Produce {0} hemogen packs by extraction.",8,3,15,10);
             yield return new Trial(g,work,TrialTier.Uncommon,"bt39","Well Fed","Keep every colonist who uses hemogen above 50% for {0} consecutive days.",20,4,18,10);
-            yield return new Trial(g,work,TrialTier.Uncommon,"bt40","Eternal Slumber","Complete {0} full deathrest cycles begun during the trial.",22,1,18,2);
+            yield return new Trial(g,work,TrialTier.Uncommon,"bt40","Eternal Slumber","Complete {0} full deathrest cycle{3} begun during the trial.",22,1,18,2);
             yield return new Trial(g,work,TrialTier.Rare,"bt41","The Crimson Chamber","Build a chamber with a deathrest bed and {0} functional deathrest devices, including a new device.",40,2,30,5);
             yield return new Trial(g,work,TrialTier.Epic,"bt43","A New Immortal","Create {0} new sanguophage colonist{3} by gene implantation. Volunteers arrive if needed.",70,1,30,2);
             yield return new Trial(g,work,TrialTier.Epic,"bt44","The Sleeping Count","Protect a visiting sanguophage through a full deathrest and defeat the hunters.",75,1,15,1);
@@ -91,6 +91,7 @@ namespace RimRogue
     {
         internal List<Pawn> bioGuests=new List<Pawn>();
         internal List<Pawn> rebels=new List<Pawn>();
+        internal List<Pawn> exposedPawns=new List<Pawn>();
         internal List<Gene> mutations=new List<Gene>();
         internal List<Thing> factories=new List<Thing>();
         internal int bioNext,bioStage,bioLast,bioBaseline;
@@ -111,6 +112,12 @@ namespace RimRogue
             Scribe_Values.Look(ref bioBaseline,"bioBaseline");
             Scribe_Collections.Look(ref bioGuests,"bioGuests",LookMode.Reference);
             Scribe_Collections.Look(ref rebels,"bioRebels",LookMode.Reference);
+            if(id is "bt47" or "bt77")
+            {
+                if(Scribe.mode==LoadSaveMode.Saving)exposedPawns.RemoveAll(p=>p==null || p.Destroyed);
+                Scribe_Collections.Look(ref exposedPawns,"trialExposedPawns",LookMode.Reference);
+                if(Scribe.mode==LoadSaveMode.PostLoadInit)exposedPawns??=new List<Pawn>();
+            }
             Scribe_Collections.Look(ref mutations,"trialMutations",LookMode.Reference);
             Scribe_Collections.Look(ref factories,"mechFactories",LookMode.Reference);
             if(Scribe.mode==LoadSaveMode.PostLoadInit)

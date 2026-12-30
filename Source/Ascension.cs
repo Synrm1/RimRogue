@@ -39,9 +39,9 @@ namespace RimRogue
             if(s.zealot==null)
             {
                 s.zealot=s.Guests.First();
-                s.zealot.ideo.SetIdeo(s.belief);
+                AssignTrialFaith(s.zealot,s.belief);
             }
-            foreach(var p in s.Guests)p.ideo.SetIdeo(s.belief);
+            foreach(var p in s.Guests)AssignTrialFaith(p,s.belief);
             s.guestArrived=1;
             s.nextWave=Now+7*Day;
             s.sermonTick=Now+10*Day;
@@ -67,7 +67,7 @@ namespace RimRogue
                     forceAddFreeWarmLayerIfNeeded:true,allowAddictions:false,developmentalStages:DevelopmentalStage.Adult,dontGiveWeapon:true));
                 s.Guests.Add(p);
                 p.SetFaction(Faction.OfPlayer);
-                p.ideo.SetIdeo(s.belief);
+                AssignTrialFaith(p,s.belief);
                 GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
                 followers.Add(p);
             }
@@ -150,11 +150,6 @@ namespace RimRogue
             return action;
         }
 
-        internal void OnAscension(LordJob_Ritual ritual)
-        {
-            if(Running("im74") is TrialState s && s.progress>=45 && ritual.Ritual?.ideo==s.belief &&
-                ritual.IsParticipating(s.zealot) && AscensionGathered(s,s.zealot.GetRoom()))s.progress=46;
-        }
 
         private string AscensionDetail(TrialState s)
         {

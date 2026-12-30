@@ -34,6 +34,7 @@ namespace RimRogue
                 if(s.id=="rbDuel")
                 {
                     int level=3+TrialWealth.Round(3*s.scale);
+                    if(p.GetPsylinkLevel()==0)p.ChangePsylinkLevel(1,false);
                     if(p.GetPsylinkLevel()<level)p.ChangePsylinkLevel(level-p.GetPsylinkLevel(),false);
                     EquipSpecialist("mindstorm",p);
                 }
@@ -55,7 +56,7 @@ namespace RimRogue
         internal void BattleDamage(Pawn victim,DamageInfo damage)
         {
             var source=damage.Instigator;
-            if(source.Faction!=Faction.OfPlayer)return;
+            if(source?.Faction!=Faction.OfPlayer)return;
             if(Running("rbDuel") is TrialState duel && duel.raiders.Contains(victim))
             {
                 if(source.thingIDNumber==duel.rbChampion)duel.fought=true;
@@ -68,12 +69,18 @@ namespace RimRogue
             battle.hurt=true;
         }
 
-        internal void BattleCast(Pawn caster,Def power)
+        internal void BattleCast(Pawn caster,Def power,LocalTargetInfo aim)
         {
             if(caster?.Faction!=Faction.OfPlayer)return;
             if(Running("rbInquisition") is TrialState scrutiny)scrutiny.rbPressure++;
             if(Running("rbWarfare") is TrialState warfare && warfare.raiders.Count>0 && caster.Map==TrialMap(warfare) && BattlePsycast(power))
-                warfare.fought=true;
+            {
+                float radius=power is AbilityDef ability ? ability.EffectRadius :
+                    RoyalMindMods.Read(power,"radius") is float range ? range : 0f;
+                if(warfare.raiders.Any(enemy=>enemy!=null && (enemy==aim.Thing || enemy.Spawned && enemy.Map==caster.Map &&
+                    (power.defName=="Neuroquake" || aim.IsValid && enemy.Position.InHorDistOf(aim.Cell,radius)))))
+                    warfare.fought=true;
+            }
             if(Running("rbDuel") is TrialState duel && duel.raiders.Count>0 && caster.Map==TrialMap(duel) &&
                 caster.CurJob?.targetA.Thing is Pawn target && (duel.raiders.Contains(target) || target.thingIDNumber==duel.rbChampion))
             {

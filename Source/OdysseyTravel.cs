@@ -67,7 +67,7 @@ namespace RimRogue
         {
             if(!__result.Accepted || __instance.Faction!=Faction.OfPlayer || !(RogueRun.Live is RogueRun run))return;
             if(run.Running("blockade")!=null)__result="Orbital Blockade prevents gravship launches";
-            else if(run.Running("fumes")!=null && __instance.TotalFuel<150f)
+            else if(run.Running("fumes")!=null && __instance.TotalFuel<ExpandedGravships.FumesMinimum(__instance))
                 __result="Running on Fumes  ·  "+ExpandedGravships.FumesRequirement;
         }
 
@@ -185,13 +185,16 @@ namespace RimRogue
                     return "Requires a surface home vulnerable to mechanoid raids";
                 return null;
             }
-            if(t.id=="fumes" && !ships.Any(e=>e.TotalFuel>=150f))
+            if(t.id=="fumes" && !ships.Any(e=>e.TotalFuel>=ExpandedGravships.FumesMinimum(e)))
             {
                 if(ExpandedGravships.Active && ships.All(e=>e.MaxFuel<150f))
                     return "Needs more active thruster range or tank capacity for a triple-cost launch";
                 return ExpandedGravships.FumesRequirement;
             }
-            var ship=ships.OrderByDescending(e=>e.MaxLaunchDistance).FirstOrDefault(e=>NearbyLanding(e,t.id=="fumes"));
+            var ship=ships.OrderByDescending(e=>e.MaxLaunchDistance).FirstOrDefault(e=>t.id=="fumes"
+                ? e.TotalFuel>=ExpandedGravships.FumesMinimum(e) && (NearbyLanding(e,true) ||
+                    ExpandedGravships.HasGravlift(e) && Find.WorldGrid.Orbit!=null && OrbitalCrewReady(map,e))
+                : NearbyLanding(e,false));
             if(ship==null)return "No landing site in fuel and thruster range";
             if(t.id=="haul")
             {

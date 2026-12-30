@@ -182,7 +182,7 @@ namespace RimRogue
             startingTier=tier; this.target=target; this.maximum=maximum;
             this.baseMP=baseMP;
             this.days=days;
-            survival=target==0 || id is "last" or "wrath" or "rebellion" or "nightterror" or "pandora" or
+            survival=target==0 || id is "bt77" or "last" or "wrath" or "rebellion" or "nightterror" or "pandora" or
                 "pricepower" or "bastion" or "heavenswrath" or "sanctuary" or "silence" or "blockade";
         }
         internal static readonly Trial[] All=new Trial[]{
@@ -208,7 +208,7 @@ namespace RimRogue
             new Trial(TrialGroup.Odyssey,TrialRule.Encounter,TrialTier.Mythical,"blackbox","The Black Box","Recover three fragments from ancient ruins. Defeat your doubles in orbit and recover the recording.",300,4,45,0),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sleeper","While the God Sleeps","Recover two artifacts from guarded camps and defend the sleeping protagonist during the awakening.",325,3,45),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"hospital","The Last Hospital","Receive 30 wounded patients. Heal and evacuate at least 25.",275,25,45),
-            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sanctuary","The Sanctuary","Shelter six refugee groups. Keep at least 80% alive until departure and survive the full 60 days.",275,6,60),
+            new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"sanctuary","The Sanctuary","Shelter six refugee groups and repel their pursuers. Keep at least 80% alive until departure and survive the full 60 days.",275,6,60),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"usurper","The Usurper","Destroy a rival settlement and defeat your double. The rival siphons half your daily RP recovery.",350,1,45),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"totalwar","Total War","Destroy three forward bases to stop a coordinated invasion by hostile factions.",325,3,30),
             new Trial(TrialGroup.Ordeal,TrialRule.Encounter,TrialTier.Mythical,"undying","The Undying Army","Defeat six waves. Slain enemies return stronger in the next wave. Spare or capture them to break the cycle.",300,6,30),
@@ -408,7 +408,7 @@ namespace RimRogue
         internal string id;
         internal float progress, wealth, threat, raidPoints;
         internal bool hurt, fought, pinned, warned;
-        internal int linkBaseline, lastRiskNotice;
+        internal int linkBaseline, lastRiskNotice, emperorStart=-1;
         internal List<string> milestones=new List<string>();
         internal QualityCategory minQuality=QualityCategory.Excellent;
         internal int qualityBonus, moodPercent;
@@ -436,6 +436,7 @@ namespace RimRogue
                 else ExposeResources();
             }
             Scribe_Values.Look(ref start,"accepted");
+            if(id=="rpEmperor")Scribe_Values.Look(ref emperorStart,"emperorFightStart",-1);
             Scribe_Values.Look(ref mapId,"map");
             Scribe_Values.Look(ref origin,"origin");
             Scribe_Values.Look(ref scale,"wealthScale",-1d);

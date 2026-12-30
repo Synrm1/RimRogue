@@ -14,7 +14,7 @@ Clicking **Quests** always opens **Rogue Trials** first. Select **Story quests**
 
 - **Offers** — Each new life and every **5-day refresh** gives you up to **5 offers plus 1 per extra quest slot**. Three slots give 5 offers, four give 6, and eight give 10. Earning a slot mid-life adds one eligible offer without rerolling your existing choices or changing the refresh date. The board aims for one combat trial, one production or research trial, one colony trial and one restriction. Other eligible trials fill the remaining spots. Accept trials at home. Active trials keep their progress, timers and restrictions across refreshes.
 - **Slots** — Start with **3 quest slots**. The first win for each distinct required ending adds one permanent slot, up to eight with all five endings. Empire and Deserters share the Royal Ascent slot. Optional mod endings grant no slots.
-- **Availability** — Offers check relevant research, skills, buildings, map conditions and enabled expansions. Hover over a disabled action for its reason. Trials that enforce the same restriction cannot run together.
+- **Availability** — Offers check relevant research, skills, buildings, map conditions and enabled expansions. Hover over a disabled action for its reason. Trials that enforce the same restriction cannot run together. Solo trials block conflicting recruitment and visitor objectives. The Four Horsemen blocks trials that would compete for its scheduled conditions.
 
 The **time limit** starts at acceptance. Only new progress counts. When an objective calls for consecutive days, finish that stretch within the time limit. For example, at its starting difficulty A Place Called Home gives you 35 days to maintain high mood for 5 days in a row.
 
@@ -264,7 +264,7 @@ The Last Man Standing, Wrath of the System, Mortal Rebellion, The Price of Power
 
 [View Royalty trials](trial-catalog.md#royalty)
 
-The board checks research, workbenches, specialists, available powers, reachable sites and imperial relations as relevant. Trials supply their visitors, attacks, shipments, monuments and expedition sites. A champion can use a bonded persona weapon in a duel. Psychic Warfare forbids conventional weapon damage.
+The board checks research, workbenches, specialists, available powers, reachable sites and imperial relations as relevant. Trials supply their visitors, attacks, shipments, monuments and expedition sites. A champion can use a bonded persona weapon in a duel. Psychic Warfare requires a combat psycast aimed at the marked attackers or covering them in its area of effect. Conventional weapon damage fails the trial.
 
 **The Great Suppression** creates four guarded sites. Each site generates its machine when you enter the map. Use the arrival letter to jump to the machine. Destroy or deconstruct it while your expedition is present to end the corresponding condition at home. You can tackle the four sites in any order.
 
@@ -310,8 +310,8 @@ Fishing counts actual catches, including fish added to local waters by mods. Ast
 Active trials keep their progress, pins, deadlines, difficulty and permanent MP rewards when the protagonist moves by gravship. If the ship leaves an anchored settlement without the protagonist, that settlement keeps its local trials.
 
 - **Raids** — Defeat the current attackers before lifting off. Leaving an active trial attack fails that trial. You can fly between waves. The next attack follows the original schedule and point budget at the new home. A wave due in flight waits for landing, provided the trial has time left.
-- **Calamities** — Trial conditions follow the ship for the remaining time. Unrelated conditions stay on their original maps. Ending a trial condition early still fails the trial.
-- **Travel time** — The deadline keeps running. Time aboard the ship neither breaks nor advances a consecutive mood or population goal. Passenger lists are checked again after landing.
+- **Calamities** — Trial conditions follow the ship for the remaining time. Unrelated conditions stay on their original maps. Ending a trial condition early or moving to a map where the hazard cannot take effect fails the trial.
+- **Travel time** — The deadline keeps running. Timed Biotech survival trials count elapsed flight time. Recovering every sample in The Last Humans still requires surviving the full 60 days. Time aboard the ship neither breaks nor advances a consecutive mood or population goal. Passenger lists are checked again after landing.
 - **Prosperity** — Wealth is measured across all home maps. Moving the same cargo between homes does not count as growth.
 - **Sky Nomad** counts each distinct landing biome once. **The Great Migration** still requires abandoning the original settlement and establishing a new home at least 100 tiles away. **Wanderlust** counts caravan travel only.
 
@@ -319,6 +319,6 @@ Active trials keep their progress, pins, deadlines, difficulty and permanent MP 
 
 Rim Rogue detects Chapter 1 and Chapter 2 automatically. Sky Nomad accepts gravjumpers and gravhulks. Only player flights move trials or count toward landings. An orbital start can qualify for flight trials by reaching an empty, settleable surface tile. A powered oxygen outlet with a live supply in an airtight ship room can satisfy onboard oxygen checks. Tasks outside the ship still require personal vacuum protection.
 
-**Fuel Reserves** counts one unit per chemfuel or astrofuel produced. Refilling a tank with Celestial Voyage gives no trial progress. **Running on Fumes** uses the ship’s usable range, which can be limited by the active thrusters even with full tanks. Its triple cost and the Black Box fuel leak also apply to gravlift launches.
+**Fuel Reserves** counts one unit per chemfuel or astrofuel produced. Refilling a tank with Celestial Voyage gives no trial progress. **Running on Fumes** uses the ship’s usable range, which can be limited by the active thrusters even with full tanks. Its triple cost and the Black Box fuel leak also apply to gravlift launches. Running on Fumes requires at least 150 usable fuel for a normal launch or 60 for a surface gravlift launch.
 
 [↑ Trial rules](#trial-rules) · [Trial catalog](trial-catalog.md)

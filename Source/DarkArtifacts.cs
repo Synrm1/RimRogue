@@ -26,6 +26,8 @@ namespace RimRogue
         }
         private static UnnaturalCorpseTracker DarkTracker(Pawn pawn)=>pawn!=null &&
             Find.Anomaly.TryGetUnnaturalCorpseTrackerForHaunted(pawn,out var tracker)?tracker:null;
+        private static bool StudiedCorpse(TrialState s,Pawn p)=>DarkTracker(p)?.CanDestroyViaResearch==true ||
+            s.milestones.Contains("researched/"+p.thingIDNumber);
         private bool MarkHaunted(TrialState s,Map map,Pawn target)
         {
             var body=AnomalyUtility.MakeUnnaturalCorpse(target);
@@ -35,6 +37,7 @@ namespace RimRogue
             DarkLetter(s,target.LabelShortCap+" is haunted. Study the corpse and keep its victim alive.",body);
             return DarkTracker(target)!=null;
         }
+        private static int CubeLimit(Map map)=>map.mapPawns.FreeColonistsSpawned.Count/2+1;
         private bool StartArtifact(int n,TrialState s,Map map)
         {
             if(n is 89 or 95)return true;
@@ -59,11 +62,11 @@ namespace RimRogue
                 DarkLetter(s,n switch {
                     87=>"Read this tome to accumulate colonist-hours.",92=>"Use "+s.subjects[0].LabelShortCap+" as the volunteer at this obelisk.",
                     93=>"Enter the labyrinth through this obelisk. Bring the marked relic home.",
-                    94=>"Study and deactivate the cube. Keep the number of obsessed colonists below "+Math.Max(2,map.mapPawns.FreeColonistsSpawned.Count/2+1)+".",
+                    94=>"Study and deactivate the cube. Keep the number of obsessed colonists below "+CubeLimit(map)+".",
                     97=>"Study and deactivate this obelisk before it activates.",_=>"Study this obelisk."
                 },item);
             }
-            if(n==94)s.bioBaseline=Math.Max(2,map.mapPawns.FreeColonistsSpawned.Count/2+1);
+            if(n==94)s.bioBaseline=CubeLimit(map);
             if(n is 94 or 97)BioSupply(map,DarkDef("Shard"),n==97?3:1);
             return true;
         }
@@ -81,18 +84,24 @@ namespace RimRogue
                 if(n==105)
                 {
                     if(s.fought){s.progress=s.goal;return;}
+                    foreach(var pawn in s.subjects)
+                    {
+                        if(DarkTracker(pawn)?.CanDestroyViaResearch==true)DarkOnce(s,"researched/"+pawn.thingIDNumber);
+                        else if(DarkTracker(pawn)==null && !StudiedCorpse(s,pawn))
+                        {FinishTrial(s,false,"an unstudied haunting ended");return;}
+                    }
                     if(s.bioStage>0)
                     {
                         s.bioStage--;
                         if(s.subjects.Count<s.goal+3)MarkHaunted(s,map,DarkGuest(s,map));
                     }
-                    s.progress=Math.Min(s.goal-.1f,ghosts.Count(g=>g?.CanDestroyViaResearch==true));
+                    s.progress=Math.Min(s.goal-.1f,s.subjects.Count(p=>StudiedCorpse(s,p)));
                 }
                 return;
             }
             if(n==94)
             {
-                if(People.Count(p=>DarkAilment(p,"CubeInterest"))>=s.bioBaseline){FinishTrial(s,false,"the cube took hold of the colony");return;}
+                if(map.mapPawns.FreeColonistsSpawned.Count(p=>DarkAilment(p,"CubeInterest"))>=s.bioBaseline){FinishTrial(s,false,"the cube took hold of the colony");return;}
                 if(s.fought){s.progress=1;return;}
             }
             if(s.evidence.Count==0 || s.evidence[0].Destroyed || n==97 && s.evidence.Count!=3)

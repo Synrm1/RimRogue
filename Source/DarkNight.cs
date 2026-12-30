@@ -43,7 +43,6 @@ namespace RimRogue
                 }
                 Find.LetterStack.ReceiveLetter("Protect the herd","All marked animals must survive.",LetterDefOf.NeutralEvent,new LookTargets(s.subjects.Cast<Thing>()));
             }
-            if(n==65)s.recruits.AddRange(DarkPlatforms(map).Select(c=>c.HeldPawn).Where(DarkAlive).Select(p=>p.thingIDNumber));
             if(n==69 || n==76)
             {
                 int total=n==76 ? s.goal : s.goal+2;
@@ -84,6 +83,9 @@ namespace RimRogue
                 DarkWave(s,map,n,s.raidPoints,CellFinder.RandomSpawnCellForPawnNear(device.Position,map,14));
             }
             else DarkWave(s,map,n,s.raidPoints);
+            if(n==65)
+                foreach(var p in s.raiders)
+                    if(p.TryGetComp<CompRevenant>() is CompRevenant marked)s.steps.Add("spine/"+marked.biosignature);
             return true;
         }
         private static bool DarkEnemies(TrialState s)=>s.raiders.Any(p=>DarkAlive(p) && p.Spawned && !p.Downed &&
@@ -118,7 +120,11 @@ namespace RimRogue
                     if(!hostile)s.progress=1;
                     break;
                 case 65:
-                    BioHold(s,s.hurt && DarkPlatforms(map).Any(c=>c.HeldPawn is Pawn p && DarkAlive(p) && DarkNamed(p.kindDef,"Revenant") && !s.recruits.Contains(p.thingIDNumber)));
+                    BioHold(s,s.hurt && DarkPlatforms(map).Any(c=>c.HeldPawn is Pawn p && DarkAlive(p) &&
+                        p.TryGetComp<CompRevenant>() is CompRevenant revenant &&
+                        (s.steps.Contains("spine/"+revenant.biosignature) ||
+                         // Already killed before this save started tracking signatures.
+                         s.steps.Count==0 && !s.recruits.Contains(p.thingIDNumber))));
                     break;
                 case 67:
                     var gate=map.listerThings.ThingsOfDef(DarkDef("PitGate")).OfType<PitGate>().FirstOrDefault();
@@ -152,8 +158,10 @@ namespace RimRogue
                     s.progress=s.goal-Math.Max(outstanding,s.evidence.Count(x=>x!=null && !x.Destroyed));
                     break;
                 case 77:
-                    var rooms=map.mapPawns.FreeColonistsSpawned.Select(p=>p.GetRoom()).Where(r=>r!=null && !r.PsychologicallyOutdoors).Distinct().ToList();
-                    BioHold(s,rooms.Count>0 && rooms.All(r=>r.ContainedAndAdjacentThings.Any(x=>x.Spawned && x.TryGetComp<CompGlower>()?.Glows==true)));
+                    var occupants=map.mapPawns.AllPawnsSpawned.Where(p=>p.RaceProps.Humanlike && !p.Dead &&
+                        (p.Faction==Faction.OfPlayer || p.guest?.HostFaction==Faction.OfPlayer) &&
+                        p.GetRoom()?.PsychologicallyOutdoors==false).ToList();
+                    BioHold(s,occupants.Count>0 && occupants.All(p=>map.glowGrid.PsychGlowAt(p.Position)!=PsychGlow.Dark));
                     break;
                 case 78:break;
                 case 80:
@@ -179,6 +187,9 @@ namespace RimRogue
                 if(s.id=="an053" && (p.Faction==Faction.OfPlayer || s.subjects.Contains(p)))s.hurt=true;
                 if(s.id=="an083" && (p.Faction==Faction.OfPlayer || p.guest?.HostFaction==Faction.OfPlayer))s.recruits.Add(p.thingIDNumber);
                 if(!s.raiders.Contains(p))continue;
+                // The original revenant, its spine and the reformed captive share this signature.
+                if(s.id=="an065" && p.TryGetComp<CompRevenant>() is CompRevenant revenant)
+                    s.steps=new List<string>{"spine/"+revenant.biosignature};
                 if(s.id=="an069" && damage?.Instigator is Pawn killer && killer.IsShambler &&
                     (killer.Faction==Faction.OfPlayer || killer.DeadlifeDustFaction==Faction.OfPlayer))s.progress++;
                 if(s.id is "an065" or "an070" && DarkNamed(p.kindDef,"Revenant") || s.id=="an037")s.hurt=true;

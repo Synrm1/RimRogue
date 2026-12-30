@@ -16,7 +16,7 @@ namespace RimRogue
             "bt76"=>b is "bt11" or "bt12" or "bt53",
             "bt77"=>b is "recruits" or "refuge" or "shepherd" or "if54",
             "bt74" or "bt80"=>b is "night" or "apocalypse" or "longwinter" or "bt47" or "bt78" or "bt74" or "bt80",
-            "bt25" or "bt27" or "bt34" or "bt43" or "bt44" or "bt46" or "bt63" or "bt66" or "bt85"=>b is "solo" or "last",
+            _ when a.StartsWith("bt") && a.Length==4 && BioVisit(BioNumber(a))=>b is "solo" or "last",
             _=>false
         };
         private static int BioNumber(string id)=>(id[2]-'0')*10+id[3]-'0';
@@ -79,9 +79,9 @@ namespace RimRogue
             if(n==7)SupplyWrecks(s,map);
             if(n==53)s.bioBaseline=map.pollutionGrid.TotalPollution;
             if(n==54)BioSupply(map,ThingDefOf.Wastepack,s.goal);
-            if(n==25)s.recruits.AddRange(BioPacks(map).Select(p=>p.thingIDNumber));
+            if(n==25)s.recruits.AddRange(Find.Maps.SelectMany(OwnedPacks).Select(p=>p.thingIDNumber));
             if(n==41)s.recruits.AddRange(map.listerBuildings.allBuildingsColonist.Where(b=>b.TryGetComp<CompDeathrestBindable>()!=null).Select(b=>b.thingIDNumber));
-            if(n==43)s.recruits.AddRange(People.Where(BloodUser).Select(p=>p.thingIDNumber));
+            if(n==43)s.recruits.AddRange(People.Where(IsSanguophage).Select(p=>p.thingIDNumber));
             if(n==69)SpreadBioPollution(s,map,1);
             if(n is 75 or 77)s.bioNext=Now+5*Day;
             if(n==82)s.bioNext=Now+10*Day;
@@ -128,7 +128,6 @@ namespace RimRogue
                 if(BioSiteTrial(s.id))TrackBioSites(s);
                 if(!board.active.Contains(s))return;
                 if(t.BioTimed && n!=46)s.progress=(Now-s.start)/(float)Day;
-                if(n==77 && TrialTime(s)>0)return;
                 if(n==85 && s.progress>=s.goal && AttackersRemain(map,s))
                 {
                     if(TrialTime(s)<=0)FinishTrial(s,false,"rivals still attacking");
@@ -149,7 +148,8 @@ namespace RimRogue
                 if(gene?.pawn?.genes?.Xenogenes.Contains(gene)==true)gene.pawn.genes.RemoveGene(gene);
             s.mutations.Clear();
             if(s.id is "bt47" or "bt77")
-                foreach(var p in People.Concat(s.bioGuests).Append(hero).Where(p=>p?.health!=null).Distinct())
+                foreach(var p in People.Concat(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_PrisonersOfColony)
+                    .Concat(s.bioGuests).Concat(s.exposedPawns).Append(hero).Where(p=>p?.health!=null).Distinct())
                     ClearBioEffect(p,s.id=="bt47" ? "RimRogue_SunWeakness" : "RimRogue_GenePlague");
             EndConditions(s);
             EndWar(s);

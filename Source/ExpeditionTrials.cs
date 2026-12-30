@@ -44,8 +44,16 @@ namespace RimRogue
         private static ThingDef TrackerDef => DefDatabase<ThingDef>.GetNamedSilentFail("RimRogue_TrackingCore");
         private static WorldObjectDef FlagshipDef => DefDatabase<WorldObjectDef>.GetNamedSilentFail("SpaceSite");
         private static Site Destination(int id) => Find.WorldObjects.Sites.FirstOrDefault(x=>x.ID==id);
-        private static Building_GravEngine TrialShip(Map m) => m.listerBuildings.AllBuildingsColonistOfClass<Building_GravEngine>()
-            .FirstOrDefault(e=>e.MissingComponents.Count==0 && e.MaxLaunchDistance>0 && e.MaxFuel>0);
+        private static Building_GravEngine TrialShip(Map map)=>ReadyVoyageShips(map)
+            .Where(e=>OrbitalCrewReady(map,e) && TryExodusTile(e,out _))
+            .OrderByDescending(e=>e.MaxLaunchDistance).ThenByDescending(e=>e.TotalFuel).FirstOrDefault();
+
+        private static bool ExpeditionTile(Map map,List<PlanetTile> locations,Building_GravEngine ship,out PlanetTile tile)
+        {
+            if(ship==null)return FindWarTile(map,locations,out tile);
+            return TileFinder.TryFindNewSiteTile(out tile,map.Tile,4,18,layer:map.Tile.Layer,
+                validator:t=>!locations.Contains(t) && CanFlyTo(ship,t,false));
+        }
         private string ExpeditionRequirement(Trial t,Map map)
         {
             if(map.Tile.Layer!=Find.WorldGrid.Surface)return "Requires a surface home";
@@ -60,14 +68,16 @@ namespace RimRogue
             else if(!ModsConfig.OdysseyActive || Find.WorldGrid.Orbit==null || Faction.OfMechanoids==null ||
                 SitePartDefOf.OrbitalMechanoidPlatform==null || FlagshipDef==null || TrackerDef==null)
                 return "Requires Odyssey and an orbital layer";
-            else if(TrialShip(map)==null)return "Requires a gravship with launch facilities and fuel storage";
+            else if(!Tech("OrbitalTech") || !Tech("BasicGravtech"))return "Requires orbital tech and basic gravtech";
+            var engine=t.id=="harbor"?TrialShip(map):null;
+            if(t.id=="harbor" && engine==null)return "Requires a pilot, a fueled gravship, vacuum protection and a reachable orbital destination";
             Rand.PushState();
             try
             {
                 var sites=new List<PlanetTile>();
                 for(int i=0;i<t.target-1;i++)
                 {
-                    if(!FindWarTile(map,sites,out var tile))return "No reachable sites nearby";
+                    if(!ExpeditionTile(map,sites,engine,out var tile))return "No reachable sites nearby";
                     sites.Add(tile);
                 }
             }
@@ -78,13 +88,15 @@ namespace RimRogue
         private bool StartExpedition(TrialState s,Map map)
         {
             bool ship=s.id=="harbor";
+            var engine=ship?TrialShip(map):null;
+            if(ship && engine==null)return false;
             var locations=new List<PlanetTile>();
             var camps=new List<Site>();
             var factions=WarForces(map).Where(WarCampFaction).ToList();
             if(factions.Count==0)return false;
             for(int i=0;i<s.goal-1;i++)
             {
-                if(!FindWarTile(map,locations,out var tile))return false;
+                if(!ExpeditionTile(map,locations,engine,out var tile))return false;
                 locations.Add(tile);
                 var site=SiteMaker.MakeSite(SitePartDefOf.BanditCamp,tile,factions.RandomElement(),true,s.raidPoints*.75f);
                 if(site==null || (ship && !site.GravShipCanLandOn))return false;
@@ -98,7 +110,7 @@ namespace RimRogue
             }
             if(ship)
             {
-                s.trackedEngine=TrialShip(map).thingIDNumber;
+                s.trackedEngine=engine.thingIDNumber;
                 s.nextWave=Now+5*Day;
             }
             else
@@ -166,17 +178,11 @@ namespace RimRogue
 
         private bool RevealFlagship(TrialState s,Map map)
         {
-            var layer=Find.WorldGrid.Orbit;
-            if(layer==null)return false;
-            var center=layer.GetClosestTile(map.Tile);
-            if(!center.Valid)return false;
-            var tiles=new List<PlanetTile>();
-            layer.GetTileNeighbors(center,tiles);
-            tiles.Add(center);
-            var tile=tiles.FirstOrDefault(c=>c.Valid && !Find.WorldObjects.ObjectsAt(c).Any());
-            if(!tile.Valid || tile.Layer!=layer || Find.WorldObjects.ObjectsAt(tile).Any())return false;
+            var engine=map.listerBuildings.AllBuildingsColonistOfClass<Building_GravEngine>()
+                .FirstOrDefault(e=>e.thingIDNumber==s.trackedEngine);
+            if(engine==null || !OrbitalCrewReady(map,engine) || !TryExodusTile(engine,out var tile))return false;
             var site=SiteMaker.MakeSite(SitePartDefOf.OrbitalMechanoidPlatform,tile,Faction.OfMechanoids,true,s.raidPoints,FlagshipDef);
-            if(site==null)return false;
+            if(site==null || !site.GravShipCanLandOn)return false;
             site.customLabel="Hunter flagship";
             s.destinations.Add(site.ID);
             Find.WorldObjects.Add(site);
@@ -204,7 +210,12 @@ namespace RimRogue
                 s.progress++;
                 site.forceRemoveWorldObjectWhenMapRemoved=true;
                 Messages.Message("Navigation fragment recovered  ·  "+s.progress+" / 3",MessageTypeDefOf.PositiveEvent,false);
-                if(s.progress==3 && !RevealFlagship(s,map)){FinishTrial(s,false,"could not locate flagship");return;}
+                if(s.progress==3)break;
+            }
+            if(s.progress==3 && s.destinations.Count==0 && !RevealFlagship(s,map) && !s.milestones.Contains("orbitWait"))
+            {
+                s.milestones.Add("orbitWait");
+                Messages.Message("No Safe Harbor · Refuel or move the ship into orbital range with vacuum protection to locate the flagship.",MessageTypeDefOf.CautionInput,false);
             }
             if(Now<s.nextWave || TrialTime(s)==0)return;
             s.raiders.RemoveAll(p=>p==null || !p.Spawned || p.Dead);

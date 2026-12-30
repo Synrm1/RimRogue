@@ -122,6 +122,12 @@ namespace RimRogue
             if(!food.def.IsNutritionGivingIngestible && !(food is Corpse))yield break;
             FoodTypeFlags flags=food.def.ingestible?.foodType??FoodTypeFlags.None;
             var ingredients=food.TryGetComp<CompIngredients>()?.ingredients;
+            if(ingredients!=null && ingredients.Count==0 && flags.HasFlag(FoodTypeFlags.Meal))
+            {
+                var kind=FoodUtility.GetFoodKind(food);
+                if(kind==FoodKind.Meat)flags|=FoodTypeFlags.Meat;
+                if(kind==FoodKind.NonMeat)flags|=FoodTypeFlags.VegetableOrFruit;
+            }
             if(ingredients!=null)
                 foreach(var ingredient in ingredients)
                     flags|=ingredient.ingestible?.foodType??FoodTypeFlags.None;

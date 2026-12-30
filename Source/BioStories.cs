@@ -60,7 +60,11 @@ namespace RimRogue
                 bool sun=p.Spawned && !p.Position.Roofed(p.Map) && p.Map.skyManager.CurSkyGlow>.55f;
                 if(n==47)
                 {
-                    if(sun)BioEffect(p,"RimRogue_SunWeakness",1f);
+                    if(sun)
+                    {
+                        if(!s.exposedPawns.Contains(p))s.exposedPawns.Add(p);
+                        BioEffect(p,"RimRogue_SunWeakness",1f);
+                    }
                     else ClearBioEffect(p,"RimRogue_SunWeakness");
                 }
                 else if(sun)
@@ -78,7 +82,10 @@ namespace RimRogue
             if(team.Count==0){FinishTrial(s,false,"the entire network was lost");return;}
             if(Now<s.bioNext)return;
             var faction=FinderMechFaction();
-            int count=Math.Max(1,TrialWealth.Round(team.Count*(.12+.1*s.scale)));
+            // Escalate against the original network size, even as the workforce shrinks.
+            if(s.bioBaseline==0)s.bioBaseline=team.Count;
+            int count=Math.Min(team.Count,Math.Max(1,TrialWealth.Round(s.bioBaseline*(.12+.1*s.scale)))+s.wave);
+            s.wave++;
             foreach(var mech in team.InRandomOrder().Take(count))
             {
                 var controller=MechanitorUtility.GetOverseer(mech);
@@ -127,6 +134,7 @@ namespace RimRogue
                 case 77:
                     foreach(var p in People.ToList())
                     {
+                        if(!s.exposedPawns.Contains(p))s.exposedPawns.Add(p);
                         if(s.progress>=3)ClearBioEffect(p,"RimRogue_GenePlague");
                         else BioEffect(p,"RimRogue_GenePlague",Math.Min(1,.1f+(Now-s.start)/(Day*(float)(45-15*s.scale))));
                     }

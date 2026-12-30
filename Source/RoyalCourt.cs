@@ -68,7 +68,7 @@ namespace RimRogue
 
         private static void CourtCrafted(Thing __result,Pawn __2)
         {
-            if(__result!=null && __2?.Faction==Faction.OfPlayer)RogueRun.Live?.CourtProduct(__result);
+            if(__result!=null && __2?.Faction==Faction.OfPlayer)RogueRun.Live?.CourtProduct(__result is MinifiedThing packed ? packed.InnerThing : __result);
         }
         // Override availability only. Preserve the pawn's priorities and original work restrictions.
         private static void CourtWork(Pawn ___pawn,ref bool __result)
@@ -99,7 +99,7 @@ namespace RimRogue
 
         internal void CourtProduct(Thing item)
         {
-            if(ActiveCount==0)return;
+            if(ActiveCount==0 || item==null)return;
             var d=item.def;
             if(Running("rcbanquet") is TrialState meal && CourtMeal(d) && TrialTime(meal)>0)
                 meal.courtMeals+=item.stackCount;

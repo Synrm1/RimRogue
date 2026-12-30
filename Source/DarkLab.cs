@@ -151,17 +151,5 @@ namespace RimRogue
                 guns.progress=Math.Min(guns.bioStage,guns.milestones.Count<2 ? guns.goal-1 : guns.goal);
             }
         }
-        internal void DarkJob(Pawn pawn,Job job)
-        {
-            if(pawn?.Faction!=Faction.OfPlayer || board.active.Count==0)return;
-            if(job.def.defName=="ExtractBioferrite" && job.targetA.Thing?.TryGetComp<CompEntityHolder>()?.HeldPawn is Pawn captive)
-            {
-                int amount=Mathf.FloorToInt(CompProducesBioferrite.BioferritePerDay(captive)*4);
-                if(DarkAlive(captive))TrialCount("an002",amount);
-                TrialCount("an015",amount);
-            }
-            if(job.bill?.recipe is RecipeDef recipe && job.targetA.Pawn is Pawn patient)
-                DarkSurgery(patient,recipe);
-        }
     }
 }

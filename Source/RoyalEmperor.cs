@@ -36,7 +36,7 @@ namespace RimRogue
                 EquipSpecialist("vanguard",pawn);
                 if(boss)
                 {
-                    s.lastRiskNotice=Now;
+                    s.emperorStart=Now;
                     Gear(pawn,"Apparel_ArmorCataphractPrestige");
                     Gear(pawn,"Apparel_ArmorHelmetCataphractPrestige");
                     pawn.health.AddHediff(DefDatabase<HediffDef>.GetNamed("RimRogue_Sovereign"));
@@ -73,7 +73,8 @@ namespace RimRogue
                     if(s.rescued.Contains(s.warSites[i]) && CombatCast(imperialPowers[i]) is AbilityDef d &&
                         rival.abilities?.GetAbility(d)!=null)rival.abilities.RemoveAbility(d);
                 var effect=rival.health.hediffSet.GetFirstHediffOfDef(DefDatabase<HediffDef>.GetNamed("RimRogue_Sovereign"));
-                int phase=(Now-s.lastRiskNotice)/(GenDate.TicksPerHour*2)+1;
+                if(s.emperorStart<0)s.emperorStart=Now;
+                int phase=(Now-s.emperorStart)/(GenDate.TicksPerHour*2)+1;
                 float hp=rival.health.summaryHealth.SummaryHealthPercent;
                 if(effect!=null)
                 {

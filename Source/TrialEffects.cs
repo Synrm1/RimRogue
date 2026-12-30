@@ -20,6 +20,10 @@ namespace RimRogue
             if(t.id=="nightterror" && ModsConfig.AnomalyActive) yield return GameConditionDefOf.UnnaturalDarkness;
         }
 
+        private static bool ConditionFits(GameConditionDef d,Map map)=>
+            (d.allowUnderground || !map.generatorDef.isUnderground) && !GameCondition.MapExcludedByFilter(d,map) &&
+            (!ModsConfig.OdysseyActive || !d.requireFish || map.waterBodyTracker?.AnyBodyContainsFish==true);
+
         private static string ConditionRequirement(Trial t,Map map)
         {
             if(t.conditionIncident!=null && EventOffer.ExpansionTrialBlock(t.conditionIncident,map) is string blocked)return blocked;
@@ -28,6 +32,7 @@ namespace RimRogue
             foreach(var d in Conditions(t))
             {
                 if(d==null)return "Missing game condition";
+                if(!ConditionFits(d,map))return "This condition cannot affect the current map";
                 foreach(var a in active)
                     if(a.def==d || !a.def.CanCoexistWith(d) || !d.CanCoexistWith(a.def))
                         return "Wait for "+a.def.label+" to end";
@@ -45,7 +50,7 @@ namespace RimRogue
                 if(t.id=="horsemen") stages=stages.Take((Now-trials.start)/(3*Day)).Skip(trials.conditions.Count);
                 foreach(var def in stages)
                 {
-                    if(t.id=="horsemen" && map.gameConditionManager.ConditionIsActive(def))return false;
+                    if(!ConditionFits(def,map) || t.id=="horsemen" && map.gameConditionManager.ConditionIsActive(def))return false;
                     // Allow one polling interval for the trial to settle before natural expiration.
                     var condition=GameConditionMaker.MakeCondition(def,TrialTime(trials)+251);
                     if(condition is GameCondition_PsychicEmanation drone)
@@ -72,7 +77,7 @@ namespace RimRogue
             (trials.id=="horsemen" && trials.conditions.Count==0 || EffectsActive(map,trials));
 
         private static bool EffectsActive(Map map,TrialState trials) => trials.conditions.Count>0 &&
-            trials.conditions.All(id=>map.gameConditionManager.ActiveConditions.Any(c=>c.uniqueID==id && !c.Expired));
+            trials.conditions.All(id=>map.gameConditionManager.ActiveConditions.Any(c=>c.uniqueID==id && !c.Expired && ConditionFits(c.def,map)));
 
         private static void EndConditions(TrialState state)
         {
@@ -203,7 +208,7 @@ namespace RimRogue
             if(pawn==hero && Running("untouched") is TrialState state && state.raiders.Count>0)
                 state.hurt=true;
         }
-        private static bool AttackersRemain(Map map,TrialState state) => state.raiders.Any(p=>
+        private static bool AttackersRemain(Map map,TrialState state) => state.raiders.Concat(state.rebels).Any(p=>
             p!=null && !p.Dead && !p.Downed && (p.HostileTo(Faction.OfPlayer) || p.InAggroMentalState) && p.MapHeld==map);
 
         private static void RecordClearedWave(Map map,TrialState state)

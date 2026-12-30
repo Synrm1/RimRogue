@@ -27,6 +27,9 @@ namespace RimRogue
         }
         internal static IEnumerable<T> LooseGeneItems<T>(Map map) where T:Thing =>
             GeneticItems<T>.defs.SelectMany(d=>map.listerThings.ThingsOfDef(d)).OfType<T>();
+        private static IEnumerable<Genepack> OwnedPacks(Map map)=>map.listerBuildings.allBuildingsColonist
+            .Select(b=>b.TryGetComp<CompGenepackContainer>()).Where(c=>c!=null)
+            .SelectMany(c=>c.innerContainer.OfType<Genepack>()).Concat(LooseGeneItems<Genepack>(map));
         private static IEnumerable<Genepack> BioPacks(Map map)=>BankPacks(map).Concat(LooseGeneItems<Genepack>(map));
         private static int BankSize(Map map)=>BankPacks(map).SelectMany(p=>p.GeneSet.GenesListForReading).Distinct().Count();
         private static bool ColdBiome(Map map)=>map.Tile.Tile.temperature<12f;
@@ -58,6 +61,10 @@ namespace RimRogue
             };
         }
 
+        private static int AvailableCapsules(Map map)=>Tech("Archogenetics") &&
+            DefDatabase<ThingDef>.GetNamedSilentFail("ArchiteCapsule") is ThingDef capsule ?
+            map.listerThings.ThingsOfDef(capsule).Where(t=>!t.IsForbidden(Faction.OfPlayer)).Sum(t=>t.stackCount) : 0;
+
         // Search real, whole linked packs. The same predicate validates the actual output.
         private static bool BioDesignPossible(Building_GeneAssembler a,int n,int goal)
         {
@@ -71,9 +78,7 @@ namespace RimRogue
             };
             options=options.OrderByDescending(Score).ThenByDescending(gs=>gs.Sum(g=>g.biostatMet)).ToList();
             if(n is 29 or 30 or 31 or 33 or 36 && Score(options.SelectMany(x=>x).Distinct().ToList())<(n==36 ? 2 : goal))return false;
-            bool arc=Tech("Archogenetics");
-            int capsules=arc && DefDatabase<ThingDef>.GetNamedSilentFail("ArchiteCapsule") is ThingDef capsule ?
-                a.Map.listerThings.ThingsOfDef(capsule).Where(t=>!t.IsForbidden(Faction.OfPlayer)).Sum(t=>t.stackCount) : 0;
+            int capsules=AvailableCapsules(a.Map);
             int steps=3000;
             bool Fit(int i,List<GeneDef> genes)
             {
@@ -180,7 +185,7 @@ namespace RimRogue
         }
         internal void NewBloodUser(Pawn p)
         {
-            if(Running("bt43") is TrialState s && p?.IsFreeColonist==true && BloodUser(p) && !s.recruits.Contains(p.thingIDNumber))
+            if(Running("bt43") is TrialState s && p?.IsFreeColonist==true && IsSanguophage(p) && !s.recruits.Contains(p.thingIDNumber))
                 MarkTrial(s.id,p.GetUniqueLoadID());
         }
     }

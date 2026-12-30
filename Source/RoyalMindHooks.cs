@@ -30,6 +30,19 @@ namespace RimRogue
             Watch(AccessTools.Method(typeof(RitualOutcomeEffectWorker_FromQuality),"GetOutcome"),nameof(MindObserver.Speech));
             if(RogueRun.Expanded)
             {
+                var ability=AccessTools.TypeByName("VEF.Abilities.Ability");
+                if(ability!=null)
+                {
+                    foreach(var method in AccessTools.GetDeclaredMethods(ability))
+                    {
+                        if(method.Name=="IsEnabledForPawn" && method.ReturnType==typeof(bool) &&
+                            method.GetParameters().FirstOrDefault()?.ParameterType==typeof(string).MakeByRefType())
+                            Watch(method,nameof(MindObserver.ExpandedEnabled));
+                        if(method.ReturnType==typeof(void) && method.Name is "StartAbilityJob" or "Cast")
+                            try { h.Patch(method,prefix:new HarmonyMethod(typeof(MindObserver),nameof(MindObserver.AllowExpandedCast))); }
+                            catch(Exception e){Log.Warning("[Rim Rogue] Cannot check expanded psycast. "+e.Message);}
+                    }
+                }
                 var ext=AccessTools.TypeByName("VanillaPsycastsExpanded.AbilityExtension_Psycast");
                 var implant=AccessTools.TypeByName("VanillaPsycastsExpanded.Hediff_PsycastAbilities");
                 var comp=AccessTools.TypeByName("VEF.Abilities.CompAbilities");
@@ -53,21 +66,39 @@ namespace RimRogue
         private static class MindObserver
         {
             internal static void BeforeCast(Psycast __instance,out float __state)=>__state=__instance.pawn?.psychicEntropy?.EntropyValue??0;
-            internal static void Cast(Psycast __instance,bool __result,float __state)
+            internal static void Cast(Psycast __instance,bool __result,float __state,object[] __args)
             {
-                if(__result)RogueRun.Live?.MindCast(__instance.pawn,__instance.def,__state);
+                if(!__result)return;
+                var aim=__args.FirstOrDefault();
+                var target=aim is LocalTargetInfo local ? local : aim is RimWorld.Planet.GlobalTargetInfo global ?
+                    global.Thing!=null ? new LocalTargetInfo(global.Thing) : new LocalTargetInfo(global.Cell) : LocalTargetInfo.Invalid;
+                RogueRun.Live?.MindCast(__instance.pawn,__instance.def,__state,target);
             }
 
+            internal static bool AllowExpandedCast(object __instance)=>
+                RogueRun.Live is not RogueRun run || !run.TrialPsyLocked ||
+                RoyalMindMods.Read(__instance,"pawn") as Pawn!=run.Hero ||
+                RoyalMindMods.Read(__instance,"def") is not Def power || RoyalMindMods.Extension(power)==null;
+            internal static void ExpandedEnabled(object __instance,ref bool __result,ref string __0)
+            {
+                if(!__result || AllowExpandedCast(__instance))return;
+                __result=false;
+                __0="Psycasts suspended by Rogue Trial";
+            }
             internal static void BeforeExpandedCast(object __1,out float __state)
             {
                 var pawn=RoyalMindMods.Read(__1,"pawn") as Pawn;
                 __state=pawn?.psychicEntropy?.EntropyValue??0;
             }
 
-            internal static void ExpandedCast(object __1,float __state)
+            internal static void ExpandedCast(RimWorld.Planet.GlobalTargetInfo[] __0,object __1,float __state)
             {
                 if(RogueRun.Live is RogueRun run && RoyalMindMods.Read(__1,"pawn") is Pawn p &&
-                    RoyalMindMods.Read(__1,"def") is Def d)run.MindCast(p,d,__state);
+                    RoyalMindMods.Read(__1,"def") is Def d && AllowExpandedCast(__1))
+                {
+                    var target=__0?.FirstOrDefault()??RimWorld.Planet.GlobalTargetInfo.Invalid;
+                    run.MindCast(p,d,__state,target.Thing!=null ? new LocalTargetInfo(target.Thing) : new LocalTargetInfo(target.Cell));
+                }
             }
 
             internal static void Spent(Hediff __instance)
@@ -160,13 +191,13 @@ namespace RimRogue
         private static bool MindHeatSource(Def d)=>d is AbilityDef vanilla ? vanilla.EntropyGain>0 :
             RoyalMindMods.Read(RoyalMindMods.Extension(d),"entropyGain") is float heat && heat>0;
 
-        internal void MindCast(Pawn pawn,Def d,float before)
+        internal void MindCast(Pawn pawn,Def d,float before,LocalTargetInfo aim)
         {
             if(!MindPawn(pawn) || d==null)return;
             TrialCount("rmExercise",1);
             if(Running("rmWords")!=null && !HostilePsycast(d))MarkTrial("rmWords",d.defName);
             TrialCount("rmHeat",(pawn.psychicEntropy?.EntropyValue??0)-before);
-            BattleCast(pawn,d);
+            BattleCast(pawn,d,aim);
             OnRoyalPsycast(pawn,d.defName);
         }
     }

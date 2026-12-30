@@ -69,7 +69,7 @@ Rows marked **VPE**, **Empire** or **Deserters** require the corresponding [Roya
 | The King's Ransom | Legendary | Clear the stronghold, rescue the noble and survive a counterattack before shuttle extraction. | 30 → 21 | 150 |
 | The Last Sanctuary | Legendary | Protect the new anima tree for 30–40 days. Grow 40–65 grass near it and complete a linking ritual there. | 30 → 40 | 150 |
 | The Psychic Storm | Legendary | Destroy three psychic emitters. Colonists suffer double neural heat, mood loss and psychic disturbances. | 30 → 21 | 150 |
-| The Psychic Triumvirate | Legendary | **VPE** · Develop three different VPE specialists with 2–4 powers each in distinct paths. | 60 → 42 | 125 |
+| The Psychic Triumvirate | Legendary | **VPE** · Develop three VPE specialists with 2–4 powers each in distinct paths. Visiting specialists arrive one power short. | 60 → 42 | 125 |
 | The Royal Treasury | Legendary | Defend 20–60 bullion parcels against 3–5 raids. Return at least 95% of the shipment. | 30 → 45 | 125 |
 | Wanted Criminal | Legendary | **Deserters** · Maintain at least 75 imperial visibility for 30–45 consecutive days. | 60 → 75 | 125 |
 
@@ -139,7 +139,7 @@ Holy Dominion and Divine Celebration require an active ideology. Classic mode ca
 | The Faithful | Epic | Keep 10 followers of one ideology above 90% certainty for 20–35 consecutive days. Visitors can help. | 45 → 60 | 75 |
 | The Inquisition | Epic | Defeat a raid of armored zealots with incendiary weapons and heavy melee gear. | 10 → 8 | 85 |
 | The Living Grove | Epic | Maintain 3 or more connected Gauranlen trees and 10–14 living dryads at once. | 50 → 63 | 75 |
-| The Flesh Is Weak | Legendary | For 30–40 days, keep every adult fitted with 5 artificial parts and neural supercharge them at least every 3 days. | 60 → 70 | 150 |
+| The Flesh Is Weak | Legendary | Have at least one neural supercharger per two adults to start. For 30–40 days, keep every adult fitted with 5 artificial parts and supercharge them at least every 3 days. | 60 → 70 | 150 |
 | The Grand Basilica | Legendary | Build the supplied basilica plan and protect its altar against three waves of desecrators. | 45 → 36 | 150 |
 | The World Tree | Legendary | Protect a special Gauranlen tree for 30–40 days against three attacks, blight and fire. Defeat all attackers. | 30 → 40 | 175 |
 | War of Beliefs | Legendary | Clear three marked strongholds and defeat the high priest at the final fortress. | 45 → 36 | 175 |
@@ -174,7 +174,7 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 | Battery Powered | Common | Fully recharge 3 → 8 controlled mechs from 25% energy or lower. A new discharge starts another cycle. | 30 → 80 | 8 |
 | Blood Bank | Common | Produce 3 → 10 hemogen packs by extraction. | 15 → 12 | 8 |
 | Eager Learner | Common | Keep one child's learning above 80% for 2 → 5 consecutive days. | 12 → 10 | 10 |
-| Genetic Diversity | Common | Acquire 3 → 7 new genepacks with distinct gene combinations. Visiting donors are provided. | 15 → 12 | 8 |
+| Genetic Diversity | Common | Acquire 3 → 7 new genepacks with distinct gene combinations. Packs already in unpowered banks are excluded. Visiting donors are provided. | 15 → 12 | 8 |
 | Automated Agriculture | Uncommon | Harvest 120 → 900 units of food with mechs. Colonists must leave food harvesting to mechs. | 15 → 12 | 18 |
 | Eternal Slumber | Uncommon | Complete 1 → 2 full deathrest cycles begun during the trial. | 18 → 14 | 22 |
 | Genetic Research | Uncommon | Extract genepacks from 2 → 5 different xenotypes. Visiting donors are provided. | 25 → 20 | 22 |
@@ -200,7 +200,7 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 | Reassembled | Rare | Resurrect 1 → 4 destroyed friendly mechanoids. | 25 → 20 | 40 |
 | Scythe Squadron | Rare | Defeat a mass assault of scythers. | 10 → 8 | 35 |
 | Specialized Evolution | Rare | Assemble a xenogerm with 2 → 5 distinct skill-enhancing genes. | 20 → 16 | 35 |
-| The Crimson Chamber | Rare | Build a chamber with a deathrest bed and 2 → 5 functional deathrest devices, including a new device. | 30 → 24 | 40 |
+| The Crimson Chamber | Rare | Build a chamber with a deathrest bed and 2 → 5 functional support devices, including a new device. Extra beds do not count. | 30 → 24 | 40 |
 | A New Humanity | Epic | Implant the same newly assembled genetic design in 2 → 5 different colonists. Volunteer recipients are provided if needed. | 30 → 24 | 85 |
 | A New Immortal | Epic | Create 1 → 2 new sanguophage colonists by gene implantation. Volunteers arrive if needed. | 30 → 36 | 70 |
 | Atomic Disposal | Epic | Destroy 25 → 120 wastepacks in wastepack atomizers. Wastepacks are supplied. | 35 → 42 | 75 |
@@ -279,14 +279,14 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 | Hellfire | Rare | Craft 2 → 6 hellcat rifles and incinerators of Normal → Masterwork quality. Make at least one of each. | 40 → 56 | 45 |
 | Humane Containment | Rare | Keep 2 → 6 starting captives alive and contained for 15 days. No deaths or escapes among the marked specimens. | 15 | 45 |
 | Industrialized Horror | Rare | Collect 30 → 160 bioferrite from automated harvesters only. | 35 → 49 | 40 |
-| Let There Be Light | Rare | Maintain light in every occupied interior room for 3 → 8 consecutive days of unnatural darkness. | 18 → 23 | 45 |
+| Let There Be Light | Rare | Keep colonists, prisoners and guests in the light indoors for 3 → 8 consecutive days of unnatural darkness. | 18 → 23 | 45 |
 | Maximum Security | Rare | Build a new holding platform with at least 100 → 180 containment strength. | 30 → 24 | 35 |
-| Reinforced Flesh | Rare | Install 2 → 3 different enhancements in a ghoul. | 40 → 56 | 40 |
+| Reinforced Flesh | Rare | Install 2 → 3 different new enhancements in one ghoul. | 40 → 56 | 40 |
 | Second Life | Rare | Successfully imbue a colonist with death refusal. | 25 → 20 | 45 |
 | Something in the Dark | Rare | Repel 3 → 5 sightstealer incursions from different directions. | 14 → 11 | 40 |
 | Stolen Knowledge | Rare | Transfer 1000 → 8000 skill XP to an invoker through philophagy. | 35 → 49 | 40 |
 | The Apothecary | Rare | Produce 2 → 4 different kinds of anomalous serum. | 30 → 42 | 45 |
-| The Collector | Rare | Recover 2 → 4 physical archotech shards from marked anomalous sites. | 35 → 30 | 45 |
+| The Collector | Rare | Recover 2 → 4 physical archotech shards from marked sites. Each shard goes into a colonist’s inventory at the site. | 35 → 30 | 45 |
 | The Distress Signal | Rare | Recover evidence from a generated distress site while a colonist is present. | 25 → 21 | 45 |
 | The Great Provocation | Rare | Complete Void Provocation and overcome the resulting threat. | 25 → 20 | 45 |
 | The Hunt Begins | Rare | Protect the marked herd from the chimera pack. All of the animals must survive. | 12 → 10 | 35 |
@@ -299,21 +299,21 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 | A Spine in a Box | Epic | Defeat the revenant and keep its recovered spine contained for 5 → 12 days. | 30 → 37 | 80 |
 | Biological Warfare | Epic | Eliminate the fleshbeasts erupting inside the settlement. | 10 → 8 | 80 |
 | Containment Specialist | Epic | Capture and contain 3 different entity types. | 60 | 55 |
-| Flesh and Steel | Epic | Give one ghoul 3 → 5 enhancements including a ghoul implant and an artificial body part. | 45 → 63 | 85 |
+| Flesh and Steel | Epic | Give one ghoul 3 → 5 enhancements including a ghoul implant and an artificial body part. At least one enhancement must be new. | 45 → 63 | 85 |
 | Lost in Translation | Epic | Recover the marked artifact in the warped obelisk’s labyrinth and escape with it. | 30 → 24 | 90 |
 | Nocturnal Extermination | Epic | Destroy 2 → 5 marked noctoliths and defeat their noctol guardians. | 20 → 16 | 85 |
 | Predator and Prey | Epic | Defeat a coordinated assault of devourers, chimeras and sightstealers. | 12 → 10 | 85 |
 | Seeing Double | Epic | Duplicate a volunteer using the corrupted obelisk. Resolve any hostility and keep the original safe for three days. | 25 → 20 | 85 |
 | The Beast Below | Epic | Descend into the pit gate, kill the dreadmeld and bring the expedition back alive before collapse. | 30 → 24 | 90 |
 | The Exorcist | Epic | Permanently destroy the unnatural corpse while its marked victim is alive. | 30 → 26 | 80 |
-| The Golden Obsession | Epic | Study and deactivate the golden cube before too many colonists become obsessed. | 40 → 34 | 90 |
+| The Golden Obsession | Epic | Study and deactivate the golden cube before a majority of the starting local population becomes obsessed. The limit stays fixed and only local colonists count. | 40 → 34 | 90 |
 | The Impossible Prison | Epic | Confine a supplied high-risk entity for 5 → 12 consecutive days under increased escape pressure. | 25 → 32 | 85 |
 | The Living Dead | Epic | Defeat a massive horde of shamblers. | 10 | 50 |
 | The Menagerie | Epic | Maintain 4 → 8 different captive species at once. Missing specimens arrive for capture. | 45 → 63 | 70 |
 | The Necromancer | Epic | Have your deadlife shamblers eliminate 2 → 6 marked attackers. | 15 → 21 | 85 |
-| The Stranger's Secret | Epic | Diagnose and resolve the visitor’s hidden condition without a colony casualty. | 20 → 16 | 80 |
-| The Thing Among Us | Epic | Inspect the visitors surgically, expose the metalhorror infection and destroy the parasites. | 20 → 16 | 85 |
-| The Unwelcome Guests | Epic | Host several strangers for 10 → 18 days. Diagnose and treat their supernatural ailments. | 25 → 33 | 85 |
+| The Stranger's Secret | Epic | Surgically inspect and treat the visitor without a colony casualty. | 20 → 16 | 80 |
+| The Thing Among Us | Epic | Surgically inspect at least one visitor, expose the metalhorror infection and destroy the parasites. | 20 → 16 | 85 |
+| The Unwelcome Guests | Epic | Host several strangers for 10 → 18 days. Surgically inspect and treat every visitor. | 25 → 33 | 85 |
 | Communion | Legendary | Complete five indicated psychic rituals in order. Repel each attempt to disrupt the circle. | 60 → 84 | 175 |
 | Containment Breach | Legendary | Stop all mobile hostile entities as they escape from your holding platforms. | 10 | 100 |
 | Night of Terror | Legendary | Survive 10 days of unnatural darkness and defeat 3 sightstealer waves. | 10 | 125 |
@@ -334,7 +334,7 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 | The False Awakening | Mythical | Endure five stages of a false awakening. Recover three anomalous components, defeat the false god and seal the breach. | 60 → 51 | 600 |
 | The Funeral That Never Ends | Mythical | Research 2 → 4 marked corpses and complete a psychic ritual to destroy them together. Keep every victim alive. Failed disposal accelerates awakening. | 45 → 38 | 400 |
 | The Hollow Colony | Mythical | Investigate at a research bench, build a stabilizer and defend it for 3 → 6 days. Rest drains faster and work, movement and consciousness deteriorate. | 40 → 34 | 450 |
-| The Last Uninfected | Mythical | Find all hidden metalhorrors, destroy them and keep at least half the refugees alive through five clean days. | 35 → 30 | 400 |
+| The Last Uninfected | Mythical | Surgically inspect at least one refugee, destroy all hidden metalhorrors and keep at least half the refugees alive through five clean days. | 35 → 30 | 400 |
 | The Orchard of the Dead | Mythical | Feed or contain the invading harbinger grove. Keep the colony fed, harvest three mature seeds and destroy the original tree. | 45 → 38 | 375 |
 | The Prison Is the Power Plant | Mythical | Survive 30 days without conventional generation. Maintain occupied containment and anomalous power, and repel sabotage every five days. | 30 | 375 |
 | The Siege From Within | Mythical | Recapture the escapees of each seven-day pulse and destroy all three transmitters. | 28 | 425 |
@@ -381,8 +381,8 @@ Sky Nomad requires a grav engine. Companions can complete ordinary work, travel 
 
 **Encounter tips**
 
-- In No Safe Harbor, bring vacuum protection and fuel for the return flight. The fleet arrives after five days on a map, then every two days until you move again. Use the letters to locate each relay and the flagship.
-- In The Exodus, the protagonist and all surviving colonists from the starting settlement must be in orbit at the same time. After evacuation you can return to the surface. Starting on day seven the surface gradually cools by 150–180°C over ten days.
+- No Safe Harbor requires a pilot, a fueled ship with orbital range and vacuum protection. The first ship you fly on the expedition becomes the tracked ship. Refuel if the flagship is out of range. The fleet arrives after five days on a map, then every two days until you move again. Use the letters to locate each relay and the flagship.
+- In The Exodus, the protagonist and all surviving colonists from the starting settlement must be in orbit at the same time, including those in cryptosleep and those later imprisoned. After evacuation you can return to the surface. Starting on day seven the surface gradually cools by 150–180°C over ten days.
 - In The Leviathan, each destroyed platform weakens future drone attacks. Keep enough fuel to reach the final signal.
 - In The World Eater, marked regions have a radius of 12–25 tiles. Infested settlements suspend trade and occupied maps risk mechanoid raids. Clearing the trial ends the infestation.
 - In The Black Box, the three faults stack. Flights cost 50% more fuel, launch cooldowns increase by 50% and landing accident chance rises by 15 percentage points. The faults end with the trial.
@@ -588,7 +588,7 @@ A Second Chance can appear while you are solo. Captured raiders from earlier in 
 | The Delegator | Epic | Keep at least one companion and leave all work assignments to companions. The protagonist can still eat and sleep. | 30 | 65 |
 | The Next Generation | Epic | Raise 1 child to adulthood in the colony (Biotech). | 300 | 90 |
 | Strength in Numbers | Legendary | Defeat 3 raids, 5 days apart. Keep the protagonist out of combat. | 60 | 110 |
-| The Shepherd | Legendary | Keep at least 5 of your original colonists and avoid all colonist deaths for 60 days. | 60 | 150 |
+| The Shepherd | Legendary | Keep at least 5 original colonists alive for 60 days. Any colonist death fails the trial, even if Second Chance revives the protagonist. | 60 | 150 |
 
 [↑ Trial index](#rogue-trials)
 

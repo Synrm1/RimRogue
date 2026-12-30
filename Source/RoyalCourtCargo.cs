@@ -68,7 +68,7 @@ namespace RimRogue
             {
                 if(s.courtShipment.Count(t=>t?.Spawned==true && t.Map==map)<MinimumCargo(s))
                     FinishTrial(s,false,"less than 95% of the shipment returned");
-                else if(s.wave<TreasuryWaves(s))FinishTrial(s,false,"shipment defenses incomplete");
+                else if(s.wave<TreasuryWaves(s) || AttackersRemain(map,s))FinishTrial(s,false,"shipment defenses incomplete");
                 return;
             }
             if(s.wave>=TreasuryWaves(s) || s.nextWave>Now)return;

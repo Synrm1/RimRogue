@@ -211,9 +211,9 @@ namespace RimRogue
             if(s.id=="an108")foreach(var tree in s.evidence.Where(x=>x?.Spawned==true).ToList())tree.Destroy();
         }
         private string StoryProgress(int n,TrialState s)=>n switch {
-            101=>"Clean days · "+s.progress.ToString("0.0")+" / 5 · Refugees alive "+s.subjects.Count(DarkAlive)+" / "+s.bioBaseline,
+            101=>"Surgical inspection "+Math.Min(1,s.recruits.Count)+"/1 · Clean days · "+s.progress.ToString("0.0")+" / 5 · Refugees alive "+s.subjects.Count(DarkAlive)+" / "+s.bioBaseline,
             104=>"Sabotage waves · "+s.wave+" / 5 · Restore any power or containment outage within a day.",
-            105=>"Studied · "+s.subjects.Count(p=>DarkTracker(p)?.CanDestroyViaResearch==true)+" / "+s.subjects.Count+" · Finish a psychic ritual together.",
+            105=>"Studied · "+s.subjects.Count(p=>StudiedCorpse(s,p))+" / "+s.subjects.Count+" · Finish a psychic ritual together.",
             108=>"Mature seeds · "+s.bioStage+" / 3 · No starvation lasting a full day.",
             110=>"Pulses · "+s.wave+" / 3 · Specimens held "+s.subjects.Count(DarkHeld)+" / 3 · Transmitters "+s.rescued.Count+" / 3",
             112=>"Researchers · "+s.subjects.Count(DarkAlive)+" / 2 · Home outbreaks "+s.wave,

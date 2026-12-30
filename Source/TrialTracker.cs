@@ -36,11 +36,12 @@ namespace RimRogue
         internal static float WavePoints(float first,int index) => first*(1f+.2f*index);
         internal string TrialProgress(TrialState state)
         {
-            if(state.id=="an045")
+            if(state.id is "an045" or "an056")
             {
                 // The completion check caps progress until inspection. Show actual full days separately.
                 int days=Math.Min(state.goal,Math.Max(0,Now-state.start)/Day);
-                return $"Surgical inspection {state.recruits.Count}/{state.bioBaseline}  ·  {days}/{state.goal} days";
+                string label=state.bioBaseline==1 ? "Surgical inspection" : "Surgical inspections";
+                return $"{label} {state.recruits.Count}/{state.bioBaseline}  ·  {days}/{state.goal} days";
             }
             if(state.id=="im74")return Math.Min(45,(int)state.progress)+" / 45 days of devotion";
             var t=Trial.Get(state.id);
@@ -69,7 +70,9 @@ namespace RimRogue
             }
             if(state.goal==0)
                 return Math.Floor(100d*(1-TrialTime(state)/(double)(state.duration*Day)))+"% survived";
-            return state.progress.ToString("#,0.#")+" / "+state.goal.ToString("N0")+(t.rule==TrialRule.Hold ? " consecutive days" : "");
+            // A partial final step must not display as complete.
+            float amount=state.progress<state.goal ? Math.Min(state.progress,state.goal-.1f) : state.goal;
+            return Math.Max(0,amount).ToString("#,0.#")+" / "+state.goal.ToString("N0")+(t.rule==TrialRule.Hold ? " consecutive days" : "");
         }
 
         internal string RemainingObjectives(TrialState s)

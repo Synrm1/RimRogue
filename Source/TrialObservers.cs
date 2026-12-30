@@ -113,7 +113,8 @@ namespace RimRogue
         {
             if(__0!=PawnRelationDefOf.Lover || !___pawn.IsFreeColonist || __1?.IsFreeColonist!=true)return;
             var run=RogueRun.Live;
-            if(run?.Running("lovers")!=null && !___pawn.relations.FamilyByBlood.Contains(__1))
+            if(run?.Running("lovers")!=null && run.TrialResident(___pawn) && run.TrialResident(__1) &&
+                !___pawn.relations.FamilyByBlood.Contains(__1))
                 run.TrialCount("lovers",1);
         }
         static void Treatment(Pawn __0,Pawn __1,Medicine __2) =>
@@ -125,7 +126,7 @@ namespace RimRogue
         static void AfterConversion(Pawn ___pawn,Ideo __0,Ideo __state)
         {
             var run=RogueRun.Live;
-            if(run==null || run.ResolvingInstantMiracle || run.Running("convert")==null || __state==null || __state==__0 || __0==null ||
+            if(run==null || run.AssigningTrialFaith || run.ResolvingInstantMiracle || run.Running("convert")==null || __state==null || __state==__0 || __0==null ||
                 ___pawn==run.Hero || ___pawn.Ideo!=__0 || __0!=run.Hero.Ideo || ___pawn.MapHeld==null)return;
             run.MarkTrial("convert",___pawn.thingIDNumber.ToString());
         }
@@ -156,7 +157,16 @@ namespace RimRogue
         {
             var run=RogueRun.Live;
             if(run!=null && ___map!=null && ___gravship?.Engine?.Faction==Faction.OfPlayer)
-                run.TrialsDepart(___map,!___mapHasGravAnchor || ___gravship.ContainsPawn(run.Hero));
+            {
+                // Bind to the first ship actually flown by the expedition on a multi-ship map.
+                bool moving=!___mapHasGravAnchor || ___gravship.ContainsPawn(run.Hero);
+                if(moving && run.Running("harbor") is TrialState s && s.mapId==___map.uniqueID && !s.milestones.Contains("embarked"))
+                {
+                    s.trackedEngine=___gravship.Engine.thingIDNumber;
+                    s.milestones.Add("embarked");
+                }
+                run.TrialsDepart(___map,moving);
+            }
         }
         static void BeforeLanding(Map ___map,Gravship ___gravship,out Map __state) =>
             __state=___gravship?.Engine?.Faction==Faction.OfPlayer ? ___map : null;

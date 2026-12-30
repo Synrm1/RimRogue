@@ -35,6 +35,8 @@ namespace RimRogue
             if(n==69 && !Tech("DeadlifeDust"))return "Requires deadlife dust research";
             if(n==77 && !BioBuildings(map).Any(b=>b.TryGetComp<CompGlower>()?.Glows==true))return "Requires working indoor lighting";
             if(n==87 && !map.mapPawns.FreeColonistsSpawned.Any(p=>!p.Downed && !p.IsGhoul && p.ageTracker.Adult && !p.skills.GetSkill(SkillDefOf.Intellectual).TotallyDisabled))return "Requires a reader";
+            if(n==94 && map.mapPawns.FreeColonistsSpawned.Count(p=>DarkAilment(p,"CubeInterest"))>=CubeLimit(map))
+                return "Too many local colonists are already obsessed";
             if(n==94 && map.listerThings.ThingsOfDef(DarkDef("GoldenCube")).Any())return "A golden cube is already present";
             if(n==108 && DarkSoil(map,8).Count()<8)return "Requires fertile, accessible land";
             if(n==113 && (!BioBuildings(map).OfType<Building_ResearchBench>().Any() ||
@@ -47,13 +49,15 @@ namespace RimRogue
         private static bool GhoulUpgrade(Hediff h)=>GhoulPart(h.def) || h is Hediff_AddedPart || h is Hediff_Implant && !h.def.isBad;
         private static int PossibleUpgrades(Pawn p,Map map,int n)
         {
-            var list=p.def.AllRecipes.Where(r=>r.AvailableNow && r.addsHediff!=null &&
-                (GhoulPart(r.addsHediff) || n==54 && (r.addsHediff.addedPartProps!=null || typeof(Hediff_Implant).IsAssignableFrom(r.addsHediff.hediffClass))) &&
-                r.Worker.GetPartsToApplyOn(p,r).Any() && (r.fixedIngredientFilter.AllowedThingDefs.Any(d=>map.listerThings.ThingsOfDef(d).Any()) ||
-                CraftableProducts(map,d=>r.fixedIngredientFilter.Allows(d),SkillDefOf.Crafting).Any())).Select(r=>r.addsHediff)
-                .Concat(p.health.hediffSet.hediffs.Where(GhoulUpgrade).Select(h=>h.def)).Distinct().ToList();
-            if(n==54 && (!list.Any(GhoulPart) || !list.Any(h=>h.addedPartProps!=null)))return 0;
-            return list.Count;
+            var owned=p.health.hediffSet.hediffs.Where(GhoulUpgrade).Select(h=>h.def).Distinct().ToList();
+            var available=p.def.AllRecipes.Where(r=>r.AvailableNow && r.addsHediff!=null &&
+                (GhoulPart(r.addsHediff) || r.addsHediff.addedPartProps!=null || typeof(Hediff_Implant).IsAssignableFrom(r.addsHediff.hediffClass) && !r.addsHediff.isBad) &&
+                r.Worker.GetPartsToApplyOn(p,r).Any(part=>part!=null && r.AvailableOnNow(p,part) && !p.health.hediffSet.HasHediff(r.addsHediff,part)) &&
+                (r.fixedIngredientFilter.AllowedThingDefs.Any(d=>!d.IsMedicine && r.IsIngredient(d) && map.listerThings.ThingsOfDef(d).Any()) ||
+                CraftableProducts(map,d=>!d.IsMedicine && r.IsIngredient(d),SkillDefOf.Crafting).Any())).Select(r=>r.addsHediff).Distinct().ToList();
+            if(n==50)return available.Count;
+            var all=available.Union(owned).ToList();
+            return available.Count>0 && all.Any(GhoulPart) && all.Any(h=>h.addedPartProps!=null) ? all.Count : 0;
         }
         private static Pawn DarkGuest(TrialState s,Map map,SkillDef specialty=null,bool stranger=false,bool healer=false)
         {
@@ -125,19 +129,12 @@ namespace RimRogue
                 patient.health.AddHediff(HediffDefOf.Cut,patient.RaceProps.body.corePart).Severity=4;
                 DarkLetter(s,"A visiting healer and patient are available. Use a beneficial anomalous ability on another colonist.",healer);
             }
-            if(n is 50 or 54 or 49)
-                foreach(var p in Ghouls(map))
-                {
-                    s.recruits.Add(p.thingIDNumber);
-                    s.rescued.AddRange(p.health.hediffSet.hediffs.Select(h=>h.loadID));
-                }
+            if(n is 50 or 54)
+                foreach(var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive.Where(p=>p.IsGhoul && p.Faction==Faction.OfPlayer))
+                    s.rescued.AddRange(p.health.hediffSet.hediffs.Where(GhoulUpgrade).Select(h=>h.loadID));
             if(n is 92 or 93)s.subjects.Add(DarkGuest(s,map,SkillDefOf.Intellectual));
             if(n==113 || n==105 && map.mapPawns.FreeColonistsSpawned.Count==1)DarkGuest(s,map,SkillDefOf.Intellectual);
             return true;
-        }
-        internal void DarkSurgery(Pawn patient,RecipeDef recipe)
-        {
-            if(recipe.defName=="GhoulInfusion" && patient.IsGhoul && Running("an049") is TrialState s)s.progress=1;
         }
         internal void Examined(Pawn patient,Pawn doctor)
         {
@@ -169,7 +166,6 @@ namespace RimRogue
                 }
                 BioHold(s,s.subjects.Count!=0);
             }
-            if(n==49 && Ghouls(map).Any(p=>!s.recruits.Contains(p.thingIDNumber)))s.progress=1;
             if(n is 50 or 54)
                 s.progress=Ghouls(map).Select(p=>p.health.hediffSet.hediffs.Where(GhoulUpgrade).ToList())
                     .Where(l=>l.Any(h=>!s.rescued.Contains(h.loadID)) && (n==50 || l.Any(h=>GhoulPart(h.def)) && l.Any(h=>h is Hediff_AddedPart)))

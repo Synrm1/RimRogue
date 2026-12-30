@@ -78,7 +78,8 @@ namespace RimRogue
                         (mode.requiredMemes==null || linked.Any(c=>mode.requiredMemes.All(m=>c.ConnectedPawn.Ideo?.HasMeme(m)==true)))) ?
                     null : "No available resource-producing dryad caste";
             }
-            if(linked.Count>=3 && linked.Sum(LivingDryads)>=goal)return "Grove already established";
+            var established=Find.Maps.SelectMany(GroveTrees).Where(ConnectedToColony).ToList();
+            if(established.Count>=3 && established.Sum(LivingDryads)>=goal)return "Grove already established";
             var possible=trees.Where(c=>ConnectedToColony(c) || !c.Connected && !c.ConnectionTorn && crew.Any(CanPrune)).ToList();
             return possible.Count>=3 && possible.Sum(PotentialDryads)>=goal ? null : "Requires enough trees to support "+goal+" dryads";
         }

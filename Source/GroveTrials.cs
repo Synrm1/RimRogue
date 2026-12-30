@@ -71,7 +71,7 @@ namespace RimRogue
             {
                 case "ig19":return ProvidePod(map);
                 case "ig20":
-                    s.recruits=GroveTrees(map).Where(c=>c.Connected).Select(c=>c.parent.thingIDNumber).ToList();
+                    s.recruits=Find.Maps.SelectMany(GroveTrees).Where(c=>c.Connected).Select(c=>c.parent.thingIDNumber).ToList();
                     break;
                 case "ig26":return BeginWorldTree(s,map);
             }

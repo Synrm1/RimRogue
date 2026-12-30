@@ -53,12 +53,13 @@ namespace RimRogue
             var path=ordered.FirstOrDefault(d=>Powers(d).Count()>=minimum && Accessible(pawn,d));
             if(path==null)return false;
             if(!Open(implant,path))implant.GetType().GetMethod("UnlockPath")?.Invoke(implant,new object[]{path});
-            foreach(var d in Powers(path).OrderBy(d=>Read(Extension(d),"level") as int? ?? 0).Take(minimum))
+            foreach(var d in Powers(path).OrderBy(d=>Read(Extension(d),"level") as int? ?? 0).Take(Math.Max(1,minimum-1)))
             {
                 var extension=Extension(d);
                 extension?.GetType().GetMethod("UnlockWithPrereqs")?.Invoke(extension,new object[]{comp});
             }
-            return Known(pawn).Count(d=>Path(d)==path)>=minimum;
+            int unlocked=Known(pawn).Count(d=>Path(d)==path);
+            return unlocked>=minimum-1 && unlocked<minimum;
         }
 
         internal static bool Operation(QuestScriptDef d)=>d!=null &&

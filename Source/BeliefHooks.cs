@@ -43,7 +43,6 @@ namespace RimRogue
             if(!__result || __instance.lord?.faction!=Faction.OfPlayer || __instance.Ritual?.ideo==null)return;
             var run=RogueRun.Live;
             if(run==null)return;
-            run.OnAscension(__instance);
             var s=run.Running("if02");
             if(s==null || run.TrialTime(s)==0)return;
             var local=__instance.Map.mapPawns.FreeColonistsSpawned;
@@ -87,7 +86,7 @@ namespace RimRogue
         private static void BeliefConverted(Pawn ___pawn,Ideo __0)
         {
             var run=RogueRun.Live;
-            if(run==null || ___pawn?.Ideo==null || ___pawn.Ideo==__0 || __0==null)return;
+            if(run==null || run.AssigningTrialFaith || ___pawn?.Ideo==null || ___pawn.Ideo==__0 || __0==null)return;
             if(___pawn.IsFreeColonist && ___pawn.Spawned)run.DisruptConcord();
             if(___pawn.IsPrisonerOfColony && !run.ResolvingInstantMiracle && run.Running("if08") is TrialState s &&
                 __0==s.belief && !s.recruits.Contains(___pawn.thingIDNumber))s.recruits.Add(___pawn.thingIDNumber);

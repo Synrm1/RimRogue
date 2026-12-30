@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -65,7 +67,12 @@ namespace RimRogue
             }
             Watch(typeof(Pawn_JobTracker),"EndCurrentJob",null,nameof(Rescued));
             Watch(typeof(Pawn_JobTracker),"StartJob",nameof(WorkStarted));
-            Watch(typeof(Verb),"TryCastNextBurstShot",null,nameof(CombatAction));
+            try
+            {
+                h.Patch(AccessTools.Method(typeof(Verb),"TryCastNextBurstShot"),
+                    transpiler:new HarmonyMethod(typeof(Hooks),nameof(ObserveSuccessfulShot)));
+            }
+            catch(Exception e){Log.Error("[Rim Rogue] Cannot observe successful shots. "+e);}
             Watch(typeof(QuestManager),"Notify_PawnBorn",nameof(Born));
             Watch(typeof(Quest),"End",nameof(Finished));
             if(RogueRun.VoidUniverseActive)
@@ -189,9 +196,22 @@ namespace RimRogue
                 run.WarnAutomaticJob(___pawn,___pawn.CurJob);
             if(___pawn.CurJob?.workGiverDef!=null) RogueRun.Live?.CheckWork(___pawn);
         }
-        static void CombatAction(Verb __instance)
+        // Keep the original virtual dispatch (including mod overrides) and the success flag.
+        static IEnumerable<CodeInstruction> ObserveSuccessfulShot(IEnumerable<CodeInstruction> code)
         {
-            if(__instance.verbProps?.violent!=true)return;
+            var cast=AccessTools.Method(typeof(Verb),"TryCastShot");
+            foreach(var op in code)
+            {
+                yield return op;
+                if(!op.Calls(cast))continue;
+                yield return new CodeInstruction(OpCodes.Dup);
+                yield return new CodeInstruction(OpCodes.Ldarg_0);
+                yield return new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(Hooks),nameof(CombatAction)));
+            }
+        }
+        static void CombatAction(bool success,Verb __instance)
+        {
+            if(!success || __instance.verbProps?.violent!=true)return;
             var run=RogueRun.Live;
             if(__instance.CasterPawn!=null)run?.CheckCombat(__instance.CasterPawn);
             run?.CheckAttack(__instance.Caster,!__instance.IsMeleeAttack && (__instance.EquipmentSource?.def.IsRangedWeapon==true ||
@@ -222,6 +242,7 @@ namespace RimRogue
                 if(ModsConfig.AnomalyActive)r.DarkKill(__instance,__0);
                 r.LegacyKill(__instance,__0);
                 if(__state.companion)r.CompanionDied(__instance);
+                if(__instance==r.Hero)r.TrialViolation("shepherd","the protagonist died");
                 r.DeathDuringTrial(__instance,__0,__state.loss);
                 r.UndyingCasualty(__instance,__state.loss);
                 if(__state.loss)r.LinkedShock(__instance,true);
@@ -237,15 +258,15 @@ namespace RimRogue
             if(__2?.Faction==Faction.OfPlayer && __result!=null && RogueRun.Live is RogueRun run)
             {
                 run.TrialProduct(__result,__1);
-                if(ModsConfig.AnomalyActive)run.DarkProduct(__result,__1);
-                if(ModsConfig.BiotechActive && __2.IsColonyMechPlayerControlled && __1?.products?.Any(p=>p.thingDef==__result.def)==true)
-                    run.TrialCount("bt05",__result.MarketValue*__result.stackCount);
+                var product=__result is MinifiedThing packed ? packed.InnerThing : __result;
+                if(ModsConfig.AnomalyActive)run.DarkProduct(product,__1);
+                if(ModsConfig.BiotechActive && product!=null && __2.IsColonyMechPlayerControlled && __1?.products?.Any(p=>p.thingDef==product.def)==true)
+                    run.TrialCount("bt05",product.MarketValue*product.stackCount);
                 run.LegacyCraft(__2,__result);
             }
         }
         static void Rescued(JobCondition __0, Pawn ___pawn, Job ___curJob)
         {
-            if(ModsConfig.AnomalyActive && __0==JobCondition.Succeeded && ___curJob!=null)RogueRun.Live?.DarkJob(___pawn,___curJob);
             if(__0==JobCondition.Succeeded && ___curJob?.def.defName=="Lessongiving" && ___pawn.IsFreeColonist)
                 RogueRun.Live?.TrialCount("bt60",1);
             if (__0 != JobCondition.Succeeded || ___curJob?.def != JobDefOf.Rescue || !___pawn.IsFreeColonist) return;

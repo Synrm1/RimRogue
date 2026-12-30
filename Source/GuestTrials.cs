@@ -220,6 +220,8 @@ namespace RimRogue
                 return;
             }
 
+            if(s.id=="sanctuary" && TrialTime(s)==0 && AttackersRemain(map,s))
+            {FinishTrial(s,false,"pursuers are still attacking");return;}
             if(guests.Any(p=>p.MapHeld!=map)){ FinishTrial(s,false,"visitors must remain at their host settlement"); return; }
             if(s.id=="hospital")
             {

@@ -196,7 +196,7 @@ namespace RimRogue
             if(power==Miracle.DivineIntervention && map!=null)
             {
                 var attackers=DismissibleAttackers(map);
-                var affected=board.active.Where(s=>s.raiders.Any(attackers.Contains)).Select(s=>Trial.Get(s.id).title).ToList();
+                var affected=board.active.Where(s=>s.raiders.Any(attackers.Contains) || s.rebels.Any(attackers.Contains)).Select(s=>Trial.Get(s.id).title).ToList();
                 if(affected.Count>0)return "Dismissing these attackers fails the following trials and forfeits their permanent MP rewards.\n"+string.Join(", ",affected);
             }
             if(power==Miracle.RewriteReality && HasCalamity)
@@ -233,7 +233,7 @@ namespace RimRogue
                 }
                 if(p.MapHeld!=map)removed.Add(p);
             }
-            foreach(var trial in board.active.Where(s=>s.raiders.Any(removed.Contains)).ToArray())
+            foreach(var trial in board.active.Where(s=>s.raiders.Any(removed.Contains) || s.rebels.Any(removed.Contains)).ToArray())
                 FinishTrial(trial,false,"Divine Intervention dismissed trial attackers");
             PruneRaidPawns();
             return removed.Count>0;

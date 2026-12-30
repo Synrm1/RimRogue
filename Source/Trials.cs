@@ -123,6 +123,10 @@ namespace RimRogue
             bool Anomaly(string id) => id is "flesh" or "mortal" or "rebellion";
             bool Psychic(string id) => id is "psy" or "mortal";
             bool Solo(string id) => id is "last" or "solo";
+            bool RequiresRecruitment(string id)=>id is "recruits" or "raider" or "refuge";
+            if(Solo(a) && RequiresRecruitment(b) || Solo(b) && RequiresRecruitment(a))return true;
+            bool ConflictsWithHorsemen(string id)=>id is "toxic" or "apocalypse" or "drone" or "heavenswrath";
+            if(a=="horsemen" && ConflictsWithHorsemen(b) || b=="horsemen" && ConflictsWithHorsemen(a))return true;
             return Shops(a) && Shops(b) || Anomaly(a) && Anomaly(b) || Psychic(a) && Psychic(b) ||
                 Solo(a) && Solo(b) || a=="defense" && b=="gladiator" || a=="gladiator" && b=="defense";
         }
@@ -144,6 +148,7 @@ namespace RimRogue
             var overlap=board.active.FirstOrDefault(a=>Overlap(t.id,a.id));
             if(overlap!=null)return "Conflicts with "+Trial.Get(overlap.id).title;
             if(t.group==TrialGroup.Royalty && !ModsConfig.RoyaltyActive)return "Requires Royalty";
+            if(t.group==TrialGroup.Anomaly && !DarkMode)return "Enable Anomaly or Ambient Horror";
             if(t.Dark)return DarkRequirement(t,map);
             if(t.Bio)return BioRequirement(t,map);
             if(t.RoyalOrder)return RoyalRequirement(t,map);
@@ -170,8 +175,7 @@ namespace RimRogue
             if(t.GradedOrder)return OrderRequirement(t,map);
             if(t.group==TrialGroup.Community)return CommunityRequirement(t);
             bool HasPowers() => !ChallengeActive("mortal") && ModsConfig.AnomalyActive && wallet.shardUpgrades.Count>0;
-            bool HasPsy() => ModsConfig.RoyaltyActive && hero.GetPsylinkLevel()>0 &&
-                hero.abilities.abilities.Any(a=>a.def.IsPsycast);
+            bool HasPsy() => ModsConfig.RoyaltyActive && KnownPsycasts(hero).Any();
             string Need(bool met,string reason) => met ? null : reason;
             string Work(SkillDef skill) => Need(CanWork(skill),"No colonist can use "+skill.LabelCap);
             switch(t.id)
@@ -180,7 +184,7 @@ namespace RimRogue
                     .Any(p=>p.IsColonyMechPlayerControlled && !p.Downed && p.RaceProps.IsMechanoid &&
                     p.TryGetAttackVerb(null)!=null),"Requires a controlled combat mech here");
                 case "mindover":return Need(ModsConfig.RoyaltyActive && map.mapPawns.FreeColonistsSpawned.Any(p=>!p.Downed &&
-                    p.GetPsylinkLevel()>0 && p.abilities?.abilities.Any(a=>a.def.IsPsycast && (p!=hero || !CastRestricted(a.def)))==true),
+                    KnownPsycasts(p).Any()),
                     "Requires a psycaster here");
                 case "blackout":case "bastion":return Need(Tech("Electricity") && PoweredHome(map),"Requires power at this settlement");
                 case "pricepower":return Need(MP>0,"Requires a positive MP capacity");
@@ -413,7 +417,8 @@ namespace RimRogue
             { FinishTrial(trials,false,t.id=="flawless" ? "a colonist took damage" : t.id=="defense" ? "the protagonist fought" : "the protagonist took damage");return; }
             if(GravshipInFlight && WaitForLanding(t,trials))
             {
-                // The deadline keeps running even when the roster or destination is unavailable.
+                // Refresh elapsed survival time even when a flight crosses the deadline.
+                if(t.BioTimed && t.id!="bt46")trials.progress=Math.Min(trials.goal,(Now-trials.start)/(float)Day);
                 EvaluateTrial(t,trials);
                 return;
             }

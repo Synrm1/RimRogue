@@ -48,6 +48,8 @@ namespace RimRogue
             float age=p.ageTracker.AgeBiologicalYearsFloat;
             return Child(p) && new[]{7,10,13}.Any(y=>y>age && (y-age)*60<=days*Find.Storyteller.difficulty.childAgingRate);
         }
+        private static bool IsSanguophage(Pawn p)=>BloodUser(p) &&
+            (p.genes.Xenotype==XenotypeDefOf.Sanguophage || GeneUtility.CanDeathrest(p) && (GeneUtility.IsBloodfeeder(p) || ImplantDonor(p)));
         private static bool ImplantDonor(Pawn p)=>BloodUser(p) && p.abilities?.abilities.Any(a=>
             a.def.defName=="ReimplantXenogerm" || a.def.comps?.Any(c=>c.compClass!=null &&
                 (typeof(CompAbilityEffect_ReimplantXenogerm).IsAssignableFrom(c.compClass) || c.compClass.Name.Contains("ReimplantXenogerm")))==true)==true;
@@ -62,7 +64,7 @@ namespace RimRogue
                 39 when !locals.Any(BloodUser)=>"Requires a colonist who uses hemogen",
                 40 when !vampires=>"Requires a colonist capable of deathrest",
                 41 when !vampires || !Tech("Deathrest")=>"Requires deathrest and its research",
-                43 when locals.Count(p=>ImplantDonor(p) && !p.health.hediffSet.HasHediff(HediffDefOf.XenogermReplicating))<goal=>"Requires "+goal+" ready hemogen donor"+(goal==1?"":"s")+" with an implantation ability",
+                43 when locals.Count(p=>IsSanguophage(p) && ImplantDonor(p) && !p.health.hediffSet.HasHediff(HediffDefOf.XenogermReplicating))<goal=>"Requires "+goal+" ready sanguophage donor"+(goal==1?"":"s")+" with an implantation ability",
                 46 when !locals.Any(Doctor) && !map.listerThings.ThingsOfDef(ThingDefOf.HemogenPack).Any()=>"Requires access to hemogen or a doctor",
                 59 when !locals.Any(Child)=>"Requires a child with a learning need",
                 60 when !locals.Any(Child) || !BioBuildings(map).Any(BioDesk)=>"Requires a child and functional school desk",
@@ -90,7 +92,7 @@ namespace RimRogue
             bool child=n is 63 or 66;
             int count=n switch {
                 25 or 27=>s.goal,34 or 85=>Math.Max(0,s.goal-locals.Count(p=>p.genes!=null)),
-                43=>Math.Max(0,s.goal-locals.Count(p=>p.genes!=null && !BloodUser(p))),
+                43=>Math.Max(0,s.goal-locals.Count(p=>p.genes!=null && !IsSanguophage(p))),
                 44=>1,46=>2+TrialWealth.Round(2*s.scale),63 or 66=>s.goal,_=>0
             };
             var types=n is 25 or 27 ? DonorTypes().InRandomOrder().ToList() : null;
@@ -152,7 +154,7 @@ namespace RimRogue
             {
                 foreach(var bed in BioBuildings(map).Where(DeathBed))
                 {
-                    var devices=BioBuildings(map).Where(b=>b!=bed && b.GetRoom()!=null && b.GetRoom()==bed.GetRoom() &&
+                    var devices=BioBuildings(map).Where(b=>b!=bed && !DeathBed(b) && b.GetRoom()!=null && b.GetRoom()==bed.GetRoom() &&
                         b.TryGetComp<CompDeathrestBindable>()!=null && b.TryGetComp<CompRefuelable>()?.HasFuel!=false).ToList();
                     if(devices.Any(b=>!s.recruits.Contains(b.thingIDNumber)))s.progress=Math.Max(s.progress,devices.Count);
                 }

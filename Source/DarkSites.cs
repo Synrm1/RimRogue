@@ -106,9 +106,16 @@ namespace RimRogue
             }
             if(n==89)
             {
+                var carrier=site.Map.mapPawns.FreeColonistsSpawned.Where(p=>!p.Downed && p.inventory!=null)
+                    .OrderBy(p=>MassUtility.Capacity(p)-MassUtility.GearAndInventoryMass(p)).LastOrDefault();
                 var shard=ThingMaker.MakeThing(DarkDef("Shard"));
-                if(!GenPlace.TryPlaceThing(shard,DarkCenter(site.Map),site.Map,ThingPlaceMode.Near))return true;
-                ObjectiveLetter(shard,"Shard recovered","Take the physical shard with your expedition.");
+                if(carrier==null || !carrier.inventory.innerContainer.TryAdd(shard))
+                {
+                    shard.Destroy();
+                    Messages.Message("Bring an able colonist to carry the shard.",MessageTypeDefOf.RejectInput,false);
+                    return true;
+                }
+                ObjectiveLetter(carrier,"Shard recovered",carrier.LabelShortCap+" is carrying the physical archotech shard.");
             }
             if(n==112 && s.rescued.Count<2)
             {

@@ -106,8 +106,8 @@ namespace RimRogue
                     var adults=AdultResidents().ToList();
                     if(adults.Count==0 || adults.Any(OpposesAugments))return "Requires adults compatible with body modification";
                     int required=t.id=="ig34" ? 5 : goal;
-                    if(t.id=="ig34" && (!ChargeReady(map,crew,(adults.Count+2)/3) || adults.Any(p=>p.health.hediffSet.GetBrain()==null)))
-                        return "Requires enough neural superchargers for every adult";
+                    if(t.id=="ig34" && (!ChargeReady(map,crew,(adults.Count+1)/2) || adults.Any(p=>p.health.hediffSet.GetBrain()==null)))
+                        return "Requires one usable neural supercharger per two adults and a brain in every adult";
                     if(t.id=="ig33" && adults.All(p=>CurrentParts(p)>=required))return "Already achieved";
                     foreach(var p in adults)
                     {

@@ -17,10 +17,12 @@ namespace RimRogue
         {
             watch(typeof(CompStudiable),"Study",nameof(DarkStudy),null);
             watch(typeof(Building_BioferriteHarvester),"TakeOutBioferrite",nameof(DarkFerrite),null);
+            watch(typeof(JobDriver_ExtractBioferrite),"MakeNewToils",nameof(WatchExtraction),null);
             watch(typeof(HarbingerTree),"AddNutrition",nameof(DarkFeed),null);
             watch(typeof(Plant),"PlantCollected",null,nameof(DarkHarvest));
             watch(typeof(PsychicRitual),"Start",nameof(DarkInvocation),null);
             watch(typeof(Pawn),"DoSurgicalInspection",nameof(DarkInspection),null);
+            watch(typeof(Recipe_GhoulInfusion),"ApplyOnPawn",nameof(Infused),null);
             watch(typeof(MetalhorrorUtility),"SpawnMetalhorror",nameof(DarkEmergence),null);
             watch(typeof(Book),"OnBookReadTick",nameof(DarkReading),null);
             watch(typeof(Building_ProximityDetector),"RunDetection",nameof(DarkDetection),null);
@@ -44,6 +46,41 @@ namespace RimRogue
         {
             if(__instance.parent is Pawn p && RogueRun.Live?.Running("an008") is TrialState s && s.subjects.Contains(p))s.hurt=true;
         }
+        private static void Infused(Pawn __0,Pawn __2)
+        {
+            if(__2?.Faction==Faction.OfPlayer && __0?.IsGhoul==true && !__0.Dead &&
+                RogueRun.Live?.Running("an049") is TrialState s)s.progress=1;
+        }
+        private static void WatchExtraction(JobDriver_ExtractBioferrite __instance,ref IEnumerable<Toil> __result)
+        {
+            __result=ObserveExtraction(__instance,__result);
+        }
+
+        // Read the yield before vanilla applies its eight-day cooldown. Only an actual
+        // extraction adds the marker, so cancellation or resuming a saved job gives no extra credit.
+        private static IEnumerable<Toil> ObserveExtraction(JobDriver driver,IEnumerable<Toil> steps)
+        {
+            foreach(var step in steps)
+            {
+                if(step.defaultCompleteMode==ToilCompleteMode.Instant && step.initAction is Action perform)
+                {
+                    step.initAction=()=>
+                    {
+                        var captive=(driver.job.targetA.Thing as Building_HoldingPlatform)?.HeldPawn;
+                        int amount=captive?.Dead==false && !captive.health.hediffSet.HasHediff(HediffDefOf.BioferriteExtracted) &&
+                            driver.pawn?.Faction==Faction.OfPlayer
+                            ? Mathf.FloorToInt(CompProducesBioferrite.BioferritePerDay(captive)*4) : 0;
+                        perform();
+                        if(amount<=0 || captive?.health?.hediffSet.HasHediff(HediffDefOf.BioferriteExtracted)!=true)return;
+                        var run=RogueRun.Live;
+                        run?.TrialCount("an002",amount);
+                        run?.TrialCount("an015",amount);
+                    };
+                }
+                yield return step;
+            }
+        }
+
         private static void DarkFerrite(Thing __result)
         {
             if(__result==null)return;
@@ -96,7 +133,11 @@ namespace RimRogue
         }
         private static void DarkDisposal(UnnaturalCorpseTracker __instance,bool ___removing,ref int ___awakenTick)
         {
-            if(___removing || RogueRun.Live?.Running("an105") is not TrialState s || !s.subjects.Contains(__instance.Haunted))return;
+            if(RogueRun.Live?.Running("an105") is not TrialState s || __instance.Haunted is not Pawn victim || !s.subjects.Contains(victim))return;
+            // Permanent disposal can occur between the final study tick and the next board update.
+            if(__instance.CanDestroyViaResearch && !s.milestones.Contains("researched/"+victim.thingIDNumber))
+                s.milestones.Add("researched/"+victim.thingIDNumber);
+            if(___removing)return;
             if(___awakenTick>0)___awakenTick=Math.Max(Find.TickManager.TicksGame+GenDate.TicksPerHour,___awakenTick-GenDate.TicksPerDay*2);
             s.bioStage++;
         }

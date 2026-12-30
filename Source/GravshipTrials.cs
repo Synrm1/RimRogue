@@ -66,6 +66,13 @@ namespace RimRogue
         internal void TrialsLand(Map destination)
         {
             if(destination==null)return;
+            // A recorder aboard an unspawned ship was outside Find.Maps at expiry.
+            if(FleetDef("BlackBox") is ThingDef box)
+            {
+                var activeBox=Running("blackbox");
+                foreach(var thing in destination.listerThings.ThingsOfDef(box).ToList())
+                    if(thing.thingIDNumber!=activeBox?.recorderBox)thing.Destroy();
+            }
             if(Running("harbor") is TrialState pursuit)
                 HunterLanding(pursuit,destination);
             MarkTrial("nomad",destination.Biome?.defName);

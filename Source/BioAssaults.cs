@@ -148,6 +148,7 @@ namespace RimRogue
                 LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,canKidnap:false,canTimeoutOrFlee:false,
                     canSteal:false,breachers:mode==71),map,squad);
                 s.raiders.AddRange(squad);
+                RecordRaiders(squad);
             }
             catch
             {

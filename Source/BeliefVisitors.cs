@@ -62,6 +62,14 @@ namespace RimRogue
             return MindVisitorsAvailable(map,count);
         }
 
+        internal bool AssigningTrialFaith { get; private set; }
+        private void AssignTrialFaith(Pawn pawn,Ideo faith)
+        {
+            bool previous=AssigningTrialFaith;
+            try { AssigningTrialFaith=true; pawn.ideo.SetIdeo(faith); }
+            finally { AssigningTrialFaith=previous; }
+        }
+
         private bool BeginBeliefVisit(TrialState s,Map map)
         {
             if(s.id=="if08" || s.id=="if52")return WoundedArrivals(s,map);
@@ -82,7 +90,7 @@ namespace RimRogue
                 var guest=s.Guests[i];
                 if(s.id=="if50")continue;
                 var religion=s.id is "if51" or "if54" ? others[i] : s.belief;
-                guest.ideo.SetIdeo(religion);
+                AssignTrialFaith(guest,religion);
                 if(s.id=="if09")guest.ideo.Reassure(1f);
             }
             return true;

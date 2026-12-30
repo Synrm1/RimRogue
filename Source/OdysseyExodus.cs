@@ -131,7 +131,7 @@ namespace RimRogue
                 Find.WorldObjects.Add(site);
                 refuge=site;
             }
-            s.recruits.AddRange(map.mapPawns.FreeColonistsSpawned.Where(p=>!p.IsQuestLodger()).Select(p=>p.thingIDNumber));
+            s.recruits.AddRange(PawnsFinder.AllMaps_FreeColonists.Where(p=>p.MapHeld==map && !p.IsQuestLodger()).Select(p=>p.thingIDNumber));
             Find.LetterStack.ReceiveLetter("The Exodus",
                 "The planet will freeze in seven days. Get the protagonist and every surviving colonist from this settlement into orbit together before then. "+
                 "One reachable destination is marked. Any orbital landing counts. Expect possible hostiles and bring enough fuel, heat and oxygen for the crew.\n\n"+
@@ -154,7 +154,7 @@ namespace RimRogue
             // The board polls every 250 ticks. Credit a landing on the last tick
             // even if the next poll happens just after the evacuation deadline.
             if(left>-250 && !GravshipInFlight && hero.MapHeld?.Tile.LayerDef.isSpace==true &&
-                People.All(p=>!s.recruits.Contains(p.thingIDNumber) || p.MapHeld?.Tile.LayerDef.isSpace==true))
+                PawnsFinder.AllMapsWorldAndTemporary_Alive.All(p=>!s.recruits.Contains(p.thingIDNumber) || p.MapHeld?.Tile.LayerDef.isSpace==true))
             {
                 s.milestones.Add("evacuated");
                 Messages.Message("The Exodus · Evacuation complete. Surface expeditions are now permitted.",MessageTypeDefOf.PositiveEvent,false);
