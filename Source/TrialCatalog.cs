@@ -376,6 +376,7 @@ namespace RimRogue
         internal Dictionary<string,int> cooldowns=new Dictionary<string,int>();
         internal List<TrialForfeit> forfeits=new List<TrialForfeit>();
         internal List<TrialState> active=new List<TrialState>();
+        internal List<Thing> prizes=new List<Thing>();
         public TrialBoard() {}
         public void ExposeData()
         {
@@ -388,7 +389,9 @@ namespace RimRogue
             Scribe_Collections.Look(ref cooldowns,"cooldowns",LookMode.Value,LookMode.Value);
             Scribe_Collections.Look(ref forfeits,"forfeitLocks",LookMode.Deep);
             Scribe_Collections.Look(ref active,"acceptedTrials",LookMode.Deep);
+            Scribe_Collections.Look(ref prizes,"pendingTrialPrizes",LookMode.Deep);
             if(Scribe.mode!=LoadSaveMode.PostLoadInit) return;
+            prizes??=new List<Thing>();
             active??=new List<TrialState>();
             active.RemoveAll(a=>a==null || Trial.Get(a.id)==null);
             purchasedOffers??=new List<string>();

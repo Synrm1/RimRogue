@@ -122,19 +122,25 @@ namespace RimRogue
             {
                 var def=DefDatabase<GeneDef>.GetNamed(GenesisSamples[s.warSites.IndexOf(site.ID)]);
                 var home=TrialMap(s);
-                Genepack Deliver(List<GeneDef> genes)
+                Genepack Sample(List<GeneDef> genes)
                 {
                     var item=(Genepack)ThingMaker.MakeThing(ThingDefOf.Genepack);
                     item.Initialize(genes);
-                    if(home==null || !GenPlace.TryPlaceThing(item,home.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? home.Center,home,ThingPlaceMode.Near))
-                        GenPlace.TryPlaceThing(item,site.Map.Center,site.Map,ThingPlaceMode.Near);
                     return item;
                 }
-                var pack=Deliver(new List<GeneDef>{def});
+                var samples=new List<Thing>{Sample(new List<GeneDef>{def})};
                 if(s.rescued.Count==1 && GenesisMaterial(2+TrialWealth.Round(s.scale*4)) is List<GeneDef> material && material.Count>2)
-                    Deliver(material.Skip(2).ToList());
+                    samples.Add(Sample(material.Skip(2).ToList()));
+                bool sentHome=home!=null && TrialSupplies.Deliver(home,home.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? home.Center,samples);
+                if(!sentHome && !TrialSupplies.Deliver(site.Map,site.Map.mapPawns.FreeColonistsSpawned[0].Position,samples))
+                {
+                    foreach(var sample in samples)sample.Destroy();
+                    Messages.Message("Clear space for the gene samples and try again.",MessageTypeDefOf.RejectInput,false);
+                    return true;
+                }
                 s.milestones.Add("sample/"+def.defName);
-                Find.LetterStack.ReceiveLetter("Genesis sample recovered",def.LabelCap+" delivered to the colony. Store it in a connected bank and use it to assemble your xenogerms.",LetterDefOf.PositiveEvent,pack);
+                Find.LetterStack.ReceiveLetter("Genesis sample recovered",def.LabelCap+(sentHome ? " sent to the colony." : " delivered to the expedition.")+
+                    " Store it in a connected bank and use it to assemble your xenogerms.",LetterDefOf.PositiveEvent,samples[0]);
             }
             CompleteBioSite(s,site);
             return true;

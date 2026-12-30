@@ -40,7 +40,7 @@ namespace RimRogue
                     dontGiveWeapon:true));
                 guests.Add(visitor);
                 visitor.SetFaction(Faction.OfPlayer);
-                GenSpawn.Spawn(visitor,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
+                TrialArrivals.Spawn(visitor,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
                 if(s.id=="rmDynasty")
                 {
                     if(visitor.royalty==null)return false;

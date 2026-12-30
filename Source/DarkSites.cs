@@ -138,6 +138,7 @@ namespace RimRogue
                 if(!GenPlace.TryPlaceThing(item,DarkCenter(map),map,ThingPlaceMode.Near))return false;
                 s.evidence.Add(item);
             }
+            TrialArrivals.Land(s.evidence[0].Position,map);
             if(map.mapPawns.FreeColonistsSpawned.Count==1)DarkGuest(s,map,SkillDefOf.Shooting);
             DarkLetter(s,"Load every specimen case into the expedition. Expect two ambushes at the destination. Open the dock only after the area is secure.",s.evidence[0]);
             return true;

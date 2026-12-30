@@ -241,7 +241,7 @@ namespace RimRogue
                 .Where(c=>map.reachability.CanReach(c,center,Verse.AI.PathEndMode.Touch,TraverseParms.For(TraverseMode.PassDoors))).Take(count))
             {
                 var p=PawnGenerator.GeneratePawn(kind,Faction.OfMechanoids);
-                GenSpawn.Spawn(p,cell,map);
+                TrialArrivals.Spawn(p,cell,map);
                 hunters.Add(p);
             }
             Verse.AI.Group.LordMaker.MakeNewLord(Faction.OfMechanoids,new LordJob_AssaultColony(Faction.OfMechanoids),map,hunters);

@@ -383,7 +383,7 @@ namespace RimRogue
             board.cooldowns[t.id]=Now+30*Day;
             int bonus=TrialPayout(t,last,out wallet.trialFraction);
             bonus=CreditMP(bonus);
-            Messages.Message(t.title+" complete  ·  +"+bonus+" permanent MP",MessageTypeDefOf.PositiveEvent,false);
+            AnnounceTrialWin(t,last,bonus);
         }
 
         private void EnsureTrials()
@@ -400,6 +400,7 @@ namespace RimRogue
 
         private void TickTrials()
         {
+            RetryTrialPrizes();
             if(board.forfeits.Count>0)board.forfeits.RemoveAll(f=>f.until<=Now);
             if(ActiveCount>0)
                 foreach(var state in board.active.ToArray()) CheckTrial(state);

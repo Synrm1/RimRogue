@@ -68,7 +68,7 @@ namespace RimRogue
                 s.Guests.Add(p);
                 p.SetFaction(Faction.OfPlayer);
                 AssignTrialFaith(p,s.belief);
-                GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
+                TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
                 followers.Add(p);
             }
             s.guestArrived+=count;

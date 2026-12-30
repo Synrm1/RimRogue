@@ -83,6 +83,7 @@ namespace RimRogue
                 if(s.id=="ic18")s.sacredObject.SetFaction(Faction.OfPlayer);
                 var parcel=s.id=="ic18" ? s.sacredObject.TryMakeMinified() : s.sacredObject;
                 if(parcel==null || !GenPlace.TryPlaceThing(parcel,host.Position,map,ThingPlaceMode.Near))return false;
+                TrialArrivals.Land(parcel.Position,map);
                 string text;
                 if(s.id=="ic18")
                 {

@@ -38,7 +38,7 @@ namespace RimRogue
                     if(p.GetPsylinkLevel()<level)p.ChangePsylinkLevel(level-p.GetPsylinkLevel(),false);
                     EquipSpecialist("mindstorm",p);
                 }
-                GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
+                TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
                 attackers.Add(p);
             }
             LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,canKidnap:false,canSteal:false,

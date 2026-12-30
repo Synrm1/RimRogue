@@ -228,7 +228,9 @@ namespace RimRogue
             rows.Clear();
         }
 
-        internal bool TryPack(Caravan caravan)
+        internal bool TryPack(Caravan caravan) => TryPackStacks(caravan,rows.SelectMany(row=>row.stacks));
+
+        internal static bool TryPackStacks(Caravan caravan,IEnumerable<Thing> items)
         {
             // Use the game's carrier selection, but keep stacks separate until the entire order fits.
             // GiveThing can destroy an item if a carrier refuses it.
@@ -236,7 +238,7 @@ namespace RimRogue
             bool complete = false;
             try
             {
-                foreach (var item in rows.SelectMany(row => row.stacks))
+                foreach (var item in items)
                 {
                     var carrier = CaravanInventoryUtility.FindPawnToMoveInventoryTo(item, caravan.PawnsListForReading, null);
                     if (carrier?.inventory == null || !carrier.inventory.innerContainer.TryAdd(item, false)) return false;

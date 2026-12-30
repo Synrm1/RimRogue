@@ -179,6 +179,8 @@ namespace RimRogue
                 string objective=t.Objective(state?.goal ?? t.Target(level),days,state?.minQuality ?? t.MinimumQuality(level),
                     state?.moodPercent ?? t.MoodPercent(level));
                 string terms=days+" days   ·   +"+run.TrialReward(t)+" permanent MP";
+                var prize=TrialPrize.For(t.id,tier);
+                if(prize.item!=null)terms+="\n"+prize.Label;
                 if(t.Raid && startBlock==null)objective+="\n\n"+RogueRun.WavePlan(t,t.FirstRaidPoints(run.TrialThreat(),level));
                 if(t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio && !t.Dark)objective+="\n\n"+RogueRun.EncounterNotice(t.id);
                 RogueUI.TrialFrame(panel,tint,(int)tier);

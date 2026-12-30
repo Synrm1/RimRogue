@@ -97,7 +97,7 @@ namespace RimRogue
                     developmentalStages:DevelopmentalStage.Adult,dontGiveWeapon:true));
                 guests.Add(p);
                 p.SetFaction(Faction.OfPlayer);
-                GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(entry,map,7),map);
+                TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(entry,map,7),map);
                 if(hospital)
                 {
                     HealthUtility.TryAnesthetize(p);
@@ -144,7 +144,7 @@ namespace RimRogue
             {
                 var attacker=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:map.Tile,
                     forceGenerateNewPawn:true,canGeneratePawnRelations:false,mustBeCapableOfViolence:true));
-                GenSpawn.Spawn(attacker,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
+                TrialArrivals.Spawn(attacker,CellFinder.RandomSpawnCellForPawnNear(edge,map,7),map);
                 squad.Add(attacker);
             }
             LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,canKidnap:true,canSteal:false),map,squad);

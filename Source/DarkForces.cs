@@ -95,7 +95,7 @@ namespace RimRogue
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false));
             s.milestones.Add("new/"+p.thingIDNumber);
             if(hostile)s.raiders.Add(p);
-            GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(pos,map,5),map);
+            TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(pos,map,5),map,skip:true);
             return p;
         }
         private static void DarkAssault(Map map,List<Pawn> pawns)

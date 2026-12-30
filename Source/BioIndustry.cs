@@ -127,7 +127,7 @@ namespace RimRogue
             for(int i=0;i<s.goal;i++)
             {
                 var mech=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true));
-                GenSpawn.Spawn(mech,CellFinder.RandomSpawnCellForPawnNear(Live.hero.Position,map,8),map);
+                TrialArrivals.Spawn(mech,CellFinder.RandomSpawnCellForPawnNear(Live.hero.Position,map,8),map);
                 mech.Kill(null);
                 mech.Corpse?.SetForbidden(false,false);
             }

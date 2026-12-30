@@ -114,7 +114,7 @@ namespace RimRogue
                 map.reachability.CanReach(c,victim.Position,PathEndMode.Touch,TraverseParms.For(TraverseMode.PassDoors))).Take(count))
             {
                 var p=PawnGenerator.GeneratePawn(HunterDrone,Faction.OfMechanoids);
-                GenSpawn.Spawn(p,c,map);
+                TrialArrivals.Spawn(p,c,map);
                 drones.Add(p);
             }
             if(drones.Count==0)return false;
@@ -138,7 +138,7 @@ namespace RimRogue
                 var copy=new WarEcho(member,true).Create(map,Faction.OfAncientsHostile,true);
                 copy.Name=new NameTriple(member.LabelShort,member.LabelShort+" (echo)","Echo");
                 copy.health.AddHediff(DefDatabase<HediffDef>.GetNamed("RimRogue_VacuumEcho"));
-                GenSpawn.Spawn(copy,CellFinder.RandomClosewalkCellNear(position,map,6),map);
+                TrialArrivals.Spawn(copy,CellFinder.RandomClosewalkCellNear(position,map,6),map,skip:true);
                 copies.Add(copy);
             }
             LordMaker.MakeNewLord(Faction.OfAncientsHostile,new LordJob_AssaultColony(Faction.OfAncientsHostile),map,copies);

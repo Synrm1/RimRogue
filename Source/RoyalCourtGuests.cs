@@ -85,7 +85,7 @@ namespace RimRogue
                     developmentalStages:DevelopmentalStage.Adult,dontGiveWeapon:true));
                 s.Guests.Add(p);
                 p.SetFaction(Faction.OfPlayer);
-                GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(leader.Position,map,8),map);
+                TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(leader.Position,map,8),map);
                 if(i==0)s.courtNoble=p;
                 if(i<beds.Count)p.ownership.ClaimBedIfNonMedical(beds[i]);
             }

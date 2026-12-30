@@ -57,6 +57,7 @@ namespace RimRogue
             {
                 var item=DarkObject(map,def);
                 if(item==null)return false;
+                if(n is 87 or 94)TrialArrivals.Land(item.Position,map);
                 s.evidence.Add(item);
                 item.TryGetComp<CompStudiable>()?.SetStudyEnabled(true);
                 DarkLetter(s,n switch {

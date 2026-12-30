@@ -78,7 +78,8 @@ namespace RimRogue
                 developmentalStages:DevelopmentalStage.Adult,validatorPreGear:x=>specialty==null || x.skills?.GetSkill(specialty).TotallyDisabled==false));
             s.bioGuests.Add(p);
             p.SetFaction(Faction.OfPlayer);
-            if(!p.Spawned)GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(DarkCenter(map),map,6),map);
+            if(!p.Spawned)TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(DarkCenter(map),map,6),map,skip:stranger);
+            else TrialArrivals.Skip(p);
             if(specialty!=null)Train(p,specialty,14);
             if(specialty==SkillDefOf.Medicine)p.workSettings?.SetPriority(WorkTypeDefOf.Doctor,1);
             return p;

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Flecks share Core's pod graphics and impact audio without a physical
+       skyfaller. Tracked visitors and combatants must be on the map immediately. -->
+  <FleckDef Name="RimRogue_TrialPod" ParentName="FleckBase_Thrown">
+    <defName>RimRogue_TrialPod</defName>
+    <graphicData>
+      <texPath>Things/Special/DropPod</texPath>
+    </graphicData>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <speedPerTime>-210</speedPerTime>
+    <landSound>DropPod_Impact</landSound>
+    <solidTime>0.24</solidTime>
+    <fadeOutTime>0.18</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="RimRogue_TrialPod">
+    <defName>RimRogue_TrialMechPod</defName>
+    <graphicData>
+      <texPath>Things/Special/DropPodMechanoid</texPath>
+    </graphicData>
+    <landSound>DropPod_Impact_Mechanoid</landSound>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>RimRogue_TrialPodShadow</defName>
+    <graphicData>
+      <texPath>Things/Skyfaller/SkyfallerShadowDropPod</texPath>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.12</fadeOutTime>
+  </FleckDef>
+</Defs>

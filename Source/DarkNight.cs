@@ -38,7 +38,7 @@ namespace RimRogue
                 while(s.subjects.Count<DarkCount(s.scale,2,5))
                 {
                     var p=PawnGenerator.GeneratePawn(DarkKind("Sheep"),Faction.OfPlayer);
-                    GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(DarkCenter(map),map,6),map);
+                    TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(DarkCenter(map),map,6),map);
                     s.subjects.Add(p);s.bioGuests.Add(p);
                 }
                 Find.LetterStack.ReceiveLetter("Protect the herd","All marked animals must survive.",LetterDefOf.NeutralEvent,new LookTargets(s.subjects.Cast<Thing>()));
@@ -49,7 +49,7 @@ namespace RimRogue
                 for(int i=0;i<total;i++)
                 {
                     var p=PawnGenerator.GeneratePawn(PawnKindDefOf.SpaceRefugee,Faction.OfAncients);
-                    GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(DarkCenter(map),map,7),map);
+                    TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(DarkCenter(map),map,7),map);
                     p.Kill(null);
                     if(p.Corpse==null)return false;
                     s.recruits.Add(p.thingIDNumber);

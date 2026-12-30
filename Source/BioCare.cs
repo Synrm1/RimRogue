@@ -77,13 +77,18 @@ namespace RimRogue
 
         private static void BioSupply(Map map,ThingDef def,int count)
         {
+            if(count<=0)return;
+            var items=new List<Thing>();
             while(count>0)
             {
                 var stack=ThingMaker.MakeThing(def);
                 stack.stackCount=Math.Min(count,def.stackLimit);
                 count-=stack.stackCount;
-                if(!GenPlace.TryPlaceThing(stack,Live.hero.Position,map,ThingPlaceMode.Near))throw new InvalidOperationException("No delivery space");
+                items.Add(stack);
             }
+            var near=Live.hero.MapHeld==map ? Live.hero.PositionHeld :
+                map.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? map.Center;
+            if(!TrialSupplies.Deliver(map,near,items))throw new InvalidOperationException("No delivery space");
         }
 
         private bool InviteBioGuests(TrialState s,Map map,int n)
@@ -107,7 +112,7 @@ namespace RimRogue
                     forcedXenotype:x??XenotypeDefOf.Baseliner,forceAddFreeWarmLayerIfNeeded:true,validatorPreGear:validator));
                 s.bioGuests.Add(p);
                 p.SetFaction(Faction.OfPlayer);
-                GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(n==44 ? hero.Position : edge,map,5),map);
+                TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(n==44 ? hero.Position : edge,map,5),map);
                 if(young)
                 {
                     p.needs.TryGetNeed<Need_Learning>().CurLevelPercentage=.85f;

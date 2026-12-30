@@ -20,7 +20,7 @@ Find a trial by its in-game group. Each group is sorted by **rarity**, then by *
 | [Community](#community) | Companions, families and recruitment | 10 | — |
 | [Exploration](#exploration) | Caravans and diplomacy | 3 | — |
 
-Single figures show starting values. Ranges show how targets and deadlines change with wealth. The last column gives **base permanent MP** before bonuses. Check the in-game offer for your colony’s actual target and payout.
+Single figures show starting values. Ranges show how targets and deadlines change with wealth. The last column lists **base permanent MP** before bonuses. Legendary and Mythical trials also show their guaranteed item reward below the MP amount. Item quantities stay fixed as wealth changes.
 
 **Mythical objectives stay hidden** until you expand the spoiler section for their group. Of the 51 Mythical trials, 45 are [encounters](trial-rules.md#mythical-encounters) and six are other ordeals. Both free and purchased Mythical offers stay hidden in the game until you accept.
 
@@ -32,7 +32,7 @@ Psychic Ascension requires room for two more psylink levels. Mind Over Matter al
 
 Rows marked **VPE**, **Empire** or **Deserters** require the corresponding [Royalty mod](trial-rules.md#expanded-royalty-trials).
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | Court Musician | Common | Play musical instruments for 6–30 hours across the colony. | 15 → 19 | 8 |
 | Growing Power | Common | Grow 5–18 new patches of anima grass. | 15 → 19 | 10 |
@@ -62,30 +62,30 @@ Rows marked **VPE**, **Empire** or **Deserters** require the corresponding [Roya
 | The Praetorian Guard | Epic | Equip 3–5 colonists or visiting guards with matching prestige suits and helmets at the same time. | 45 → 56 | 75 |
 | The Psychic Duel | Epic | Choose one champion to defeat a hostile psycaster without help. | 10 → 7 | 85 |
 | The Witch Hunters | Epic | Defeat melee troops wearing psychic foil helmets and shield belts. | 10 → 7 | 75 |
-| Public Enemy Number One | Legendary | **Deserters** · Reach 100 visibility, repel imperial retaliation and survive 15–25 days. | 45 → 55 | 200 |
-| The Great Suppression | Legendary | Destroy the psychic suppressor, toxic spewer, EMI dynamo and sun blocker affecting your settlement. | 30 → 21 | 180 |
-| The Imperial Banquet | Legendary | Prepare 100–200 lavish meals, an extremely impressive dining room and 4–8 beds by day 15. Keep guests safe, fed and free of mental breaks. | 20 → 27 | 125 |
-| The Imperial Dynasty | Legendary | **Empire** · Maintain three nobles of Baron rank or higher for 5–15 consecutive days. | 60 → 70 | 150 |
-| The King's Ransom | Legendary | Clear the stronghold, rescue the noble and survive a counterattack before shuttle extraction. | 30 → 21 | 150 |
-| The Last Sanctuary | Legendary | Protect the new anima tree for 30–40 days. Grow 40–65 grass near it and complete a linking ritual there. | 30 → 40 | 150 |
-| The Psychic Storm | Legendary | Destroy three psychic emitters. Colonists suffer double neural heat, mood loss and psychic disturbances. | 30 → 21 | 150 |
-| The Psychic Triumvirate | Legendary | **VPE** · Develop three VPE specialists with 2–4 powers each in distinct paths. Visiting specialists arrive one power short. | 60 → 42 | 125 |
-| The Royal Treasury | Legendary | Defend 20–60 bullion parcels against 3–5 raids. Return at least 95% of the shipment. | 30 → 45 | 125 |
-| Wanted Criminal | Legendary | **Deserters** · Maintain at least 75 imperial visibility for 30–45 consecutive days. | 60 → 75 | 125 |
+| Public Enemy Number One | Legendary | **Deserters** · Reach 100 visibility, repel imperial retaliation and survive 15–25 days. | 45 → 55 | 200<br>1 × Orbital mech cluster targeter |
+| The Great Suppression | Legendary | Destroy the psychic suppressor, toxic spewer, EMI dynamo and sun blocker affecting your settlement. | 30 → 21 | 180<br>1 × Orbital power beam targeter |
+| The Imperial Banquet | Legendary | Prepare 100–200 lavish meals, an extremely impressive dining room and 4–8 beds by day 15. Keep guests safe, fed and free of mental breaks. | 20 → 27 | 125<br>1 × Gastro-analyzer |
+| The Imperial Dynasty | Legendary | **Empire** · Maintain three nobles of Baron rank or higher for 5–15 consecutive days. | 60 → 70 | 150<br>1 × Psychic reader |
+| The King's Ransom | Legendary | Clear the stronghold, rescue the noble and survive a counterattack before shuttle extraction. | 30 → 21 | 150<br>150 × Gold |
+| The Last Sanctuary | Legendary | Protect the new anima tree for 30–40 days. Grow 40–65 grass near it and complete a linking ritual there. | 30 → 40 | 150<br>2 × Psychic harmonizer |
+| The Psychic Storm | Legendary | Destroy three psychic emitters. Colonists suffer double neural heat, mood loss and psychic disturbances. | 30 → 21 | 150<br>1 × Psychic sensitizer |
+| The Psychic Triumvirate | Legendary | **VPE** · Develop three VPE specialists with 2–4 powers each in distinct paths. Visiting specialists arrive one power short. | 60 → 42 | 125<br>1 × Psychic sensitizer |
+| The Royal Treasury | Legendary | Defend 20–60 bullion parcels against 3–5 raids. Return at least 95% of the shipment. | 30 → 45 | 125<br>175 × Gold |
+| Wanted Criminal | Legendary | **Deserters** · Maintain at least 75 imperial visibility for 30–45 consecutive days. | 60 → 75 | 125<br>3 × Low-shield pack |
 
 <details>
 <summary>Reveal 8 Mythical trials and objectives (spoilers)</summary>
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
-| The Crown in Exile | Mythical | Protect a noble and three retainers through two attacks, then escort the four visitors by caravan to the designated port. | 30 | 300 |
-| The Crown of Madness | Mythical | Bring the crown’s wearer to the shrine of silence. The crown strengthens its wearer and torments those nearby. | 45 → 36 | 350 |
-| The Divine Right | Mythical | Protect the chosen noble. Meet rising demands every 10 days. Keep mood above 70% for the last 15 days. | 60 | 300 |
-| The Fractured Mind | Mythical | The colony shares pain, mental strain and neural heat. Destroy three psychic anchors. | 45 → 36 | 350 |
-| The God Emperor | Mythical | Defeat three lieutenants and their level-six commander while a psychic drone and enthralled raiders threaten the colony. | 60 → 48 | 350 |
-| The Inquisition | Mythical | Endure 45–60 days of patrols. Each psycast increases suspicion and brings stronger imperial pursuers. | 45 → 60 | 325 |
-| The Long Rebellion | Mythical | Destroy three imperial forward bases and defeat the expeditionary force. Imperial trade and aid are suspended. | 60 → 48 | 350 |
-| The Psychic Plague | Mythical | Recover samples from three sites and earn 500–2,500 research points to cure the colony. | 45 → 36 | 325 |
+| The Crown in Exile | Mythical | Protect a noble and three retainers through two attacks, then escort the four visitors by caravan to the designated port. | 30 | 300<br>1 × Psylink neuroformer |
+| The Crown of Madness | Mythical | Bring the crown’s wearer to the shrine of silence. The crown strengthens its wearer and torments those nearby. | 45 → 36 | 350<br>1 × Persona monosword (masterwork) |
+| The Divine Right | Mythical | Protect the chosen noble. Meet rising demands every 10 days. Keep mood above 70% for the last 15 days. | 60 | 300<br>1 × Prestige cataphract armor (masterwork) |
+| The Fractured Mind | Mythical | The colony shares pain, mental strain and neural heat. Destroy three psychic anchors. | 45 → 36 | 350<br>2 × Psylink neuroformer |
+| The God Emperor | Mythical | Defeat three lieutenants and their level-six commander while a psychic drone and enthralled raiders threaten the colony. | 60 → 48 | 350<br>3 × Psylink neuroformer |
+| The Inquisition | Mythical | Endure 45–60 days of patrols. Each psycast increases suspicion and brings stronger imperial pursuers. | 45 → 60 | 325<br>1 × Psylink neuroformer |
+| The Long Rebellion | Mythical | Destroy three imperial forward bases and defeat the expeditionary force. Imperial trade and aid are suspended. | 60 → 48 | 350<br>1 × Persona zeushammer (masterwork) |
+| The Psychic Plague | Mythical | Recover samples from three sites and earn 500–2,500 research points to cure the colony. | 45 → 36 | 325<br>3 × Healer mech serum |
 
 **Encounter tips**
 
@@ -102,7 +102,7 @@ Rows marked **VPE**, **Empire** or **Deserters** require the corresponding [Roya
 
 Holy Dominion and Divine Celebration require an active ideology. Classic mode can still offer compatible tree, dryad and augmentation trials. See [Ideology requirements](trial-rules.md#ideology) for visitors and mod support.
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | A Higher Calling | Common | Assign a colonist to an ideological role. | 10 → 8 | 8 |
 | Alms for the Poor | Common | Fulfil the arriving beggars’ request before they leave. | 5 → 4 | 10 |
@@ -139,21 +139,21 @@ Holy Dominion and Divine Celebration require an active ideology. Classic mode ca
 | The Faithful | Epic | Keep 10 followers of one ideology above 90% certainty for 20–35 consecutive days. Visitors can help. | 45 → 60 | 75 |
 | The Inquisition | Epic | Defeat a raid of armored zealots with incendiary weapons and heavy melee gear. | 10 → 8 | 85 |
 | The Living Grove | Epic | Maintain 3 or more connected Gauranlen trees and 10–14 living dryads at once. | 50 → 63 | 75 |
-| The Flesh Is Weak | Legendary | Have at least one neural supercharger per two adults to start. For 30–40 days, keep every adult fitted with 5 artificial parts and supercharge them at least every 3 days. | 60 → 70 | 150 |
-| The Grand Basilica | Legendary | Build the supplied basilica plan and protect its altar against three waves of desecrators. | 45 → 36 | 150 |
-| The World Tree | Legendary | Protect a special Gauranlen tree for 30–40 days against three attacks, blight and fire. Defeat all attackers. | 30 → 40 | 175 |
-| War of Beliefs | Legendary | Clear three marked strongholds and defeat the high priest at the final fortress. | 45 → 36 | 175 |
+| The Flesh Is Weak | Legendary | Have at least one neural supercharger per two adults to start. For 30–40 days, keep every adult fitted with 5 artificial parts and supercharge them at least every 3 days. | 60 → 70 | 150<br>1 × Bionic arm |
+| The Grand Basilica | Legendary | Build the supplied basilica plan and protect its altar against three waves of desecrators. | 45 → 36 | 150<br>150 × Gold |
+| The World Tree | Legendary | Protect a special Gauranlen tree for 30–40 days against three attacks, blight and fire. Defeat all attackers. | 30 → 40 | 175<br>2 × Skilltrainer (plants) |
+| War of Beliefs | Legendary | Clear three marked strongholds and defeat the high priest at the final fortress. | 45 → 36 | 175<br>2 × Psychic insanity lance |
 
 <details>
 <summary>Reveal 5 Mythical trials and objectives (spoilers)</summary>
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
-| A God Among Men | Mythical | Keep the chosen companion above 70% mood for 45 consecutive days. Protect them from assassins and celebrate their ascension in a temple. | 60 → 54 | 400 |
-| The Age of Apostasy | Mythical | Destroy three guarded transmitters before your starting faith loses its last believer. Each transmitter silenced reduces the certainty drain. | 45 → 36 | 300 |
-| The False Prophet | Mythical | Collect evidence from three guarded caches before a majority converts. Killing the prophet sparks an uprising. | 45 → 36 | 325 |
-| The Living Scripture | Mythical | Live under six accumulating commandments. The first applies on acceptance. Another arrives every five days. | 30 | 350 |
-| The Wandering Faith | Mythical | Carry the relic to three shrines in any order. Stay three days and defeat hunters at each one, then return to your original home tile. | 60 → 48 | 325 |
+| A God Among Men | Mythical | Keep the chosen companion above 70% mood for 45 consecutive days. Protect them from assassins and celebrate their ascension in a temple. | 60 → 54 | 400<br>400 × Gold |
+| The Age of Apostasy | Mythical | Destroy three guarded transmitters before your starting faith loses its last believer. Each transmitter silenced reduces the certainty drain. | 45 → 36 | 300<br>2 × Psychic emanator |
+| The False Prophet | Mythical | Collect evidence from three guarded caches before a majority converts. Killing the prophet sparks an uprising. | 45 → 36 | 325<br>1 × Archotech eye |
+| The Living Scripture | Mythical | Live under six accumulating commandments. The first applies on acceptance. Another arrives every five days. | 30 | 350<br>3 × Techprof subpersona core |
+| The Wandering Faith | Mythical | Carry the relic to three shrines in any order. Stay three days and defeat hunters at each one, then return to your original home tile. | 60 → 48 | 325<br>1 × Archotech leg |
 
 **Encounter tips**
 
@@ -169,7 +169,7 @@ Holy Dominion and Divine Celebration require an active ideology. Classic mode ca
 
 Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-rules.md#biotech) for genetic equipment, temporary guests and site objectives. The Swarm in this group sends militors.
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | Battery Powered | Common | Fully recharge 3 → 8 controlled mechs from 25% energy or lower. A new discharge starts another cycle. | 30 → 80 | 8 |
 | Blood Bank | Common | Produce 3 → 10 hemogen packs by extraction. | 15 → 12 | 8 |
@@ -215,31 +215,31 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 | The Warborn | Epic | Defeat a heavily armed Hussar squad supplied with go-juice. | 15 → 12 | 75 |
 | Vampire Hunters | Epic | Destroy a hostile sanguophage and defeat the armed entourage at a marked stronghold. | 24 → 19 | 80 |
 | Walking Fortresses | Epic | Destroy an armored column of centipedes and legionaries. | 15 → 12 | 75 |
-| Apex Humanity | Legendary | Defeat elite soldiers engineered for melee strength, speed, healing and damage resistance. | 20 → 16 | 150 |
-| Children of the Night | Legendary | Survive 30 → 40 days. Direct sunlight severely weakens every colonist. | 30 → 40 | 130 |
-| Environmental Disaster | Legendary | Survive recurring pollution outbreaks for 25 → 40 days. Keep settlement pollution at or below 50%. | 25 → 40 | 145 |
-| No Child Left Behind | Legendary | Defend 4 → 7 refugee children through repeated attacks. After the first day keep each child's mood and learning above 50%. | 18 → 25 | 160 |
-| Post-Scarcity | Legendary | Rely on an active mech workforce for 20 → 30 days. Humans may not build, mine, farm, haul, clean or produce goods. | 20 → 30 | 155 |
-| The Blood Legion | Legendary | Defeat sanguophages and their armed human retainers during an eclipse. | 20 → 16 | 165 |
-| The Crimson Court | Legendary | Host a court of sanguophages for 15 → 21 days. Keep their hemogen above zero and repel the hunters. | 15 → 21 | 150 |
-| The Machine Collective | Legendary | Keep three controlled mechanoids per human colonist for 30 → 40 consecutive days. | 48 → 53 | 140 |
-| The Perfect Organism | Legendary | Assemble a xenogerm of complexity 10 → 24 or higher with at least two archite genes and nonnegative metabolism. | 35 → 28 | 170 |
-| The Unholy Trinity | Legendary | Defeat a Diabolus, War Queen and Apocriton with their escorts in one assault. | 20 → 16 | 185 |
+| Apex Humanity | Legendary | Defeat elite soldiers engineered for melee strength, speed, healing and damage resistance. | 20 → 16 | 150<br>2 × Archite capsule |
+| Children of the Night | Legendary | Survive 30 → 40 days. Direct sunlight severely weakens every colonist. | 30 → 40 | 130<br>1 × Deathrest capacity serum |
+| Environmental Disaster | Legendary | Survive recurring pollution outbreaks for 25 → 40 days. Keep settlement pollution at or below 50%. | 25 → 40 | 145<br>1 × Polux seed |
+| No Child Left Behind | Legendary | Defend 4 → 7 refugee children through repeated attacks. After the first day keep each child's mood and learning above 50%. | 18 → 25 | 160<br>2 × Skilltrainer (intellectual) |
+| Post-Scarcity | Legendary | Rely on an active mech workforce for 20 → 30 days. Humans may not build, mine, farm, haul, clean or produce goods. | 20 → 30 | 155<br>2 × High subcore |
+| The Blood Legion | Legendary | Defeat sanguophages and their armed human retainers during an eclipse. | 20 → 16 | 165<br>2 × Deathrest capacity serum |
+| The Crimson Court | Legendary | Host a court of sanguophages for 15 → 21 days. Keep their hemogen above zero and repel the hunters. | 15 → 21 | 150<br>2 × Deathrest capacity serum |
+| The Machine Collective | Legendary | Keep three controlled mechanoids per human colonist for 30 → 40 consecutive days. | 48 → 53 | 140<br>1 × Bandwidth pack |
+| The Perfect Organism | Legendary | Assemble a xenogerm of complexity 10 → 24 or higher with at least two archite genes and nonnegative metabolism. | 35 → 28 | 170<br>3 × Archite capsule |
+| The Unholy Trinity | Legendary | Defeat a Diabolus, War Queen and Apocriton with their escorts in one assault. | 20 → 16 | 185<br>1 × Nano structuring chip |
 
 <details>
 <summary>Reveal 9 Mythical trials and objectives (spoilers)</summary>
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
-| The Blood Moon | Mythical | Defeat hunting parties to reveal 3 → 4 strongholds. Clear them and destroy the ancient progenitor to end the eclipse. | 55 → 44 | 400 |
-| The Genesis Project | Mythical | Operate an assembler with two linked gene banks and a gene processor. Recover both laboratories' gene samples and implant 3 → 6 colonists with enhanced designs using the recovered material. Repel rival assaults. Designs require 2 → 6 complexity. | 65 → 52 | 500 |
-| The Great Mutation | Mythical | Survive 45 days of accumulating temporary mutations. Every five days each colonist receives another genetic change. | 45 | 350 |
-| The Last Humans | Mythical | Recover samples at three laboratories to cure a worsening plague. Human recruitment is blocked for 60 days. Survive until quarantine ends. | 60 | 350 |
-| The Machine Uprising | Mythical | Destroy three transmission stations. A growing number of your mechanoids will turn hostile every few days. Save at least one. | 55 → 44 | 400 |
-| The Mechanical God | Mythical | Defeat scouting waves, simultaneous bosses amid electronic interference, and hostile factories. Destroy the mechanical intelligence inside its fortress. | 70 → 56 | 600 |
-| The Perfect Replica | Mythical | Repel 3 → 4 generations of enhanced replicas at ten-day intervals, then destroy the laboratory. | 60 → 72 | 350 |
-| The Poisoned World | Mythical | Destroy three Waster industrial facilities. Pollution spreads at every settlement until the last facility falls. Pumps slow the spread. | 55 → 44 | 450 |
-| The Red Sun | Mythical | Survive 45 days of toxic sunlight. Shelter under roofs or use genetic toxin resistance. | 45 | 375 |
+| The Blood Moon | Mythical | Defeat hunting parties to reveal 3 → 4 strongholds. Clear them and destroy the ancient progenitor to end the eclipse. | 55 → 44 | 400<br>4 × Deathrest capacity serum |
+| The Genesis Project | Mythical | Operate an assembler with two linked gene banks and a gene processor. Recover both laboratories' gene samples and implant 3 → 6 colonists with enhanced designs using the recovered material. Repel rival assaults. Designs require 2 → 6 complexity. | 65 → 52 | 500<br>6 × Archite capsule |
+| The Great Mutation | Mythical | Survive 45 days of accumulating temporary mutations. Every five days each colonist receives another genetic change. | 45 | 350<br>5 × Archite capsule |
+| The Last Humans | Mythical | Recover samples at three laboratories to cure a worsening plague. Human recruitment is blocked for 60 days. Survive until quarantine ends. | 60 | 350<br>3 × Healer mech serum |
+| The Machine Uprising | Mythical | Destroy three transmission stations. A growing number of your mechanoids will turn hostile every few days. Save at least one. | 55 → 44 | 400<br>4 × High subcore |
+| The Mechanical God | Mythical | Defeat scouting waves, simultaneous bosses amid electronic interference, and hostile factories. Destroy the mechanical intelligence inside its fortress. | 70 → 56 | 600<br>3 × Nano structuring chip |
+| The Perfect Replica | Mythical | Repel 3 → 4 generations of enhanced replicas at ten-day intervals, then destroy the laboratory. | 60 → 72 | 350<br>1 × Archotech arm |
+| The Poisoned World | Mythical | Destroy three Waster industrial facilities. Pollution spreads at every settlement until the last facility falls. Pumps slow the spread. | 55 → 44 | 450<br>3 × Polux seed |
+| The Red Sun | Mythical | Survive 45 days of toxic sunlight. Shelter under roofs or use genetic toxin resistance. | 45 | 375<br>4 × Detoxifier lung |
 
 </details>
 
@@ -249,7 +249,7 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 
 [Anomaly rules](trial-rules.md#anomaly) cover playstyles, containment, guests, encounters and physical shards. Containment Breach releases mobile hostile captives immediately. Night of Terror sends sightstealers on days 0, 3 and 6.
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | A Strange Visitor | Common | Surgically inspect a visiting stranger and keep them alive for 3 → 6 days. | 10 → 13 | 10 |
 | Field Research | Common | Study contained entities 2 → 6 times. | 15 → 12 | 8 |
@@ -314,31 +314,31 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 | The Stranger's Secret | Epic | Surgically inspect and treat the visitor without a colony casualty. | 20 → 16 | 80 |
 | The Thing Among Us | Epic | Surgically inspect at least one visitor, expose the metalhorror infection and destroy the parasites. | 20 → 16 | 85 |
 | The Unwelcome Guests | Epic | Host several strangers for 10 → 18 days. Surgically inspect and treat every visitor. | 25 → 33 | 85 |
-| Communion | Legendary | Complete five indicated psychic rituals in order. Repel each attempt to disrupt the circle. | 60 → 84 | 175 |
-| Containment Breach | Legendary | Stop all mobile hostile entities as they escape from your holding platforms. | 10 | 100 |
-| Night of Terror | Legendary | Survive 10 days of unnatural darkness and defeat 3 sightstealer waves. | 10 | 125 |
-| No Body Left Behind | Legendary | Survive 7 → 14 days of deathpall and three raids. No fallen friendly or guest may reanimate. | 7 → 14 | 175 |
-| The Ghoul King | Legendary | Defeat the augmented ghoul king and the royal pack. | 15 → 12 | 165 |
-| The Last Delivery | Legendary | Transport 3 → 6 sealed specimens, defend the delivery against two ambushes at the destination and open the dock. | 40 → 34 | 170 |
-| The Promised Death | Legendary | Survive a nociosphere onslaught and defeat the simultaneous raiders. | 15 → 12 | 160 |
-| The Unseen War | Legendary | Defeat a revenant and its sightstealers during a solar flare. | 12 → 10 | 170 |
-| Three Monuments | Legendary | Investigate and safely deactivate all three obelisks before any activates. | 55 → 47 | 175 |
-| War of the Occult | Legendary | Break 3 → 5 Horaxian ritual sieges, performing a successful psychic counter-ritual during each. | 40 → 56 | 160 |
+| Communion | Legendary | Complete five indicated psychic rituals in order. Repel each attempt to disrupt the circle. | 60 → 84 | 175<br>4 × Physical shard |
+| Containment Breach | Legendary | Stop all mobile hostile entities as they escape from your holding platforms. | 10 | 100<br>4 × Physical shard |
+| Night of Terror | Legendary | Survive 10 days of unnatural darkness and defeat 3 sightstealer waves. | 10 | 125<br>3 × Physical shard |
+| No Body Left Behind | Legendary | Survive 7 → 14 days of deathpall and three raids. No fallen friendly or guest may reanimate. | 7 → 14 | 175<br>1 × Healer mech serum |
+| The Ghoul King | Legendary | Defeat the augmented ghoul king and the royal pack. | 15 → 12 | 165<br>8 × Juggernaut serum |
+| The Last Delivery | Legendary | Transport 3 → 6 sealed specimens, defend the delivery against two ambushes at the destination and open the dock. | 40 → 34 | 170<br>3 × Physical shard |
+| The Promised Death | Legendary | Survive a nociosphere onslaught and defeat the simultaneous raiders. | 15 → 12 | 160<br>1 × Orbital power beam targeter |
+| The Unseen War | Legendary | Defeat a revenant and its sightstealers during a solar flare. | 12 → 10 | 170<br>1 × Revenant vertebrae |
+| Three Monuments | Legendary | Investigate and safely deactivate all three obelisks before any activates. | 55 → 47 | 175<br>5 × Physical shard |
+| War of the Occult | Legendary | Break 3 → 5 Horaxian ritual sieges, performing a successful psychic counter-ritual during each. | 40 → 56 | 160<br>3 × Physical shard insanity lance |
 
 <details>
 <summary>Reveal 9 Mythical trials and objectives (spoilers)</summary>
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
-| A City of Meat | Mythical | Rescue the researchers and recover their work from two outposts. Contain outbreaks at home and destroy the city’s central nucleus. | 50 → 43 | 500 |
-| The False Awakening | Mythical | Endure five stages of a false awakening. Recover three anomalous components, defeat the false god and seal the breach. | 60 → 51 | 600 |
-| The Funeral That Never Ends | Mythical | Research 2 → 4 marked corpses and complete a psychic ritual to destroy them together. Keep every victim alive. Failed disposal accelerates awakening. | 45 → 38 | 400 |
-| The Hollow Colony | Mythical | Investigate at a research bench, build a stabilizer and defend it for 3 → 6 days. Rest drains faster and work, movement and consciousness deteriorate. | 40 → 34 | 450 |
-| The Last Uninfected | Mythical | Surgically inspect at least one refugee, destroy all hidden metalhorrors and keep at least half the refugees alive through five clean days. | 35 → 30 | 400 |
-| The Orchard of the Dead | Mythical | Feed or contain the invading harbinger grove. Keep the colony fed, harvest three mature seeds and destroy the original tree. | 45 → 38 | 375 |
-| The Prison Is the Power Plant | Mythical | Survive 30 days without conventional generation. Maintain occupied containment and anomalous power, and repel sabotage every five days. | 30 | 375 |
-| The Siege From Within | Mythical | Recapture the escapees of each seven-day pulse and destroy all three transmitters. | 28 | 425 |
-| The Thing That Remembers | Mythical | Survive adaptive hunters and destroy the intelligence at its site. It counters the protagonist’s skills, powers, genes and wealth. | 40 → 34 | 500 |
+| A City of Meat | Mythical | Rescue the researchers and recover their work from two outposts. Contain outbreaks at home and destroy the city’s central nucleus. | 50 → 43 | 500<br>1 × Archotech arm |
+| The False Awakening | Mythical | Endure five stages of a false awakening. Recover three anomalous components, defeat the false god and seal the breach. | 60 → 51 | 600<br>10 × Physical shard |
+| The Funeral That Never Ends | Mythical | Research 2 → 4 marked corpses and complete a psychic ritual to destroy them together. Keep every victim alive. Failed disposal accelerates awakening. | 45 → 38 | 400<br>2 × Resurrector mech serum |
+| The Hollow Colony | Mythical | Investigate at a research bench, build a stabilizer and defend it for 3 → 6 days. Rest drains faster and work, movement and consciousness deteriorate. | 40 → 34 | 450<br>3 × Healer mech serum |
+| The Last Uninfected | Mythical | Surgically inspect at least one refugee, destroy all hidden metalhorrors and keep at least half the refugees alive through five clean days. | 35 → 30 | 400<br>3 × Healer mech serum |
+| The Orchard of the Dead | Mythical | Feed or contain the invading harbinger grove. Keep the colony fed, harvest three mature seeds and destroy the original tree. | 45 → 38 | 375<br>5 × Harbinger seed |
+| The Prison Is the Power Plant | Mythical | Survive 30 days without conventional generation. Maintain occupied containment and anomalous power, and repel sabotage every five days. | 30 | 375<br>3 × Vanometric power cell |
+| The Siege From Within | Mythical | Recapture the escapees of each seven-day pulse and destroy all three transmitters. | 28 | 425<br>6 × Physical shard shock lance |
+| The Thing That Remembers | Mythical | Survive adaptive hunters and destroy the intelligence at its site. It counters the protagonist’s skills, powers, genes and wealth. | 40 → 34 | 500<br>1 × Archotech eye |
 
 </details>
 
@@ -348,7 +348,7 @@ Machine Lord needs a mechanitor and gestator. See [Biotech requirements](trial-r
 
 Sky Nomad requires a grav engine. Companions can complete ordinary work, travel and combat. Solo colonies can evacuate without recruiting anyone. See [gravship travel](trial-rules.md#gravship-travel-with-odyssey) for relocation and fuel rules.
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | Fuel Reserves | Common | Produce 250–2,500 chemfuel or, with Vanilla Gravship Expanded, astrofuel. | 15 | 10 |
 | Gone Fishing | Common | Catch 50–500 fish. | 15 | 8 |
@@ -364,20 +364,20 @@ Sky Nomad requires a grav engine. Companions can complete ordinary work, travel 
 | Apex Predator | Epic | Tame an alpha thrumbo. | 30 → 21 | 90 |
 | Sky Nomad | Epic | Land a gravship in 3 different biomes. | 60 | 55 |
 | The Great Hunt | Epic | Hunt an alpha thrumbo and recover its horn. | 30 → 21 | 75 |
-| A Home Without Ground | Legendary | Keep a colonist in orbit for 30–45 consecutive days. | 45–60 | 150 |
-| Orbital Blockade | Legendary | Defeat four mechanoid assaults and survive without launching. | 15–20 | 175 |
-| Running on Fumes | Legendary | Complete 8–12 flights at triple fuel cost. | 30–45 | 125 |
+| A Home Without Ground | Legendary | Keep a colonist in orbit for 30–45 consecutive days. | 45–60 | 150<br>1 × Vacskin gland |
+| Orbital Blockade | Legendary | Defeat four mechanoid assaults and survive without launching. | 15–20 | 175<br>1 × Orbital power beam targeter |
+| Running on Fumes | Legendary | Complete 8–12 flights at triple fuel cost. | 30–45 | 125<br>1 × Infinite chemreactor |
 
 <details>
 <summary>Reveal 5 Mythical trials and objectives (spoilers)</summary>
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
-| No Safe Harbor | Mythical | Land at three hunter relays, clear their defenders and use the navigation fragments to find and destroy the tracking core aboard the orbital flagship. | 45 | 350 |
-| The Black Box | Mythical | Recover three archive fragments, defeat copies of the boarding party and recover the flight recording in orbit. | 45 | 300 |
-| The Exodus | Mythical | Reach orbit with the surviving starting crew in seven days. Survive the planetary freeze. | 60–75 | 350 |
-| The Leviathan | Mythical | Fight off hunter drones, disable three orbital weapons platforms and destroy the flagship reactor. | 60 | 350 |
-| The World Eater | Mythical | Destroy three controllers as mechanoid infestations spread every seven days. | 45 | 350 |
+| No Safe Harbor | Mythical | Land at three hunter relays, clear their defenders and use the navigation fragments to find and destroy the tracking core aboard the orbital flagship. | 45 | 350<br>1 × Shuttle engine |
+| The Black Box | Mythical | Recover three archive fragments, defeat copies of the boarding party and recover the flight recording in orbit. | 45 | 300<br>1 × Persona core |
+| The Exodus | Mythical | Reach orbit with the surviving starting crew in seven days. Survive the planetary freeze. | 60–75 | 350<br>2 × Vanometric power cell |
+| The Leviathan | Mythical | Fight off hunter drones, disable three orbital weapons platforms and destroy the flagship reactor. | 60 | 350<br>3 × Gravcore |
+| The World Eater | Mythical | Destroy three controllers as mechanoid infestations spread every seven days. | 45 | 350<br>1 × Alpha thrumbo horn |
 
 **Encounter tips**
 
@@ -395,7 +395,7 @@ Sky Nomad requires a grav engine. Companions can complete ordinary work, travel 
 
 [Raid points and wave schedules](trial-rules.md#combat) depend on the trial and the storyteller. The Swarm here is a tribal raid. For the militor waves, see [Biotech](#biotech).
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | Blood Tribute | Uncommon | Defeat a 150-point raid at home. | 10 | 12 |
 | Monster Hunter | Uncommon | Hunt and kill 3 wild predators. | 20 | 15 |
@@ -422,8 +422,8 @@ Sky Nomad requires a grav engine. Companions can complete ordinary work, travel 
 | The Blackout | Epic | Defeat an industrial raid during a solar flare. | 10 | 65 |
 | The Immortals | Epic | Defeat robust, fast-healing raiders with reduced pain. Requires Biotech. | 10 | 60 |
 | The Swarm | Epic | Defeat a tribal horde at 250% of normal threat points. | 10 | 65 |
-| Endless Horde | Legendary | Defeat 3 raids. Each victory immediately starts the next wave. | 30 | 110 |
-| Siege Masters | Legendary | Break two simultaneous sieges with mortars and ammunition. | 15 | 110 |
+| Endless Horde | Legendary | Defeat 3 raids. Each victory immediately starts the next wave. | 30 | 110<br>1 × Doomsday rocket launcher |
+| Siege Masters | Legendary | Break two simultaneous sieges with mortars and ammunition. | 15 | 110<br>1 × Antigrain warhead |
 
 [↑ Trial index](#rogue-trials)
 
@@ -504,7 +504,7 @@ Follow the restriction for the full time limit. Diet trials check meal ingredien
 
 The listed conditions begin immediately. Survive the full time limit with the conditions active. Ending them early fails the trial. Four trials require [optional event packs](shops.md#optional-event-packs).
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | Eternal Night | Uncommon | Survive an eclipse. | 10 | 12 |
 | Parched Earth | Uncommon | Survive clear skies and slow plant growth during a dry spell (Leo - Events). | 10 | 15 |
@@ -515,7 +515,7 @@ The listed conditions begin immediately. Survive the full time limit with the co
 | Nuclear Winter | Epic | Survive a volcanic winter. | 30 | 55 |
 | Rain of Fire | Epic | Survive ember fallout that burns exposed pawns and ignites unroofed supplies (Leo - Events). | 5 | 55 |
 | Technological Collapse | Epic | Survive a solar flare. | 15 | 65 |
-| Apocalypse | Legendary | Survive an eclipse, toxic fallout and a solar flare at once. | 15 | 135 |
+| Apocalypse | Legendary | Survive an eclipse, toxic fallout and a solar flare at once. | 15 | 135<br>1 × Infinite chemreactor |
 
 The four optional trials use the installed mod’s conditions. Accepting one starts the hazard for free. Buying the same event in **Events** cannot complete the trial or start a second copy. The full survival period is required to earn the listed permanent MP, adjusted for wealth, prestige and challenges.
 
@@ -525,43 +525,43 @@ The four optional trials use the installed mod’s conditions. Accepting one sta
 
 See the [ordeal schedules](trial-rules.md#ordeal-schedules) for wave timing and survival requirements.
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
-| Heaven’s Wrath | Legendary | Survive toxic fallout, volcanic winter and a psychic drone for 15 days. Defeat 2 elite raids. | 15 | 190 |
-| Master of All | Legendary | Make a Legendary weapon, armor, artwork and furniture within 60 days. | 60 | 200 |
-| Pandora’s Box | Legendary | Survive 15 days of random negative events, one every 3 days. | 15 | 125 |
-| Ragnarök | Legendary | Repel simultaneous mechanoid, industrial and genetically enhanced armies. Requires Biotech. | 20 | 200 |
-| The Final Bastion | Legendary | Survive a 15-day solar flare and repel 3 industrial raids. | 15 | 175 |
-| The Four Horsemen | Legendary | Survive a disease outbreak, toxic fallout, a psychic drone and an elite raid. | 15 | 160 |
-| The Gauntlet | Legendary | Defeat 5 specialist squads in succession. Each victory triggers the next attack. Requires Royalty. | 30 | 180 |
-| The Long Winter | Legendary | Survive volcanic winter, a cold snap and an eclipse together. | 30 | 150 |
-| The Perfect Soldier | Legendary | Defeat augmented, genetically enhanced combat psycasters. Requires Biotech and Royalty. | 15 | 125 |
-| The Price of Power | Legendary | Survive 30 days without RP recovery and repel 6 increasingly strong raids. | 30 | 175 |
-| The Promised Land | Legendary | Maintain 20 colonists, 85% average mood, impressive bedrooms and 30 days of food for 20 days. | 45 | 185 |
-| Wrath of the System | Legendary | Defeat 6 increasingly strong raids, 5 days apart. | 30 | 150 |
+| Heaven’s Wrath | Legendary | Survive toxic fallout, volcanic winter and a psychic drone for 15 days. Defeat 2 elite raids. | 15 | 190<br>2 × Tornado generator |
+| Master of All | Legendary | Make a Legendary weapon, armor, artwork and furniture within 60 days. | 60 | 200<br>2 × Skilltrainer (crafting) |
+| Pandora’s Box | Legendary | Survive 15 days of random negative events, one every 3 days. | 15 | 125<br>1 × Techprof subpersona core |
+| Ragnarök | Legendary | Repel simultaneous mechanoid, industrial and genetically enhanced armies. Requires Biotech. | 20 | 200<br>1 × Orbital bombardment targeter |
+| The Final Bastion | Legendary | Survive a 15-day solar flare and repel 3 industrial raids. | 15 | 175<br>2 × Reinforced barrel |
+| The Four Horsemen | Legendary | Survive a disease outbreak, toxic fallout, a psychic drone and an elite raid. | 15 | 160<br>1 × Healer mech serum |
+| The Gauntlet | Legendary | Defeat 5 specialist squads in succession. Each victory triggers the next attack. Requires Royalty. | 30 | 180<br>2 × Skilltrainer (shooting) |
+| The Long Winter | Legendary | Survive volcanic winter, a cold snap and an eclipse together. | 30 | 150<br>100 × Thrumbofur |
+| The Perfect Soldier | Legendary | Defeat augmented, genetically enhanced combat psycasters. Requires Biotech and Royalty. | 15 | 125<br>1 × Bionic eye |
+| The Price of Power | Legendary | Survive 30 days without RP recovery and repel 6 increasingly strong raids. | 30 | 175<br>1 × Vanometric power cell |
+| The Promised Land | Legendary | Maintain 20 colonists, 85% average mood, impressive bedrooms and 30 days of food for 20 days. | 45 | 185<br>1 × Psychic emanator |
+| Wrath of the System | Legendary | Defeat 6 increasingly strong raids, 5 days apart. | 30 | 150<br>1 × Antigrain warhead |
 
 <details>
 <summary>Reveal 15 Mythical trials and objectives (spoilers)</summary>
 
 The nine encounters in this group run one at a time. The other six are The Last Man Standing, The Great Migration, True Mortal, World Conqueror, Mortal Rebellion and A World Without Death.
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
-| A World Without Death | Mythical | Keep 10+ colonists. No colonist or prisoner may die. | 120 | 350 |
-| Mortal Rebellion | Mythical | Survive 5 raids, 6 days apart. No shops or purchased powers. Miracles remain available. | 30 | 275 |
-| The Age of Silence | Mythical | Hold a powered settlement through a blackout and four raids. Colony mechs, powered limbs and implant bonuses go offline. Vital replacements retain basic function. | 45 | 300 |
-| The Death of the Sun | Mythical | Survive without daylight, outdoor crop growth or solar power. The temperature drops 2°C per day to 60°C below normal. | 60 | 300 |
-| The Eye of the Storm | Mythical | Retreat into the marked safe area as it shrinks every five days. Exposure burns pawns even under a roof. | 30 | 325 |
-| The Great Migration | Mythical | Abandon your settlement, found a new one at least 100 tiles away and reach 100,000 wealth there. | 60 | 300 |
-| The Last Hospital | Mythical | Receive six groups of five wounded patients. Treat and evacuate at least 25. | 45 | 275 |
-| The Last Man Standing | Mythical | Remain solo for 60 days and defeat 5 raids, 10 days apart. | 60 | 275 |
-| The Sanctuary | Mythical | Shelter six groups for nine days each. Repel pursuers and keep at least 80% of all guests alive through departure. | 60 | 275 |
-| The Undying Army | Mythical | Win six waves, at least five days apart. Slain attackers return stronger in the next wave. Capturing enemies or sparing the downed keeps them out. | 30 | 300 |
-| The Usurper | Mythical | Defeat the protagonist’s double and clear their stronghold. The double takes half your daily RP recovery until the trial ends. | 45 | 350 |
-| Total War | Mythical | Destroy three forward bases while hostile factions attack home. Each base you clear weakens the pressure. | 30 | 325 |
-| True Mortal | Mythical | Go without Rogue purchases, psycasts and purchased Anomaly powers. | 60 | 225 |
-| While the God Sleeps | Mythical | Leave the unconscious protagonist under care, clear two marked camps, bring both artifacts home and win the awakening battle. | 45 | 325 |
-| World Conqueror | Mythical | Destroy 5 hostile settlements. | 90 | 300 |
+| A World Without Death | Mythical | Keep 10+ colonists. No colonist or prisoner may die. | 120 | 350<br>2 × Resurrector mech serum |
+| Mortal Rebellion | Mythical | Survive 5 raids, 6 days apart. No shops or purchased powers. Miracles remain available. | 30 | 275<br>1 × Archotech arm |
+| The Age of Silence | Mythical | Hold a powered settlement through a blackout and four raids. Colony mechs, powered limbs and implant bonuses go offline. Vital replacements retain basic function. | 45 | 300<br>1 × Persona core |
+| The Death of the Sun | Mythical | Survive without daylight, outdoor crop growth or solar power. The temperature drops 2°C per day to 60°C below normal. | 60 | 300<br>2 × Vanometric power cell |
+| The Eye of the Storm | Mythical | Retreat into the marked safe area as it shrinks every five days. Exposure burns pawns even under a roof. | 30 | 325<br>3 × Tornado generator |
+| The Great Migration | Mythical | Abandon your settlement, found a new one at least 100 tiles away and reach 100,000 wealth there. | 60 | 300<br>1 × Archotech leg |
+| The Last Hospital | Mythical | Receive six groups of five wounded patients. Treat and evacuate at least 25. | 45 | 275<br>3 × Healer mech serum |
+| The Last Man Standing | Mythical | Remain solo for 60 days and defeat 5 raids, 10 days apart. | 60 | 275<br>1 × Marine armor (masterwork) |
+| The Sanctuary | Mythical | Shelter six groups for nine days each. Repel pursuers and keep at least 80% of all guests alive through departure. | 60 | 275<br>60 × Glitterworld medicine |
+| The Undying Army | Mythical | Win six waves, at least five days apart. Slain attackers return stronger in the next wave. Capturing enemies or sparing the downed keeps them out. | 30 | 300<br>2 × Resurrector mech serum |
+| The Usurper | Mythical | Defeat the protagonist’s double and clear their stronghold. The double takes half your daily RP recovery until the trial ends. | 45 | 350<br>1 × Archotech eye |
+| Total War | Mythical | Destroy three forward bases while hostile factions attack home. Each base you clear weakens the pressure. | 30 | 325<br>3 × Orbital bombardment targeter |
+| True Mortal | Mythical | Go without Rogue purchases, psycasts and purchased Anomaly powers. | 60 | 225<br>3 × Healer mech serum |
+| While the God Sleeps | Mythical | Leave the unconscious protagonist under care, clear two marked camps, bring both artifacts home and win the awakening battle. | 45 | 325<br>2 × Psychic emanator |
+| World Conqueror | Mythical | Destroy 5 hostile settlements. | 90 | 300<br>3 × Orbital power beam targeter |
 
 **Encounter tips**
 
@@ -577,7 +577,7 @@ The nine encounters in this group run one at a time. The other six are The Last 
 
 A Second Chance can appear while you are solo. Captured raiders from earlier in the same life qualify if you recruit them during the trial. The other community trials require companions. Guests do not count.
 
-| Trial | Rarity | Objective | Days | Base permanent MP |
+| Trial | Rarity | Objective | Days | Base permanent MP + items |
 | --- | --- | --- | ---: | ---: |
 | A Second Chance | Rare | Recruit 2 former enemy raiders. | 45 | 35 |
 | Matchmaker | Rare | Form a new couple between two unrelated colonists. | 60 | 30 |
@@ -587,8 +587,8 @@ A Second Chance can appear while you are solo. Captured raiders from earlier in 
 | School of Excellence | Epic | Have 2 different colonists newly reach level 20, each in a different skill. | 120 | 85 |
 | The Delegator | Epic | Keep at least one companion and leave all work assignments to companions. The protagonist can still eat and sleep. | 30 | 65 |
 | The Next Generation | Epic | Raise 1 child to adulthood in the colony (Biotech). | 300 | 90 |
-| Strength in Numbers | Legendary | Defeat 3 raids, 5 days apart. Keep the protagonist out of combat. | 60 | 110 |
-| The Shepherd | Legendary | Keep at least 5 original colonists alive for 60 days. Any colonist death fails the trial, even if Second Chance revives the protagonist. | 60 | 150 |
+| Strength in Numbers | Legendary | Defeat 3 raids, 5 days apart. Keep the protagonist out of combat. | 60 | 110<br>2 × Skilltrainer (shooting) |
+| The Shepherd | Legendary | Keep at least 5 original colonists alive for 60 days. Any colonist death fails the trial, even if Second Chance revives the protagonist. | 60 | 150<br>1 × Healer mech serum |
 
 [↑ Trial index](#rogue-trials)
 

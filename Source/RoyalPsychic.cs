@@ -181,7 +181,7 @@ namespace RimRogue
             Find.QuestManager.Add(q);
             s.guestQuest=q;
             p.SetFaction(Faction.OfPlayer);
-            GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(hero.Position,map,6),map);
+            TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(hero.Position,map,6),map);
             p.ChangePsylinkLevel(1,false);
         }
         internal static List<Pawn> LinkedCrew()=>People.Where(p=>!p.IsQuestLodger() ||

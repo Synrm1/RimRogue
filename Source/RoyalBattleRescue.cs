@@ -39,7 +39,9 @@ namespace RimRogue
                     allowAddictions:false,developmentalStages:DevelopmentalStage.Adult,dontGiveWeapon:!asylum));
                 s.Guests.Add(guest);
                 guest.SetFaction(Faction.OfPlayer);
-                GenSpawn.Spawn(guest,CellFinder.RandomSpawnCellForPawnNear(point,map,6),map);
+                var arrival=CellFinder.RandomSpawnCellForPawnNear(point,map,6);
+                if(wounded)GenSpawn.Spawn(guest,arrival,map);
+                else TrialArrivals.Spawn(guest,arrival,map);
                 if(wounded)
                 {
                     HealthUtility.TryAnesthetize(guest);

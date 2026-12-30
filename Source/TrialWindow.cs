@@ -111,7 +111,7 @@ namespace RimRogue
             RogueUI.Label(new Rect(15,card.y+6,width,26),"???   /   Mythical trial",tint);
             RogueUI.Label(new Rect(15,card.y+34,width,card.height-70),MythicalWarning,RogueUI.Gold);
             RogueUI.Label(new Rect(15,card.yMax-32,width,24),"Details revealed on acceptance.",RogueUI.Muted);
-            string message=MythicalWarning+"\n\nThe objective, deadline and permanent MP reward are hidden until you accept. Effects may begin immediately and can outlast the trial."+
+            string message=MythicalWarning+"\n\nThe objective, deadline, permanent MP and bonus item stay hidden until you accept. Effects may begin immediately and can outlast the trial."+
                 "\n\nIf you abandon this trial\n"+run.ForfeitTerms(TrialTier.Mythical,false);
             TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),message);
             var action=new Rect(card.xMax-168,card.center.y-18,156,36);
@@ -179,14 +179,30 @@ namespace RimRogue
                 extra=(t.Simultaneous ? "Army points  ·  " : "Wave points  ·  ")+string.Join(" / ",Enumerable.Range(0,t.target).Select(i=>
                     RogueRun.WavePoints(state?.raidPoints ?? points,i).ToString("N0")))+"  ·  Hover for schedule";
             if(extra!=null)RogueUI.Label(new Rect(15,card.yMax-57,width,23),extra.Truncate(width),block!=null ? RogueUI.Gold : RogueUI.Muted);
-            RogueUI.Label(new Rect(15,card.yMax-34,width,24),detail.Truncate(width),RogueUI.Cyan);
+            var prize=TrialPrize.For(t.id,tier);
+            float detailWidth=width;
+            bool inspecting=false;
+            if(prize.item!=null)
+            {
+                // Keep the action buttons a consistent size and use the wide footer for long item names.
+                string label=prize.Label;
+                float w=Math.Min(width*.56f,Text.CalcSize(label).x+37);
+                var loot=new Rect(15+width-w,card.yMax-34,w,24);
+                Widgets.DrawHighlightIfMouseover(loot);
+                Widgets.ThingIcon(new Rect(loot.x+2,loot.y+1,22,22),prize.item);
+                RogueUI.Label(new Rect(loot.x+28,loot.y,w-28,24),label.Truncate(w-29),tint);
+                TooltipHandler.TipRegion(loot,prize.Details);
+                inspecting=Mouse.IsOver(loot);
+                detailWidth-=w+8;
+            }
+            RogueUI.Label(new Rect(15,card.yMax-34,detailWidth,24),detail.Truncate(detailWidth),RogueUI.Cyan);
             string impact=tier+"   ·   "+Trial.Impact(tier);
             string tip=impact+"\n\n"+objective+"\n"+detail+(extra!=null ? "\n"+extra : "");
             if(t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio && !t.Dark)tip+="\n\n"+RogueRun.EncounterNotice(t.id);
             if(t.Raid && (active || points>0))tip+="\n"+RogueRun.WavePlan(t,state?.raidPoints ?? points);
-            TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),tip);
+            if(!inspecting)TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),tip);
             int mp=owner.TrialReward(t);
-            var payout=new Rect(card.xMax-168,active ? card.y+6 : card.center.y-37,156,28);
+            var payout=new Rect(card.xMax-168,active ? card.y+8 : card.center.y-37,156,28);
             RogueUI.Label(payout,"+"+mp+" permanent MP",RogueUI.Gold,GameFont.Small,TextAnchor.MiddleCenter);
             int qualityBonus=state?.qualityBonus ?? t.QualityBonus(scale);
             string wealth=tier+"   ·   "+t.RatedMP(scale,qualityBonus).ToString("0.##")+" base permanent MP"+
@@ -213,8 +229,8 @@ namespace RimRogue
                     return;
                 }
                 string text=active ? "Abandon "+t.title+"? You will lose your progress on this trial and receive no reward." :
-                    t.title+"   ·   "+days+" days\n"+impact+"\n\n"+objective+"\n\n"+wealth+"\nReward   +"+mp+" permanent MP. "+
-                    "Lowering the threat scale fails this trial. Unfinished trials expire at reincarnation.";
+                    t.title+"   ·   "+days+" days\n"+impact+"\n\n"+objective+"\n\n"+wealth+"\nReward   +"+mp+" permanent MP"+
+                    (prize.item!=null ? "\nBonus item   "+prize.Label : "")+"\nLowering the threat scale fails this trial. Unfinished trials expire at reincarnation.";
                 text+=(active ? "\n\n" : "\n\nIf you abandon this trial\n")+run.ForfeitTerms(tier,active);
                 if(!active && t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio && !t.Dark)text+="\n\n"+RogueRun.EncounterNotice(t.id);
                 if(!active && t.Raid)

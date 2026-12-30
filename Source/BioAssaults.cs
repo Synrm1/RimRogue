@@ -144,7 +144,7 @@ namespace RimRogue
                         squad.Add(BioSoldier(map,faction,vampires ? (i%2==0 ? 74 : 0) : mode,i));
                 }
                 if(squad.Count==0)return false;
-                foreach(var p in squad)GenSpawn.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(center,map,8),map);
+                foreach(var p in squad)TrialArrivals.Spawn(p,CellFinder.RandomSpawnCellForPawnNear(center,map,8),map);
                 LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,canKidnap:false,canTimeoutOrFlee:false,
                     canSteal:false,breachers:mode==71),map,squad);
                 s.raiders.AddRange(squad);

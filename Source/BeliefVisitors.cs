@@ -116,7 +116,7 @@ namespace RimRogue
                 pawn.health.AddHediff(HediffDefOf.Cut,pawn.RaceProps.body.corePart).Severity=4f+(float)s.scale*3;
                 pawns.Add(pawn);
             }
-            foreach(var pawn in pawns)GenSpawn.Spawn(pawn,CellFinder.RandomSpawnCellForPawnNear(edge,map,6),map);
+            foreach(var pawn in pawns)TrialArrivals.Spawn(pawn,CellFinder.RandomSpawnCellForPawnNear(edge,map,6),map);
             Find.LetterStack.ReceiveLetter(Trial.Get(s.id).title,
                 "A group of wounded combatants lies near the edge of the map. Capture them before they recover. "+
                 (mercy ? "Tend each captive and release them safely. They will not join the colony." :

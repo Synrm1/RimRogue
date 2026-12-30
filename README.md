@@ -39,6 +39,8 @@ To end a run early, use **Overview → Force reincarnate**. Review your [vault](
 
 Start with three quest slots and up to five offers. New lives and five-day refreshes bring fresh choices. Each extra slot adds one offer. Free and purchased Mythical offers stay hidden until you accept.
 
+All **54 Legendary** and **51 Mythical** trials award a themed item or shipment alongside permanent MP. Hover over the item on a trial card for details. The [trial catalog](docs/trial-catalog.md) lists every reward and keeps Mythical spoilers folded away.
+
 [Offer prices](docs/trial-rules.md#buying-trial-offers) · [Forfeiture penalties](docs/trial-rules.md#forfeiture-penalties) · [Rarity](docs/trial-rules.md#trial-rarity) · [Wealth scaling](docs/trial-rules.md#wealth-scaling) · [Gravship travel](docs/trial-rules.md#gravship-travel-with-odyssey)
 
 ## Player guides

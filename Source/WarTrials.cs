@@ -214,7 +214,7 @@ namespace RimRogue
                 foreach(var echo in fallen)
                 {
                     Pawn p=echo.Create(map,faction,false);
-                    GenSpawn.Spawn(p,CellFinder.RandomClosewalkCellNear(center,map,10),map);
+                    TrialArrivals.Spawn(p,CellFinder.RandomClosewalkCellNear(center,map,10),map,skip:true);
                     returned.Add(p);
                 }
                 LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction),map,returned);
