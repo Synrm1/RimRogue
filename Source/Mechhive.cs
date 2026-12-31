@@ -20,7 +20,7 @@ namespace RimRogue
         private static int Bonus(StatRequest request)
         {
             if (!(request.Thing is Pawn pawn) || pawn.mechanitor==null) return 0;
-            var run=Current.Game?.GetComponent<RogueRun>();
+            var run=RogueRun.CurrentRun;
             return run?.Hero==pawn ? run.BandwidthBonus : 0;
         }
 

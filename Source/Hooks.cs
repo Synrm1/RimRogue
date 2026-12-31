@@ -121,7 +121,7 @@ namespace RimRogue
         static int ArchonexusBonus(Thing thing)
         {
             if (!(thing is Pawn pawn)) return 0;
-            var run=Current.Game?.GetComponent<RogueRun>();
+            var run=RogueRun.CurrentRun;
             return run?.Hero==pawn ? run.MetabolicBonus : 0;
         }
         static void MetabolicStat(StatRequest __0,ref float __result) => __result+=ArchonexusBonus(__0.Thing);
@@ -190,11 +190,15 @@ namespace RimRogue
         }
         static void WorkStarted(Pawn ___pawn)
         {
-            if(ModsConfig.BiotechActive && ___pawn.Faction==Faction.OfPlayer)RogueRun.Live?.BioJob(___pawn);
-            if(___pawn.CurJob!=null && !___pawn.CurJob.playerForced && ___pawn.Faction==Faction.OfPlayer &&
-                RogueRun.Live is RogueRun run && run.ActiveCount>0)
-                run.WarnAutomaticJob(___pawn,___pawn.CurJob);
-            if(___pawn.CurJob?.workGiverDef!=null) RogueRun.Live?.CheckWork(___pawn);
+            var run=RogueRun.Live;
+            if(run==null || run.ActiveCount==0)return;
+            if(___pawn.Faction==Faction.OfPlayer)
+            {
+                if(ModsConfig.BiotechActive)run.BioJob(___pawn);
+                var job=___pawn.CurJob;
+                if(job!=null && !job.playerForced)run.WarnAutomaticJob(___pawn,job);
+            }
+            if(___pawn.CurJob?.workGiverDef!=null)run.CheckWork(___pawn);
         }
         // Keep the original virtual dispatch (including mod overrides) and the success flag.
         static IEnumerable<CodeInstruction> ObserveSuccessfulShot(IEnumerable<CodeInstruction> code)
@@ -213,8 +217,9 @@ namespace RimRogue
         {
             if(!success || __instance.verbProps?.violent!=true)return;
             var run=RogueRun.Live;
-            if(__instance.CasterPawn!=null)run?.CheckCombat(__instance.CasterPawn);
-            run?.CheckAttack(__instance.Caster,!__instance.IsMeleeAttack && (__instance.EquipmentSource?.def.IsRangedWeapon==true ||
+            if(run==null || run.ActiveCount==0)return;
+            if(__instance.CasterPawn is Pawn caster)run.CheckCombat(caster);
+            run.CheckAttack(__instance.Caster,!__instance.IsMeleeAttack && (__instance.EquipmentSource?.def.IsRangedWeapon==true ||
                 __instance.Caster is Building_Turret || __instance.verbProps.defaultProjectile!=null),
                 __instance is Verb_CastAbility ability && ability.Ability?.def.IsPsycast==true);
         }
@@ -257,11 +262,15 @@ namespace RimRogue
         {
             if(__2?.Faction==Faction.OfPlayer && __result!=null && RogueRun.Live is RogueRun run)
             {
-                run.TrialProduct(__result,__1);
-                var product=__result is MinifiedThing packed ? packed.InnerThing : __result;
-                if(ModsConfig.AnomalyActive)run.DarkProduct(product,__1);
-                if(ModsConfig.BiotechActive && product!=null && __2.IsColonyMechPlayerControlled && __1?.products?.Any(p=>p.thingDef==product.def)==true)
-                    run.TrialCount("bt05",product.MarketValue*product.stackCount);
+                if(run.ActiveCount>0)
+                {
+                    run.TrialProduct(__result,__1);
+                    var product=__result is MinifiedThing packed ? packed.InnerThing : __result;
+                    if(ModsConfig.AnomalyActive)run.DarkProduct(product,__1);
+                    if(ModsConfig.BiotechActive && product!=null && run.Running("bt05")!=null && __2.IsColonyMechPlayerControlled &&
+                        __1?.products?.Any(p=>p.thingDef==product.def)==true)
+                        run.TrialCount("bt05",product.MarketValue*product.stackCount);
+                }
                 run.LegacyCraft(__2,__result);
             }
         }

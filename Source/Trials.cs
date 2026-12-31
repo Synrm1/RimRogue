@@ -16,14 +16,11 @@ namespace RimRogue
         internal int QuestSlots => StartingQuestSlots+wallet.EndingSlots;
         internal int TrialOfferLimit => TrialBoard.StartingOffers+(QuestSlots-StartingQuestSlots);
         internal int ActiveCount => board.active.Count;
+        internal TrialState PowerRestriction => board.PowerRestriction;
         internal IEnumerable<Trial> ActiveTrials => board.active.Select(a=>Trial.Get(a.id));
         internal IEnumerable<Trial> TrialOffers => board.offers.Select(Trial.Get).Where(t=>t!=null);
         internal IEnumerable<Trial> PurchasedOffers => board.purchasedOffers.Select(Trial.Get).Where(t=>t!=null);
-        internal TrialState Running(string id)
-        {
-            foreach(var state in board.active) if(state.id==id) return state;
-            return null;
-        }
+        internal TrialState Running(string id) => board.Running(id);
 
         private int TrialPayout(Trial t,TrialState state,out int remainder)
         {
@@ -65,7 +62,12 @@ namespace RimRogue
         internal bool HasCalamity => ActiveTrials.Any(t=>t.Calamity || t.id is "eye" or "sun" or "silence");
         internal bool TrialPsyLocked => Running("psy")!=null || Running("mortal")!=null;
         private bool SuspendsPowers => Running("rebellion")!=null || Running("flesh")!=null || Running("mortal")!=null;
-        private static Map TrialMap(TrialState state) => Find.Maps.FirstOrDefault(m=>m.uniqueID==state.mapId);
+        private static Map TrialMap(TrialState state)
+        {
+            foreach(var map in Find.Maps)
+                if(map.uniqueID==state.mapId) return map;
+            return null;
+        }
         private static float HomeWealth() => Find.Maps.Where(m=>m.IsPlayerHome).Sum(m=>m.wealthWatcher.WealthTotal);
         private static List<Pawn> People => PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists;
         private static bool Tech(string key) => DefDatabase<ResearchProjectDef>.GetNamedSilentFail(key)?.IsFinished==true;
@@ -347,6 +349,7 @@ namespace RimRogue
             }
             bool wasSuppressed=SuspendsPowers;
             board.active.Add(trials);
+            board.IndexActive();
             board.offers.Remove(t.id);
             board.purchasedOffers.Remove(t.id);
             if(!wasSuppressed && SuspendsPowers) SuspendAnomaly();
@@ -368,6 +371,7 @@ namespace RimRogue
         {
             bool suppressed=SuspendsPowers;
             if(!board.active.Remove(last)) return;
+            board.IndexActive();
             Trial t=Trial.Get(last.id);
             if(t?.Dark==true)EndDark(last);
             else if(t?.Bio==true)EndBio(last);
@@ -479,9 +483,14 @@ namespace RimRogue
             }
             if(t.id=="mood" || t.id=="society")
             {
-                var moods=People.Where(p=>p.needs?.mood!=null).Select(p=>p.needs.mood.CurLevel).ToList();
+                var people=People;
+                double total=0;
+                int count=0;
+                foreach(var pawn in people)
+                    if(pawn.needs?.mood is Need_Mood mood) { total+=mood.CurLevel; count++; }
                 float threshold=t.id=="mood" ? trials.moodPercent/100f : .75f;
-                bool good=moods.Count>0 && moods.Average()>threshold && (t.id!="society" || People.Count>=15);
+                // Match Average(IEnumerable<float>) including rounding at the strict threshold.
+                bool good=count>0 && (float)(total/count)>threshold && (t.id!="society" || people.Count>=15);
                 if(!good) trials.holdSince=-1;
                 else if(trials.holdSince<0)trials.holdSince=Now;
                 trials.progress=trials.holdSince<0?0:(Now-trials.holdSince)/(float)Day;

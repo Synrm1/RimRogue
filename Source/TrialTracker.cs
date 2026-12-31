@@ -126,9 +126,9 @@ namespace RimRogue
         // Read-only map overlay. It never intercepts map clicks or opens a new window.
         internal void DrawPinnedTrials()
         {
-            if(Live!=this || openingPending || Find.CurrentMap==null || Find.ScreenshotModeHandler.Active || WorldRendererUtility.WorldRendered ||
-                Find.WindowStack.NonImmediateDialogWindowOpen || Find.MainTabsRoot.OpenTab!=null ||
-                !board.active.Any(s=>s.pinned))return;
+            if(board.active.Count==0 || Live!=this || openingPending || Find.CurrentMap==null ||
+                Find.ScreenshotModeHandler.Active || WorldRendererUtility.WorldRendered ||
+                Find.WindowStack.NonImmediateDialogWindowOpen || Find.MainTabsRoot.OpenTab!=null)return;
             const float w=300;
             float y=100;
             foreach(var state in board.active)
@@ -142,8 +142,9 @@ namespace RimRogue
                 RogueUI.Label(new Rect(row.xMax-68,y,62,23),TrialClock(remaining),remaining<=Day ? RogueUI.Gold : Color.white,GameFont.Small,TextAnchor.MiddleRight);
                 string status=TrialProgress(state);
                 RogueUI.Label(new Rect(row.x+6,y+22,w-12,22),status.Truncate(w-12),Color.white);
-                TooltipHandler.TipRegion(row,t.Objective(state.goal,state.duration,state.minQuality,state.moodPercent)+"\n"+status+"\n"+RemainingObjectives(state)+
-                    (string.IsNullOrEmpty(state.lastRejected) ? "" : "\nDidn’t count  ·  "+state.lastRejected));
+                if(Mouse.IsOver(row))
+                    TooltipHandler.TipRegion(row,t.Objective(state.goal,state.duration,state.minQuality,state.moodPercent)+"\n"+status+"\n"+RemainingObjectives(state)+
+                        (string.IsNullOrEmpty(state.lastRejected) ? "" : "\nDidn’t count  ·  "+state.lastRejected));
                 y+=48;
             }
         }

@@ -44,9 +44,10 @@ namespace RimRogue
         {
             if(__1<=0)return;
             var run=RogueRun.Live;
-            run?.TrialDamage(__instance);
+            if(run==null || run.ActiveCount==0)return;
+            run.TrialDamage(__instance);
             if(__0.Instigator!=null && __instance.HostileTo(Faction.OfPlayer))
-                run?.CheckAttack(__0.Instigator,false);
+                run.CheckAttack(__0.Instigator,false);
         }
         static void MoodBreak(Pawn ___pawn,bool __result,bool __4)
         {
@@ -56,10 +57,10 @@ namespace RimRogue
         }
         static void Ate(Thing __instance,Pawn __0)
         {
-            if(__0?.IsFreeColonist!=true)return;
-            RogueRun.Live?.CheckDiet(__instance);
+            if(__0?.IsFreeColonist!=true || RogueRun.Live is not RogueRun run || run.ActiveCount==0)return;
+            run.CheckDiet(__instance);
             if(RogueRun.Recreational(__instance.def))
-                RogueRun.Live?.TrialViolation("drugs","recreational drug use");
+                run.TrialViolation("drugs","recreational drug use");
         }
         static bool CastBlocked(Ability a)
         {

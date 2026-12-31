@@ -133,12 +133,33 @@ namespace RimRogue
         internal IReadOnlyDictionary<int,string> Engravings => wallet.engravings;
         private int Now => Find.TickManager.TicksGame;
 
+        // Remember a slot, never a game or a pawn. Validate it against the current
+        // component list on every access, including after a load or reincarnation.
+        private static int componentSlot=-1;
+        internal static RogueRun CurrentRun
+        {
+            get
+            {
+                var components=Current.Game?.components;
+                if(components==null) return null;
+                int slot=componentSlot;
+                if((uint)slot<(uint)components.Count && components[slot] is RogueRun cached) return cached;
+                for(int i=0;i<components.Count;i++)
+                    if(components[i] is RogueRun run)
+                    {
+                        componentSlot=i;
+                        return run;
+                    }
+                return null;
+            }
+        }
+
         internal static RogueRun Live
         {
             get
             {
                 if (Current.ProgramState != ProgramState.Playing) return null;
-                var r = Current.Game?.GetComponent<RogueRun>();
+                var r = CurrentRun;
                 return r?.hero != null && !r.changingWorld && r.wallet != null && r.memory == null ? r : null;
             }
         }

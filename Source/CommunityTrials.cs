@@ -66,7 +66,7 @@ namespace RimRogue
                         string key=p.thingIDNumber+"/"+s.def.defName;
                         if(!trials.priorMastery.Contains(key) && !trials.newMastery.Contains(key)) trials.newMastery.Add(key);
                     }
-                Match(p,new HashSet<SkillDef>());
+                if(trials.newMastery.Count>0) Match(p,new HashSet<SkillDef>());
                 if(experts.Count==5) break;
             }
             return experts.Count;
@@ -95,6 +95,7 @@ namespace RimRogue
 
         private bool CheckCommunity(Trial t,TrialState trials)
         {
+            if(t.id is not ("delegate" or "shepherd" or "school" or "refuge" or "home" or "civilization"))return true;
             var group=Colonists();
             switch(t.id)
             {
@@ -106,7 +107,9 @@ namespace RimRogue
                     }
                     break;
                 case "shepherd":
-                    trials.recruits.RemoveAll(id=>!group.Any(p=>p.thingIDNumber==id));
+                    CollectRosterIds(group);
+                    for(int i=trials.recruits.Count-1;i>=0;i--)
+                        if(!rosterIds.Contains(trials.recruits[i])) trials.recruits.RemoveAt(i);
                     if(trials.recruits.Count<5){FinishTrial(trials,false,"fewer than five original colonists remain");return false;}
                     break;
                 case "school":

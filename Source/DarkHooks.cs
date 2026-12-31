@@ -143,8 +143,9 @@ namespace RimRogue
         }
         private static void DarkOutput(CompPowerTrader __instance,ref float __result)
         {
-            if(__result>0 && __instance.parent is Building b && b.Spawned && b.Faction==Faction.OfPlayer &&
-                RogueRun.Live?.Running("an104") is TrialState s && b.Map.uniqueID==s.mapId && !RogueRun.DarkGenerator(b))__result=0;
+            if(__result<=0 || RogueRun.Live?.PowerRestriction is not TrialState s)return;
+            if(__instance.parent is Building b && b.Spawned && b.Faction==Faction.OfPlayer &&
+                b.Map.uniqueID==s.mapId && !RogueRun.DarkGenerator(b))__result=0;
         }
         private static void DarkBlessing(Ability __instance,LocalTargetInfo __0,bool __result)
         {

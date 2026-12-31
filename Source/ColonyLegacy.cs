@@ -152,14 +152,27 @@ namespace RimRogue
                 CloseFriend(pawn) ? "Close friend" : "Companion";
         }
 
+        // Scratch IDs only. Rebuild from the live roster for every check so a
+        // departure, rescue or caravan transfer in this tick is never missed.
+        private readonly HashSet<int> rosterIds=new HashSet<int>();
+        private readonly List<int> departedIds=new List<int>();
+        private void CollectRosterIds(List<Pawn> group)
+        {
+            rosterIds.Clear();
+            foreach(var p in group) rosterIds.Add(p.thingIDNumber);
+        }
+
         private void TrackColony()
         {
             // Passengers can briefly disappear from PawnsFinder during a map transfer.
             if(GravshipInFlight)return;
             var group=Colonists();
             peakPopulation=Math.Max(peakPopulation,group.Count);
-            var present=new HashSet<int>(group.Select(p=>p.thingIDNumber));
-            foreach(int id in joined.Keys.Where(id=>!present.Contains(id)).ToList())Leave(id);
+            CollectRosterIds(group);
+            departedIds.Clear();
+            foreach(int id in joined.Keys)
+                if(!rosterIds.Contains(id)) departedIds.Add(id);
+            foreach(int id in departedIds) Leave(id);
             int hour=(Now-started)/GenDate.TicksPerHour;
             bool sample=hour!=lastMoodHour;
             lastMoodHour=hour;

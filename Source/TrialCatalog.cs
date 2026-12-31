@@ -360,7 +360,9 @@ namespace RimRogue
         }.Concat(MindTrials()).Concat(CourtTrials()).Concat(BattleTrials()).Concat(PsychicEncounters())
             .Concat(BeliefTrials()).Concat(GroveTrials()).Concat(CrusadeTrials()).Concat(DoctrineTrials()).Concat(BiotechTrials()).Concat(DarkTrials())
             .Where(t=>t.conditionIncident==null || EventOffer.ExpansionIncident(t.conditionIncident)?.gameCondition?.defName==t.conditionIncident).ToArray();
-        internal static Trial Get(string id) => id==null ? null : All.FirstOrDefault(t=>t.id==id);
+        // Keep All in its original draw order. Hooks and trackers only need identity.
+        private static readonly Dictionary<string,Trial> ById=All.ToDictionary(t=>t.id,StringComparer.Ordinal);
+        internal static Trial Get(string id) => id!=null && ById.TryGetValue(id,out var trial) ? trial : null;
         internal static int Reward(int amount,double percent) => (int)Math.Round(amount*percent/100d,MidpointRounding.AwayFromZero);
     }
 
@@ -377,6 +379,23 @@ namespace RimRogue
         internal List<TrialForfeit> forfeits=new List<TrialForfeit>();
         internal List<TrialState> active=new List<TrialState>();
         internal List<Thing> prizes=new List<Thing>();
+        // A separate, per-board lookup leaves save order and trial evaluation order intact.
+        private readonly Dictionary<string,TrialState> byId=new Dictionary<string,TrialState>(StringComparer.Ordinal);
+
+        // Each generator may report its output several times per tick. Cache
+        // only the rule, never the building, its current map, or its output.
+        internal TrialState PowerRestriction { get; private set; }
+
+        internal void IndexActive()
+        {
+            byId.Clear();
+            foreach(var state in active) byId.TryAdd(state.id,state);
+            PowerRestriction=Running("an104");
+        }
+
+        internal TrialState Running(string id) =>
+            id!=null && byId.TryGetValue(id,out var state) ? state : null;
+
         public TrialBoard() {}
         public void ExposeData()
         {
@@ -394,6 +413,7 @@ namespace RimRogue
             prizes??=new List<Thing>();
             active??=new List<TrialState>();
             active.RemoveAll(a=>a==null || Trial.Get(a.id)==null);
+            IndexActive();
             purchasedOffers??=new List<string>();
             purchasedOffers.RemoveAll(id=>Trial.Get(id)==null || active.Any(a=>a.id==id));
             offers??=new List<string>();

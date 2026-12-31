@@ -26,7 +26,7 @@ $references = [Microsoft.CodeAnalysis.MetadataReference[]] @(
 )
 $options = [Microsoft.CodeAnalysis.CSharp.CSharpCompilationOptions]::new(
     [Microsoft.CodeAnalysis.OutputKind]::DynamicallyLinkedLibrary
-)
+).WithOptimizationLevel([Microsoft.CodeAnalysis.OptimizationLevel]::Release)
 $compiler = [Microsoft.CodeAnalysis.CSharp.CSharpCompilation]::Create('RimRogue', $trees, $references, $options)
 $buffer = [IO.MemoryStream]::new()
 try {
