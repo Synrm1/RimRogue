@@ -29,6 +29,10 @@ The **time limit** starts at acceptance. Only new progress counts. When an objec
 
 ### Tracking and world sites
 
+- **Locate** — On an accepted trial, jump to its visible site, objective, guest, item or attacker. Use the button again to cycle through multiple targets. It appears only when a target is available. Opening the trial board does not generate a site map.
+- **Didn’t count** — When a tracked action narrowly misses a requirement, the active card explains why. Hover over the card or pinned tracker for the full message. For example, Weapons of War distinguishes a low-tech weapon from a duplicate weapon type. Valid progress clears the message. Unrelated actions and passive checks may have no message.
+- **Trial record** — Open **History** and expand **Trial record** to see results, most recent first. Each entry includes the day, rarity and outcome. Completed trials show the permanent MP actually credited at completion and any physical reward awarded, including shipments awaiting delivery. Failures show the reason and abandoned trials show their penalties. Unfinished trials expire when the life ends. Expand a past life to read its own trial record. Only trials resolved after installing this update have records.
+
 - **Tracking** — Use **Pin to map** to follow an accepted trial while playing. Trial cards show remaining objectives and, for scheduled attacks, wave timing and strength. You get a reminder with one day left. The game warns about actions such as trading during Isolationism or ordering work that risks a restriction.
 - **World sites** — When you enter a trial site, use the arrival letter to jump to its objective. Some targets appear in stages, such as the flight recorder after you defeat the echoes in The Black Box. Loading an older save restores missing targets on active site maps without resetting completed objectives.
 - **Miracles** — Divine Intervention warns which active combat trials you will forfeit by dismissing their attackers. Absolute Loyalty recruits and Divine Revelation conversions do not advance the matching trial objectives. Crops grown with Bountiful Harvest still count when harvested.

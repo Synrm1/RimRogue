@@ -6,6 +6,8 @@
 
 ## Story milestones
 
+Your first victory for each ending brings up an illustrated card with its permanent MP payout, rewards and where to use them. The card tells you whether your life continues. Royal Ascent branches share one first victory. Void Universe can unlock two milestones together. Subsequent wins still pay their repeat rewards.
+
 The **Legacy** tab appears between lives after your first unlock. Each milestone persists through rebirth. You can see unlocked benefits and active contract timers under **Quests → Story quests**.
 
 Story quests pay permanent MP on each completion. Each ending in the table grants one trait slot and one quest slot on the first win. Prestige requires Ship Launch and the endings available through your enabled expansions.

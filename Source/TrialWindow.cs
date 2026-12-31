@@ -38,6 +38,7 @@ namespace RimRogue
                 previousActive=active.Count;
                 previousLocks=locked;
                 trialBlocks.Clear();
+                locationCounts.Clear();
             }
 
             var slots=new Rect(0,area.y,(area.width-144)*.55f,34);
@@ -67,12 +68,14 @@ namespace RimRogue
             }
             var body=new Rect(0,area.y+header,area.width,area.height-header);
             float height=body.width<740 ? 166 : 132;
-            float total=(active.Count+paid.Count+choices.Count)*height+(active.Count>0?30:0)+(paid.Count>0?30:0)+30+(choices.Count==0?48:0);
+            float ExtraHeight(Trial t) => string.IsNullOrEmpty(owner.Running(t.id)?.lastRejected) ? 0 : 25;
+            float activeExtra=active.Sum(ExtraHeight);
+            float total=activeExtra+(active.Count+paid.Count+choices.Count)*height+(active.Count>0?30:0)+(paid.Count>0?30:0)+30+(choices.Count==0?48:0);
             var view=new Rect(0,0,body.width-18,Math.Max(body.height,total));
             if(focusTrial!=null)
             {
                 int row=active.IndexOf(focusTrial);
-                float top=row>=0 ? 30+row*height : (active.Count>0 ? 30+active.Count*height : 0);
+                float top=row>=0 ? 30+row*height+active.Take(row).Sum(ExtraHeight) : (active.Count>0 ? 30+active.Count*height+activeExtra : 0);
                 if(row<0 && paid.Count>0)
                 {
                     int bought=paid.IndexOf(focusTrial);
@@ -83,14 +86,16 @@ namespace RimRogue
             }
             Widgets.BeginScrollView(body,ref trialScroll,view);
             float y=0;
+            TrialState locate=null;
             void SectionRows(string label,System.Collections.Generic.List<Trial> rows)
             {
                 RogueUI.Label(new Rect(0,y,view.width,26),label,RogueUI.Muted);
                 y+=30;
                 foreach(var trial in rows)
                 {
-                    DrawTrialCard(new Rect(0,y,view.width,height-6),trial);
-                    y+=height;
+                    float step=height+ExtraHeight(trial);
+                    DrawTrialCard(new Rect(0,y,view.width,step-6),trial,ref locate);
+                    y+=step;
                 }
             }
             if(active.Count>0) SectionRows("IN PROGRESS",active);
@@ -99,6 +104,8 @@ namespace RimRogue
             if(choices.Count==0)
                 RogueUI.Label(new Rect(10,y,view.width-20,44),"No free offers left. New trials arrive every 5 days. Active trials continue.",RogueUI.Muted);
             Widgets.EndScrollView();
+            // Closing the main tab clears owner, so finish drawing all cards first.
+            if(locate!=null) LocateTrial(locate);
         }
 
         private const string MythicalWarning="This trial could derail your story and change the course of history.";
@@ -130,7 +137,7 @@ namespace RimRogue
             Find.WindowStack.Add(dialog);
         }
 
-        private void DrawTrialCard(Rect card,Trial t)
+        private void DrawTrialCard(Rect card,Trial t,ref TrialState locate)
         {
             var state=owner.Running(t.id);
             bool active=state!=null;
@@ -151,7 +158,10 @@ namespace RimRogue
             int days=state?.duration ?? t.Days(scale);
             string objective=t.Objective(target,days,state?.minQuality ?? t.MinimumQuality(scale),
                 state?.moodPercent ?? t.MoodPercent(scale));
-            RogueUI.Label(new Rect(15,card.y+29,width,card.height-86),objective,Color.white);
+            string rejection=string.IsNullOrEmpty(state?.lastRejected) ? null : "Didn’t count  ·  "+state.lastRejected;
+            RogueUI.Label(new Rect(15,card.y+29,width,card.height-86-(rejection==null ? 0 : 25)),objective,Color.white);
+            if(rejection!=null)
+                RogueUI.Label(new Rect(15,card.yMax-82,width,24),rejection.Truncate(width),RogueUI.Amber);
             string extra=active ? owner.RemainingObjectives(state) : null;
             string detail;
             if(active)
@@ -198,6 +208,7 @@ namespace RimRogue
             RogueUI.Label(new Rect(15,card.yMax-34,detailWidth,24),detail.Truncate(detailWidth),RogueUI.Cyan);
             string impact=tier+"   ·   "+Trial.Impact(tier);
             string tip=impact+"\n\n"+objective+"\n"+detail+(extra!=null ? "\n"+extra : "");
+            if(rejection!=null)tip+="\n\n"+rejection;
             if(t.Encounter && !t.RoyalOrder && !t.IdeologyOrder && !t.Bio && !t.Dark)tip+="\n\n"+RogueRun.EncounterNotice(t.id);
             if(t.Raid && (active || points>0))tip+="\n"+RogueRun.WavePlan(t,state?.raidPoints ?? points);
             if(!inspecting)TooltipHandler.TipRegion(new Rect(10,card.y,width,card.height),tip);
@@ -213,8 +224,18 @@ namespace RimRogue
             TooltipHandler.TipRegion(payout,wealth+"\nThe reward includes any prestige bonus.\n"+
                 "Difficulty and permanent MP follow the storyteller’s wealth curve.\n"+
                 "Accepting locks the wealth bonus, up to +150%.");
-            if(active && RogueUI.Button(new Rect(payout.x,payout.yMax+3,156,34),state.pinned ? "Unpin from map" : "Pin to map",selected:state.pinned))
-                state.pinned=!state.pinned;
+            if(active)
+            {
+                if(!locationCounts.TryGetValue(t,out int count))locationCounts[t]=count=RogueRun.TrialLocations(state).Count;
+                string pin=state.pinned ? "Unpin from map" : "Pin to map";
+                if(RogueUI.Button(new Rect(payout.x,payout.yMax+3,count>0 ? 74 : 156,34),
+                    count>0 ? (state.pinned ? "Unpin" : "Pin") : pin,selected:state.pinned,hint:pin))
+                    state.pinned=!state.pinned;
+                if(count>0 && RogueUI.Button(new Rect(payout.x+80,payout.yMax+3,76,34),"Locate",
+                    hint:count==1 ? "Jump to the current objective." :
+                    "Jump to target "+(state.nextLocation%count+1)+" of "+count+". Use Locate again to cycle through targets."))
+                    locate=state;
+            }
             if(RogueUI.Button(new Rect(payout.x,active ? payout.yMax+42 : card.center.y-4,156,36),active?"Abandon trial":
                 block==null ? "Accept trial" : block.Truncate(148),block==null,!active && block==null,block))
             {

@@ -142,7 +142,8 @@ namespace RimRogue
                 RogueUI.Label(new Rect(row.xMax-68,y,62,23),TrialClock(remaining),remaining<=Day ? RogueUI.Gold : Color.white,GameFont.Small,TextAnchor.MiddleRight);
                 string status=TrialProgress(state);
                 RogueUI.Label(new Rect(row.x+6,y+22,w-12,22),status.Truncate(w-12),Color.white);
-                TooltipHandler.TipRegion(row,t.Objective(state.goal,state.duration,state.minQuality,state.moodPercent)+"\n"+status+"\n"+RemainingObjectives(state));
+                TooltipHandler.TipRegion(row,t.Objective(state.goal,state.duration,state.minQuality,state.moodPercent)+"\n"+status+"\n"+RemainingObjectives(state)+
+                    (string.IsNullOrEmpty(state.lastRejected) ? "" : "\nDidn’t count  ·  "+state.lastRejected));
                 y+=48;
             }
         }

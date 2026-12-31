@@ -153,10 +153,12 @@ namespace RimRogue
         {
             if(Live!=this) return;
             bool endsLife=exitToMenu || hero.Dead || hero.Destroyed;
+            bool first=!WonOptional(id);
             wallet.modVictories[id]=name;
             wallet.cycle.Ending(name);
             int amount=EarnMP(endsLife ? ModEndings.Reward : ModEndings.ContinuingReward);
             Messages.Message(name+"  ·  +"+amount+" permanent MP.",MessageTypeDefOf.PositiveEvent,false);
+            if(first) QueueOptionalMilestone(name,amount,endsLife);
             if(endsLife) EndStoryLife(name);
         }
 

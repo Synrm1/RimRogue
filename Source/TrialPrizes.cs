@@ -229,6 +229,7 @@ namespace RimRogue
             var prize=TrialPrize.For(trial.id,trial.TierAt(state.scale));
             if(prize.item==null)
             {
+                LogTrial(state,TrialOutcome.Completed,mp:permanentMP);
                 Messages.Message(text,MessageTypeDefOf.PositiveEvent,false);
                 return;
             }
@@ -243,6 +244,7 @@ namespace RimRogue
             }
             if(Running("wealth") is TrialState wealth)
                 wealth.wealth+=items.Sum(t=>t.MarketValue*t.stackCount);
+            LogTrial(state,TrialOutcome.Completed,prize.Label,permanentMP);
             text+="  ·  "+prize.Label;
             if(DeliverTrialPrize(items))
                 Messages.Message(text,items[0],MessageTypeDefOf.PositiveEvent,false);

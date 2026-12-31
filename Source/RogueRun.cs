@@ -139,6 +139,7 @@ namespace RimRogue
             boughtPsycasts.Clear();
             foreach(var active in previousBoard.active)
             {
+                LogTrial(active,TrialOutcome.Expired,"Life ended before completion");
                 if(Trial.Get(active.id)?.Dark==true)EndDark(active);
                 else if(Trial.Get(active.id)?.Bio==true) EndBio(active);
                 else if(Trial.Get(active.id)?.RoyalOrder==true) EndRoyal(active);
@@ -176,6 +177,7 @@ namespace RimRogue
             if (memory==null && hero!=null && wallet!=null && board.next==0) EnsureTrials();
             // Also catches deaths that produce no corpse, including off-map deaths.
             if (memory == null && hero != null && hero.Dead && !TrySecondChance()) RecordDeath(hero);
+            if (ShowRecaps()) return;
             if ((!openingPending && memory == null) || (boundary != null && Find.WindowStack.IsOpen(boundary))) return;
             boundary = new BoundaryWindow(this);
             Find.WindowStack.Add(boundary);

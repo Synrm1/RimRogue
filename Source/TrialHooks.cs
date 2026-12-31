@@ -14,6 +14,8 @@ namespace RimRogue
                 RogueRun.Live?.TrialCount("harvest",__1.stackCount);
                 if(ModsConfig.BiotechActive)RogueRun.Live?.BioHarvest(__0,__1.stackCount);
             }
+            else if(__0?.Faction==Faction.OfPlayer && __1!=null && RogueRun.Live is RogueRun run)
+                run.Rejected(run.Running("harvest"),__1.def.label,"Harvest an edible crop that provides nutrition.");
         }
         static void Recruited(Pawn __0,Faction __1)
         {
@@ -85,7 +87,11 @@ namespace RimRogue
                 CheckCommand("study","research performed");
                 CureResearch(amount);
             }
-            if(amount>0 && Running(key) is TrialState state && TrialTime(state)>0) state.progress+=amount;
+            if(amount>0 && Running(key) is TrialState state && TrialTime(state)>0)
+            {
+                state.progress+=amount;
+                state.lastRejected=null;
+            }
         }
         internal void TrialViolation(string key,string reason)
         {
@@ -100,6 +106,9 @@ namespace RimRogue
         {
             if(ResolvingInstantMiracle)
             {
+                foreach(var state in board.active)
+                    if(state.id is "recruits" or "raider" or "refuge")
+                        Rejected(state,pawn.LabelShort,"Recruitment by Miracle is excluded.");
                 // The rescue trial also polls the roster. Remove the pending
                 // rescue so it cannot bypass the exclusion on the next tick.
                 formerRaiders.Remove(pawn.thingIDNumber);
@@ -108,12 +117,15 @@ namespace RimRogue
             }
             BeliefRecruit(pawn);
             if(formerRaiders.Remove(pawn.thingIDNumber))MarkTrial("raider",pawn.thingIDNumber.ToString());
+            else if(Running("raider") is TrialState raider)
+                Rejected(raider,pawn.LabelShort,"Requires a different former enemy raider.");
             var trials=Running("refuge");
             if(trials!=null && trials.rescued.Remove(pawn.thingIDNumber) && !trials.recruits.Contains(pawn.thingIDNumber))
             {
                 trials.recruits.Add(pawn.thingIDNumber);
                 TrialCount("refuge",1);
             }
+            else if(trials!=null)Rejected(trials,pawn.LabelShort,"Rescue an unrelated outsider during this trial before recruiting them.");
             trials=Running("recruits");
             if(trials!=null && !trials.recruits.Contains(pawn.thingIDNumber))
             {
@@ -124,15 +136,28 @@ namespace RimRogue
         internal void TrialProduct(Thing item,RecipeDef recipe)
         {
             if(ActiveCount==0)return;
-            if(item is Pawn mech && recipe!=null && !recipe.mechResurrection && recipe.gestationCycles>0 &&
-                StarterMech.TierFor(recipe) is MechTier.High or MechTier.Ultra)
-                MarkTrial("heavymech",mech.thingIDNumber.ToString());
+            if(item is Pawn mech && recipe!=null)
+            {
+                if(recipe.mechResurrection)
+                {
+                    Rejected(Running("heavymech"),mech.def.label,"Requires a newly gestated mechanoid.");
+                    Rejected(Running("machines"),mech.def.label,"Requires a newly gestated mechanoid.");
+                }
+                else if(recipe.gestationCycles>0 && Running("heavymech") is TrialState heavy)
+                {
+                    if(StarterMech.TierFor(recipe) is MechTier.High or MechTier.Ultra)
+                        MarkTrial("heavymech",mech.thingIDNumber.ToString());
+                    else Rejected(heavy,mech.def.label,"Requires High or Ultra Mechtech.");
+                }
+            }
             Made(item,recipe);
             if(item.def==ThingDefOf.ComponentIndustrial)TrialCount("components",item.stackCount);
+            else if(item.def==ThingDefOf.ComponentSpacer)
+                Rejected(Running("components"),item.def.label,"Requires standard industrial components.");
             if(item.def.IsMedicine)TrialCount("medicine",item.stackCount);
-            if(!item.TryGetQuality(out var q)) return;
-            if(q>=QualityCategory.Masterwork)TrialCount("master",1);
-            if(q==QualityCategory.Legendary)TrialCount("legend",1);
+            if(!item.TryGetQuality(out _))return;
+            if(Running("master") is TrialState master && MeetsGrade(master,item,QualityCategory.Masterwork))TrialCount("master",1);
+            if(Running("legend") is TrialState legend && MeetsGrade(legend,item,QualityCategory.Legendary))TrialCount("legend",1);
         }
     }
 }

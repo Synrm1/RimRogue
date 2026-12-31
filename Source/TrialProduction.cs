@@ -15,9 +15,11 @@ namespace RimRogue
             d.IsWithinCategory(ThingCategoryDefOf.ArmorHeadgear));
 
         // Preview and credit use the finished item's tech level, never the bench's.
-        private static bool FitsOrder(Trial t,ThingDef d)
+        private static bool FitsOrder(Trial t,ThingDef d) =>
+            (t.requiredTech==TechLevel.Undefined || d.techLevel==t.requiredTech) && OrderCategory(t,d);
+
+        private static bool OrderCategory(Trial t,ThingDef d)
         {
-            if(t.requiredTech!=TechLevel.Undefined && d.techLevel!=t.requiredTech) return false;
             if(t.WeaponOrder) return d.IsWeapon;
             if(t.ArmorOrder) return IsArmorPiece(d);
             if(t.id=="tailor") return d.IsApparel && !IsArmorPiece(d) && !d.IsWithinCategory(ThingCategoryDefOf.ApparelUtility);

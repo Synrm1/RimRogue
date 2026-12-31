@@ -97,8 +97,12 @@ namespace RimRogue
         }
         static void AfterTrade(bool __result,bool __0,float __state)
         {
-            if(!__result || !__0 || TradeSession.giftMode)return;
+            if(!__result || !__0)return;
             var run=RogueRun.Live;
+            if(__state<=0 && run?.Running("sales") is TrialState sales)
+                run.Rejected(sales,"Trade",TradeSession.giftMode ? "Gifts do not count as sales." :
+                    TradeSession.TradeCurrency!=TradeCurrency.Silver ? "Requires sales for silver." : "Sell goods to the trader.");
+            if(TradeSession.giftMode)return;
             run?.TrialViolation("embargo","trade completed");
             run?.CheckCommand("trade","trade completed");
             run?.TrialCount("sales",__state);
@@ -126,14 +130,17 @@ namespace RimRogue
         static void AfterConversion(Pawn ___pawn,Ideo __0,Ideo __state)
         {
             var run=RogueRun.Live;
-            if(run==null || run.AssigningTrialFaith || run.ResolvingInstantMiracle || run.Running("convert")==null || __state==null || __state==__0 || __0==null ||
+            if(run==null || run.AssigningTrialFaith || run.Running("convert") is not TrialState trial || __state==null || __state==__0 || __0==null ||
                 ___pawn==run.Hero || ___pawn.Ideo!=__0 || __0!=run.Hero.Ideo || ___pawn.MapHeld==null)return;
-            run.MarkTrial("convert",___pawn.thingIDNumber.ToString());
+            if(run.ResolvingInstantMiracle)run.Rejected(trial,___pawn.LabelShort,"Conversions by Miracle are excluded.");
+            else if(trial.milestones.Contains(___pawn.thingIDNumber.ToString()))run.Rejected(trial,___pawn.LabelShort,"This pawn already counted.");
+            else run.MarkTrial("convert",___pawn.thingIDNumber.ToString());
         }
         static void RitualResult(LordJob_Ritual __1,RitualOutcomePossibility __result)
         {
-            if(__result?.Positive==true && __1?.lord?.faction==Faction.OfPlayer && __1.Ritual?.ideo!=null)
-                RogueRun.Live?.MarkTrial("ritual",__1.lord.loadID.ToString());
+            if(__result==null || __1?.lord?.faction!=Faction.OfPlayer || __1.Ritual?.ideo==null || RogueRun.Live is not RogueRun run)return;
+            if(__result.Positive)run.MarkTrial("ritual",__1.lord.loadID.ToString());
+            else run.Rejected(run.Running("ritual"),"Ritual","Requires a positive outcome.");
         }
         static void QuestHonor(QuestPart_GiveRoyalFavor __instance,Signal __0)
         {

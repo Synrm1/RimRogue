@@ -64,6 +64,10 @@ Every Rim Rogue tab has a celestial banner, including the subtabs under Items, Q
 
 ## Ending a life
 
+The end-of-life report shows the world, time survived, cause of death or departure, companions recruited and lost, trial outcomes and total permanent MP earned. **Greatest trial** highlights the highest rarity you completed. The largest permanent MP payout breaks a tie. Press **Esc** or **Continue to setup** to dismiss the report immediately.
+
+Between lives, **Review next life** beside **Begin life** opens an optional summary. Check starting RP, available MP, daily recovery, traits, passions, scenario, biome, cave preference and ideology. The review also shows applicable inherited powers, endogenes, challenges, contracts, mechanoids and vault contents. **Back to setup** lets you change your choices. Reviewing does not spend points.
+
 To end a run early, open **Rim Rogue → Overview → Force reincarnate**. Confirming ends the current life and opens the usual between-lives menu. Change your traits, passions or other choices, then select **Begin life** when ready. Normal inheritance and vault storage apply. Unfinished trials expire without rewards. Cancel the confirmation to continue the current life unchanged.
 
 If the vault has space and is accessible, the confirmation flags equipped or carried stacks worth at least 500 silver, unique weapons and masterwork or legendary gear. **Review vault** returns to the Vault tab with the life still running. You choose what to store.

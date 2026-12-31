@@ -19,6 +19,8 @@
 
 You start with **0 permanent MP** and **0 RP** before drawbacks. Open **Rim Rogue → Quests → Rogue Trials** to choose your first task. Pin it to the map to track progress while you play.
 
+Use **Locate** on an active trial to jump to a visible target. Check **Didn’t count** for feedback on a rejected action. Expand **History → Trial record** to see outcomes, permanent MP and bonus items for the current life. Older lives have their own records.
+
 | Resource | How it works |
 | --- | --- |
 | **Max Points (MP)** | Trials, Colony Legacy and story endings award permanent MP. It carries across lives until prestige. Drawbacks grant temporary MP while selected. |
@@ -26,6 +28,8 @@ You start with **0 permanent MP** and **0 RP** before drawbacks. Open **Rim Rogu
 | **Trait and quest slots** | Each required ending grants one extra slot of each kind on its first completion. Repeating an ending still pays permanent MP. |
 
 To end a run early, use **Overview → Force reincarnate**. Review your [vault](docs/story.md#ship-launch) first. The [reincarnation save setting](docs/rebirth.md#reincarnation-saves) lets you reuse one checkpoint per playthrough.
+
+Your [end-of-life report](docs/rebirth.md#ending-a-life) summarizes the colony and its trials. Between lives, **Review next life** shows your balance, landing preferences, inheritance and restrictions before you start.
 
 ## Rogue Trials
 

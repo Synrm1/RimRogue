@@ -139,16 +139,22 @@ namespace RimRogue
         {
             if(item==null || board.active.Count==0)return;
             var d=item.def;
-            if(AnomalySerum(d)){TrialCount("an017",item.stackCount);MarkTrial("an020",d.defName);}
+            if(AnomalySerum(d)){TrialCount("an017",item.stackCount);MarkDistinct("an020",d,"Produce a different kind of anomalous serum.");}
             if(MadnessWeapon(d))TrialCount("an022",item.stackCount);
-            if(!item.TryGetQuality(out var quality))return;
-            if(DarkNamed(d,"VoidSculpture") && Running("an018") is TrialState art && quality>=art.minQuality)art.progress++;
-            if(d.IsWeapon && Running("an021") is TrialState guns && quality>=guns.minQuality &&
-                (DarkNamed(d,"Hellcat") || DarkNamed(d,"Incinerator")))
+            if(Running("an018") is TrialState art && DarkNamed(d,"VoidSculpture") && MeetsGrade(art,item,art.minQuality))
+            {
+                art.progress++;
+                art.lastRejected=null;
+            }
+            if(d.IsWeapon && Running("an021") is TrialState guns &&
+                (DarkNamed(d,"Hellcat") || DarkNamed(d,"Incinerator")) && MeetsGrade(guns,item,guns.minQuality))
             {
                 DarkOnce(guns,DarkNamed(d,"Hellcat")?"rifle":"flamer");
                 guns.bioStage++;
+                float before=guns.progress;
                 guns.progress=Math.Min(guns.bioStage,guns.milestones.Count<2 ? guns.goal-1 : guns.goal);
+                if(guns.progress>before)guns.lastRejected=null;
+                else Rejected(guns,d.label,"Still requires "+(guns.milestones.Contains("rifle") ? "an incinerator." : "a hellcat rifle."));
             }
         }
     }

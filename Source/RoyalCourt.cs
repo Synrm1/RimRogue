@@ -101,23 +101,36 @@ namespace RimRogue
         {
             if(ActiveCount==0 || item==null)return;
             var d=item.def;
-            if(Running("rcbanquet") is TrialState meal && CourtMeal(d) && TrialTime(meal)>0)
-                meal.courtMeals+=item.stackCount;
-            if(!item.TryGetQuality(out var grade))return;
-            if(Running("rcmusic") is TrialState music && grade>=music.minQuality && CourtInstrument(d))
-                MarkTrial(music.id,d.defName);
-            if(Running("rcattire") is TrialState attire && grade>=attire.minQuality && CourtClothes(d))
-                TrialCount(attire.id,item.stackCount);
-            if(Running("rccommission") is not TrialState order || TrialTime(order)==0 || grade<QualityCategory.Excellent)return;
-            if(PrestigePiece(d))
+            if(Running("rcbanquet") is TrialState meal && IsMeal(d) && TrialTime(meal)>0)
+            {
+                if(CourtMeal(d)){meal.courtMeals+=item.stackCount;meal.lastRejected=null;}
+                else Rejected(meal,d.label,"Requires Lavish meals.");
+            }
+            if(Running("rcmusic") is TrialState music && CourtInstrument(d) && MeetsGrade(music,item,music.minQuality))
+                MarkDistinct(music.id,d,"This instrument already counted.");
+            if(!d.IsApparel)return;
+            if(Running("rcattire") is TrialState attire)
+            {
+                if(!CourtClothes(d))Rejected(attire,d.label,"Requires royal clothing recognized by a title or royal apparel tag.");
+                else if(MeetsGrade(attire,item,attire.minQuality))TrialCount(attire.id,item.stackCount);
+            }
+            if(Running("rccommission") is not TrialState order || TrialTime(order)==0)return;
+            bool prestige=PrestigePiece(d);
+            if(!prestige && !CourtClothes(d))return;
+            if(!MeetsGrade(order,item,prestige ? QualityCategory.Excellent : QualityCategory.Masterwork))return;
+            float before=order.progress;
+            if(prestige)
             {
                 string key=SuitKey(d);
                 string part=(Helmet(d)?"helm/":"suit/")+key;
                 if(!order.milestones.Contains(part))order.milestones.Add(part);
                 if(order.milestones.Contains("helm/"+key) && order.milestones.Contains("suit/"+key))order.fought=true;
             }
-            else if(grade>=QualityCategory.Masterwork && CourtClothes(d))order.hurt=true;
+            else order.hurt=true;
             order.progress=(order.fought ? 2 : order.milestones.Count>0 ? 1 : 0)+(order.hurt ? 1 : 0);
+            if(order.progress>before)order.lastRejected=null;
+            else Rejected(order,d.label,!prestige ? "Royal garment already counted." :
+                order.fought ? "Matching set already counted." : "Requires a matching suit and helmet.");
         }
 
         private string CourtRequirement(Trial t,Map map)

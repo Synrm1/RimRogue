@@ -69,14 +69,20 @@ namespace RimRogue
 
         private void BeliefProduct(Thing item)
         {
-            if(Running("if11") is TrialState shrine && FaithAltar(item.def) && SacredBuilding(item,shrine.belief))
-                MarkTrial(shrine.id,item.thingIDNumber.ToString());
-            if(Running("if14") is not TrialState order || !item.TryGetQuality(out var grade) || grade<order.minQuality)return;
+            if(Running("if11") is TrialState shrine && FaithAltar(item.def))
+            {
+                if(SacredBuilding(item,shrine.belief))MarkTrial(shrine.id,item.thingIDNumber.ToString());
+                else Rejected(shrine,item.def.label,"Requires an altar or ideogram of the trial’s faith.");
+            }
+            if(Running("if14") is not TrialState order)return;
             var faith=order.belief;
             if(faith==null)return;
-            if(item.def==faith.RitualSeatDef || item.def.ritualFocus!=null || SacredBuilding(item,faith) &&
-               (IsArtwork(item.def) || faith.HasPreceptForBuilding(item.def)))
-                MarkTrial(order.id,item.thingIDNumber.ToString());
+            if(item.def==faith.RitualSeatDef || item.def.ritualFocus!=null || (IsArtwork(item.def) ||
+                faith.HasPreceptForBuilding(item.def)) && SacredBuilding(item,faith))
+            {
+                if(MeetsGrade(order,item,order.minQuality))MarkTrial(order.id,item.thingIDNumber.ToString());
+            }
+            else if(IsArtwork(item.def))Rejected(order,item.def.label,"Requires sacred art of the trial’s faith.");
         }
 
         private static void CheckTemple(TrialState s)

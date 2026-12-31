@@ -102,7 +102,11 @@ namespace RimRogue
                 var pages=VisiblePages(first);
                 if (!pages.Contains(page)) SelectPage(pages[0]);
                 var legacyTabs = page == "Legacy" ? LegacyTabs() : null;
-                var ideologyRow = new Rect(0,r.yMax-39,r.width-232,38);
+                float beginWidth=first ? 220 : Math.Min(188,r.width*.26f);
+                var begin=new Rect(r.xMax-beginWidth,r.yMax-39,beginWidth,38);
+                float reviewWidth=Math.Min(152,r.width*.22f);
+                var review=new Rect(begin.x-reviewWidth-8,begin.y,reviewWidth,38);
+                var ideologyRow=new Rect(0,begin.y,review.x-12,38);
                 var sky = HeaderSky(first, ideologyRow);
                 RogueUI.Backdrop(r, first ? Sky.Living : Sky.Between);
                 RogueUI.Header(new Rect(0, 0, r.width, 80), run, first ? "RIM ROGUE  /  ARCHOTECH IMPRINT" : "RIM ROGUE  /  BETWEEN LIVES", sky);
@@ -123,15 +127,19 @@ namespace RimRogue
                 else if(page=="Biome") Biomes(area);
                 else if(page!="Passions") Upgrades(area);
                 else Passions(r,first);
-                if (!first && ModsConfig.IdeologyActive)
-                    IdeologyChoice(ideologyRow);
+                if (!first)
+                {
+                    if (ModsConfig.IdeologyActive) IdeologyChoice(ideologyRow);
+                    if (RogueUI.Button(review,"Review next life",hint:"Check your starting balance, landing and inheritance."))
+                        ReviewNextLife();
+                }
                 if (page=="Guide")
                 {
                     RogueUI.Label(new Rect(0,r.yMax-39,r.width-230,38),"Choose upgrades before you enter the colony.",RogueUI.Muted);
                     if (RogueUI.Button(new Rect(r.width-220,r.yMax-39,220,38),"Choose upgrades",selected:true))
                         SelectPage("Passions");
                 }
-                else if(RogueUI.Button(new Rect(r.width-220,r.yMax-39,220,38), first ? "Enter colony" : "Begin life "+(run.Life+1), selected:true))
+                else if(RogueUI.Button(begin, first ? "Enter colony" : "Begin life "+(run.Life+1), selected:true))
                 {
                     if(first)
                     {

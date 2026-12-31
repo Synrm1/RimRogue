@@ -409,6 +409,7 @@ namespace RimRogue
         internal int start, mapId, origin, wave, nextWave, holdSince=-1, goal=-1, duration;
         internal double scale;
         internal string id;
+        internal string lastRejected;
         internal float progress, wealth, threat, raidPoints;
         internal bool hurt, fought, pinned, warned;
         internal int linkBaseline, lastRiskNotice, emperorStart=-1;
@@ -424,6 +425,7 @@ namespace RimRogue
         public void ExposeData()
         {
             Scribe_Values.Look(ref id,"active");
+            Scribe_Values.Look(ref lastRejected,"lastRejected");
             if(Trial.Get(id)?.Dark==true)ExposeDark();
             if(Trial.Get(id)?.Bio==true)ExposeBio();
             if(Trial.Get(id)?.IdeologyOrder==true)ExposeIdeologyOrder();

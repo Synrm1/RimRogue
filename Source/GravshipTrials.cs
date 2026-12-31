@@ -75,7 +75,7 @@ namespace RimRogue
             }
             if(Running("harbor") is TrialState pursuit)
                 HunterLanding(pursuit,destination);
-            MarkTrial("nomad",destination.Biome?.defName);
+            MarkDistinct("nomad",destination.Biome,"This biome already counted.");
             if(!GravshipInFlight)return;
             int from=board.flightFrom;
             int elapsed=Math.Max(0,Now-board.flightStart);

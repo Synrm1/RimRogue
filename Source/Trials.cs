@@ -358,7 +358,9 @@ namespace RimRogue
         internal void AbandonTrial(Trial t)
         {
             if(t==null || Running(t.id) is not TrialState state)return;
+            int before=wallet.rp;
             ApplyForfeit(t,state);
+            LogForfeit(state,before-wallet.rp);
             FinishTrial(state,false,"abandoned");
         }
 
@@ -377,6 +379,7 @@ namespace RimRogue
             if(suppressed && !SuspendsPowers && !hero.Dead && memory==null) ApplyUpgrades(hero,wallet,true);
             if(!success)
             {
+                if(why!="abandoned") LogTrial(last,TrialOutcome.Failed,why);
                 Messages.Message(t.title+" failed  ·  "+why+".",MessageTypeDefOf.NegativeEvent,false);
                 return;
             }

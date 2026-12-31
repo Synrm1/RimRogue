@@ -47,8 +47,20 @@ namespace RimRogue
             foreach(var pack in RogueRun.LooseGeneItems<Genepack>(__instance.Map))
                 if(!__state.packs.Contains(pack) && pack.GeneSet!=null)
                 {
-                    if(__state.donor?.genes!=null)RogueRun.Live?.MarkTrial("bt27",RogueRun.Genotype(__state.donor));
-                    foreach(var gene in pack.GeneSet.GenesListForReading)RogueRun.Live?.MarkTrial("extract",gene.defName);
+                    var run=RogueRun.Live;
+                    if(run==null)return;
+                    if(__state.donor?.genes!=null && run.Running("bt27") is TrialState donors)
+                    {
+                        string type=RogueRun.Genotype(__state.donor);
+                        if(donors.milestones.Contains(type))run.Rejected(donors,__state.donor.LabelShort,"This xenotype already counted.");
+                        else run.MarkTrial(donors.id,type);
+                    }
+                    if(run.Running("extract") is TrialState extracts)
+                    {
+                        int before=extracts.milestones.Count;
+                        foreach(var gene in pack.GeneSet.GenesListForReading)run.MarkTrial(extracts.id,gene.defName);
+                        if(before==extracts.milestones.Count)run.Rejected(extracts,"Genepack","No new genes. Extract a different gene.");
+                    }
                 }
         }
 
@@ -61,8 +73,16 @@ namespace RimRogue
                 if(!__state.Contains(germ))
                 {
                     RogueRun.Live?.BioAssembly(__instance,germ);
-                    if(RogueRun.Live?.Running("designer") is TrialState state && germ.GeneSet?.GenesListForReading.Count>=state.goal)
-                        state.recruits.Add(germ.thingIDNumber);
+                    if(RogueRun.Live?.Running("designer") is TrialState state)
+                    {
+                        int count=germ.GeneSet?.GenesListForReading.Count??0;
+                        if(count>=state.goal)
+                        {
+                            state.recruits.Add(germ.thingIDNumber);
+                            state.lastRejected=null;
+                        }
+                        else RogueRun.Live.Rejected(state,"Xenogerm",$"Contains {count} genes. Requires {state.goal} or more.");
+                    }
                 }
         }
         private static void BeforeBioImplant(Pawn __0,out HashSet<GeneDef> __state)=>__state=RogueRun.Live?.Running("bt31")!=null ?
@@ -70,10 +90,15 @@ namespace RimRogue
         private static void TrialImplant(Pawn __0,Xenogerm __1,HashSet<GeneDef> __state)
         {
             if(__0!=null)RogueRun.Live?.BioImplanted(__0,__1,__state);
-            if(__0?.genes==null || __1==null || !(RogueRun.Live?.Running("designer") is TrialState state) ||
-                !state.recruits.Contains(__1.thingIDNumber))return;
+            if(__0?.genes==null || __1==null || !(RogueRun.Live?.Running("designer") is TrialState state))return;
+            if(!state.recruits.Contains(__1.thingIDNumber))
+            {
+                RogueRun.Live.Rejected(state,"Implant",$"Use a xenogerm assembled during this trial with at least {state.goal} genes.");
+                return;
+            }
             if(__1.GeneSet.GenesListForReading.Count(g=>__0.genes.Xenogenes.Any(x=>x.def==g))>=state.goal)
                 RogueRun.Live.TrialCount("designer",state.goal);
+            else RogueRun.Live.Rejected(state,"Implant",$"At least {state.goal} genes must transfer to the recipient.");
         }
 
         private static void TrialPsychicRitual(LordToil_PsychicRitual __instance)
@@ -81,7 +106,7 @@ namespace RimRogue
             var data=__instance.RitualData;
             if(data?.playerRitual==true && data.psychicRitual!=null && !data.psychicRitual.canceled)
             {
-                RogueRun.Live?.MarkTrial("darkscience",data.psychicRitual.def.defName);
+                RogueRun.Live?.MarkDistinct("darkscience",data.psychicRitual.def,"Perform a different psychic ritual.");
                 RogueRun.Live?.DarkRitual(data.psychicRitual);
             }
         }

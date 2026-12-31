@@ -85,6 +85,7 @@ namespace RimRogue
             SaveShopLists();
             SavePawnSettings();
             SaveCycles();
+            SaveTrialRecords();
             SaveEndings();
             Scribe_Values.Look(ref firstAge, "firstAge", -1L);
             Scribe_Values.Look(ref firstChrono, "firstChrono");
@@ -157,6 +158,7 @@ namespace RimRogue
         private void SaveLife()
         {
             SaveColony();
+            SaveRecaps();
             Scribe_Values.Look(ref started,"arrival",-1);
             Scribe_Values.Look(ref earnedMP,"earnedMP");
             Scribe_Values.Look(ref outcome,"lifeOutcome");
@@ -170,6 +172,9 @@ namespace RimRogue
             outcome = outcome ?? "Death";
             string legacy=ColonyLegacy();
             RecordCycleLife();
+            lifeReportPending=true;
+            reportIndex=History.Count;
+            departureTick=Now;
             wallet.history.Add("Life " + life + "  ·  " + game.World.info.name + "  ·  " +
                 (Math.Max(0, Now - started) / (double)GenDate.TicksPerDay).ToString("0.0") + " days\n" +
                 outcome + "  ·  +" + earnedMP + " permanent MP"+legacy);
@@ -242,7 +247,11 @@ namespace RimRogue
             if(casts.Length>0) milestone+="  ·  "+casts;
             if(empire) ending="Royal ascent (Empire)";
             if(deserters) ending="Royal ascent (Deserters)";
-            if(first) milestone+="  ·  +1 trait slot and +1 quest slot";
+            if(first)
+            {
+                milestone+="  ·  +1 trait slot and +1 quest slot";
+                QueueMilestone(story,ending,amount,casts);
+            }
             Messages.Message(ending + " · +" + amount + " permanent MP"+milestone+".",MessageTypeDefOf.PositiveEvent,false);
             if (!story.endsLife) return;
             EndStoryLife(ending);

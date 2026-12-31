@@ -39,6 +39,7 @@ namespace RimRogue
             if(state==null || key==null || state.milestones.Contains(key) || TrialTime(state)==0)return;
             state.milestones.Add(key);
             state.progress=state.milestones.Count;
+            state.lastRejected=null;
         }
 
         private void StartActivity(Trial t,TrialState state)
@@ -89,20 +90,22 @@ namespace RimRogue
             var def=item.def;
             if(def.IsWeapon) MarkTrial("jack","weapon");
             if(def.IsApparel) MarkTrial("jack","apparel");
-            if(item.TryGetQuality(out var quality))
-                foreach(var state in board.active)
-                {
-                    var order=Trial.Get(state.id);
-                    if(order?.GradedOrder==true && quality>=state.minQuality && FitsOrder(order,def))
-                        TrialCount(state.id,item.stackCount);
-                }
+            foreach(var state in board.active)
+            {
+                var order=Trial.Get(state.id);
+                if(order?.GradedOrder==true)GradedProduct(state,order,item);
+            }
             if(IsMeal(def))
             {
                 MarkTrial("jack","meal");
-                if(Running("feast") is TrialState feast && def.ingestible.preferability>=Trial.MealTier(feast.minQuality))
+                if(Running("feast") is TrialState feast)
                 {
+                    var tier=Trial.MealTier(feast.minQuality);
                     // Pemmican is marked MealSimple but a single cook produces 16 pieces.
-                    TrialCount("feast",def==ThingDefOf.Pemmican ? item.stackCount/16f : item.stackCount);
+                    if(def.ingestible.preferability>=tier)
+                        TrialCount("feast",def==ThingDefOf.Pemmican ? item.stackCount/16f : item.stackCount);
+                    else Rejected(feast,def.label,tier==FoodPreferability.MealLavish ? "Requires Lavish meals." :
+                        tier==FoodPreferability.MealFine ? "Requires Fine meals or better." : "Requires Simple meals or better.");
                 }
             }
             if(IsArtwork(def)) MarkTrial("jack","art");

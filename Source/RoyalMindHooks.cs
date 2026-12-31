@@ -195,7 +195,11 @@ namespace RimRogue
         {
             if(!MindPawn(pawn) || d==null)return;
             TrialCount("rmExercise",1);
-            if(Running("rmWords")!=null && !HostilePsycast(d))MarkTrial("rmWords",d.defName);
+            if(Running("rmWords") is TrialState words)
+            {
+                if(HostilePsycast(d))Rejected(words,d.label,"Requires noncombat psycasts.");
+                else MarkDistinct(words.id,d,"This psycast already counted.");
+            }
             TrialCount("rmHeat",(pawn.psychicEntropy?.EntropyValue??0)-before);
             BattleCast(pawn,d,aim);
             OnRoyalPsycast(pawn,d.defName);

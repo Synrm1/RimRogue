@@ -31,7 +31,7 @@ namespace RimRogue
         private int expandedLife=-1, legacyPreviewTick=-1;
         private RogueRun legacyPreviewOwner;
         private RogueRun.LegacyReport legacyPreview;
-        private bool showLegacyMembers=true;
+        private bool showLegacyMembers=true, showCurrentTrials, showPastTrials;
 
         private const string LegacyRules=
             "Companions must survive at least 60 days in the colony. Each milestone counts once per companion this life."+
@@ -51,7 +51,7 @@ namespace RimRogue
             int tick=Find.TickManager.TicksGame;
             if(legacyPreviewOwner!=owner || legacyPreview==null || legacyPreviewTick!=tick/60)
             {
-                if(legacyPreviewOwner!=owner) { expandedLife=-1; showLegacyMembers=true; }
+                if(legacyPreviewOwner!=owner) { expandedLife=-1; showLegacyMembers=true; showCurrentTrials=showPastTrials=false; }
                 legacyPreview=owner.ProjectLegacy();
                 legacyPreviewOwner=owner;
                 legacyPreviewTick=tick/60;
@@ -73,6 +73,28 @@ namespace RimRogue
                 rows.Add((new Rect(0,y,width,height),text,key,heading,color));
                 y+=height+4;
             }
+            void TrialsFor(int index,bool currentLife)
+            {
+                var records=owner.RecordsFor(index).ToList();
+                if(!currentLife && records.Count==0) return;
+                bool expanded=currentLife ? showCurrentTrials : showPastTrials;
+                string title=(expanded ? "−  " : "+  ")+"Trial record"+(currentLife ? "  ·  This life" : "");
+                foreach(TrialOutcome result in Enum.GetValues(typeof(TrialOutcome)))
+                {
+                    int count=records.Count(e=>e.result==result);
+                    if(count>0) title+="  ·  "+count+" "+result.ToString().ToLowerInvariant();
+                }
+                Row(title,RogueUI.Gold,true,currentLife ? -2 : -3);
+                if(!expanded) return;
+                if(records.Count==0) Row("Completed, failed and abandoned trials will appear here.",RogueUI.Muted);
+                for(int j=records.Count-1;j>=0;j--)
+                {
+                    var record=records[j];
+                    Row(record.Caption,record.result==TrialOutcome.Completed ? tierColors[(int)record.tier] :
+                        record.result==TrialOutcome.Failed ? RogueUI.Crimson : RogueUI.Muted);
+                }
+            }
+            TrialsFor(list.Count,true);
             string current=(showLegacyMembers ? "−  " : "+  ")+"This life  ·  "+report.eligible+" eligible  ·  Peak population "+owner.PeakPopulation;
             if(report.nextName!=null)
                 current+="\n"+report.nextName+" qualifies in "+RogueRun.LegacyReport.DaysLeft(report.nextTicks)+".";
@@ -95,7 +117,11 @@ namespace RimRogue
                 if(details<0) { Row(entry,RogueUI.Muted,false,i);continue; }
                 bool open=expandedLife==i;
                 Row((open ? "−  " : "+  ")+entry.Substring(0,details),RogueUI.Muted,true,i);
-                if(open)Row(entry.Substring(details+1),Color.white);
+                if(open)
+                {
+                    TrialsFor(i,false);
+                    Row(entry.Substring(details+1),Color.white);
+                }
             }
             Widgets.BeginScrollView(r,ref journal,new Rect(0,0,width,Math.Max(r.height,y)));
             foreach(var row in rows)
@@ -112,8 +138,10 @@ namespace RimRogue
                 if(!row.heading)continue;
                 Widgets.DrawHighlightIfMouseover(row.box);
                 if(!Widgets.ButtonInvisible(row.box))continue;
-                if(row.key<0) showLegacyMembers=!showLegacyMembers;
-                else expandedLife=expandedLife==row.key ? -1 : row.key;
+                if(row.key==-2) showCurrentTrials=!showCurrentTrials;
+                else if(row.key==-3) showPastTrials=!showPastTrials;
+                else if(row.key==-1) showLegacyMembers=!showLegacyMembers;
+                else { expandedLife=expandedLife==row.key ? -1 : row.key; showPastTrials=false; }
             }
             Widgets.EndScrollView();
         }

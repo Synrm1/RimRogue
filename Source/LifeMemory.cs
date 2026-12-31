@@ -277,6 +277,7 @@ namespace RimRogue
         private bool forced;
         private GeneDef gene;
         internal TraitDef Def => def;
+        internal string ReviewLabel => def?.degreeDatas?.FirstOrDefault(d=>d.degree==degree)?.LabelCap.ToString() ?? def?.label ?? def?.defName;
         internal bool FromGene => gene != null;
         internal bool AnomalyBenefit => !FromGene && RogueRun.Anomaly(def) &&
             def.degreeDatas.Any(d=>d.degree==degree && RogueRun.TraitPrice(def,d)>0);

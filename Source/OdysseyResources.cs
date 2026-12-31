@@ -58,7 +58,7 @@ namespace RimRogue
                     if(d==null || !(d.IsWithinCategory(ThingCategoryDefOf.Fish) || d==ThingDefOf.Fish_Toxfish ||
                         water?.CommonFishIncludingExtras.Contains(d)==true || water?.UncommonFish.Contains(d)==true))continue;
                     run.TrialCount("fishcatch",item.stackCount);
-                    run.MarkTrial("fishspecies",d.defName);
+                    run.MarkDistinct("fishspecies",d,"This species already counted.");
                 }
             }
 

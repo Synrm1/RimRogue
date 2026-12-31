@@ -78,24 +78,51 @@ namespace RimRogue
             if(item==null || ActiveCount==0)return;
             BeliefProduct(item);
             var d=item.def;
-            if(Running("wararms")!=null && IndustrialGun(d))MarkTrial("wararms",d.defName);
-            if(Running("bionics")!=null && IsBionic(d))TrialCount("bionics",item.stackCount);
+            if(Running("wararms") is TrialState arms && d.IsWeapon)
+            {
+                if(IndustrialGun(d))MarkDistinct(arms.id,d,"This weapon type already counted. Craft a different type.");
+                else Rejected(arms,d.label,d.IsRangedWeapon ? "Requires Industrial technology or higher." :
+                    "Requires a ranged weapon of Industrial technology or higher.");
+            }
+            if(Running("bionics") is TrialState parts)
+            {
+                if(IsBionic(d))TrialCount(parts.id,item.stackCount);
+                else if(d.IsWithinCategory(ThingCategoryDefOf.BodyParts))Rejected(parts,d.label,"Requires the bionic body parts category.");
+            }
             if(Running("brew")!=null && Alcoholic(d))TrialCount("brew",item.stackCount);
             if(Running("treasure") is TrialState best && TrialTime(best)>0)
-                best.progress=Math.Max(best.progress,item.MarketValue);
-            if(Running("powersuit") is TrialState suit && TrialTime(suit)>0 && PoweredArmor(d))
             {
+                float value=item.MarketValue;
+                if(value>best.progress){best.progress=value;best.lastRejected=null;}
+                else Rejected(best,d.label,$"Worth {value:N0} silver each. Best single item so far is {best.progress:N0}.");
+            }
+            if(Running("powersuit") is TrialState suit && TrialTime(suit)>0 && IsArmorPiece(d))
+            {
+                if(!PoweredArmor(d))Rejected(suit,d.label,"Requires Spacer armor or higher.");
+                else RecordSuitPiece(suit,d);
+            }
+            if(Running("golden")==null && Running("masterall")==null)return;
+            var piece=SetPiece(d);
+            if(piece==null)return;
+            foreach(var order in board.active)
+            {
+                if(order.id is not ("golden" or "masterall"))continue;
+                if(order.milestones.Contains(piece))Rejected(order,d.label,"Already counted the "+piece+" category.");
+                else if(MeetsGrade(order,item,order.id=="golden" ? QualityCategory.Masterwork : QualityCategory.Legendary))
+                    MarkTrial(order.id,piece);
+            }
+        }
+
+        private void RecordSuitPiece(TrialState suit,ThingDef d)
+        {
                 string key=SuitKey(d);
                 bool head=Helmet(d);
                 string record=(head?"head/":"body/")+key;
                 if(!suit.milestones.Contains(record))suit.milestones.Add(record);
-                suit.progress=Math.Max(suit.progress,suit.milestones.Contains((head?"body/":"head/")+key) ? 2 : 1);
-            }
-            if(!item.TryGetQuality(out var grade) || grade<QualityCategory.Masterwork)return;
-            var piece=SetPiece(d);
-            if(piece==null)return;
-            MarkTrial("golden",piece);
-            if(grade==QualityCategory.Legendary)MarkTrial("masterall",piece);
+                float before=suit.progress;
+                suit.progress=Math.Max(before,suit.milestones.Contains((head?"body/":"head/")+key) ? 2 : 1);
+                if(suit.progress>before)suit.lastRejected=null;
+                else Rejected(suit,d.label,"Make the matching "+(head ? "suit." : "helmet."));
         }
 
         private static string WorkshopRemaining(TrialState state)
@@ -104,7 +131,8 @@ namespace RimRogue
             {
                 case "golden":case "masterall":return "Still needed  ·  "+string.Join(", ",SetPieces.Except(state.milestones));
                 case "powersuit":return state.progress==0 ? "Craft a matching suit and helmet" : "Complete a matching pair";
-                case "wararms":return "Distinct weapons  ·  "+string.Join(", ",state.milestones.Select(k=>DefDatabase<ThingDef>.GetNamedSilentFail(k)?.label ?? k));
+                case "wararms":return state.milestones.Count==0 ? "Each weapon type counts once." :
+                    "Distinct weapons  ·  "+string.Join(", ",state.milestones.Select(k=>DefDatabase<ThingDef>.GetNamedSilentFail(k)?.label ?? k));
                 default:return null;
             }
         }
