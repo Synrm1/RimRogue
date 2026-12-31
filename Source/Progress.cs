@@ -62,6 +62,7 @@ namespace RimRogue
         internal int EndingSlots => StoryGoal.All.Count(s=>s.Wins(this)>0);
         internal string scenario;
         internal string biome;
+        internal bool preferCaves;
         internal List<string> history = new List<string>();
         // Inherent traits are separate from the MP and Shard shops and survive prestige.
         internal List<RememberedTrait> innateTraits = new List<RememberedTrait>();
@@ -100,6 +101,7 @@ namespace RimRogue
             Scribe_Values.Look(ref startWithMechlink, "startWithMechlink");
             Scribe_Values.Look(ref scenario, "scenarioChoice");
             Scribe_Values.Look(ref biome, "biomeChoice");
+            Scribe_Values.Look(ref preferCaves, "preferCaves", false);
             Scribe_Collections.Look(ref upgrades, "upgrades", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref innateTraits, "innateTraits", LookMode.Deep);
             Scribe_Collections.Look(ref peakSkillLevels,"peakSkillLevels",LookMode.Value,LookMode.Value);
@@ -174,6 +176,7 @@ namespace RimRogue
             wallet.deposit = 0;
             wallet.scenario = null;
             wallet.biome = null;
+            wallet.preferCaves = false;
             wallet.rp = 0;
         }
 

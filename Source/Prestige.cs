@@ -83,6 +83,7 @@ namespace RimRogue
             wallet.nextChallenges.Clear();
             wallet.deposit=0;
             wallet.scenario=wallet.biome=null;
+            wallet.preferCaves=false;
             wallet.mp=500;
             wallet.rp=0;
             string title="Prestige "+PrestigeCount+"  ·  Apotheosis";

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -12,69 +13,142 @@ namespace RimRogue
     {
         private string biomeNotice;
         private bool BiomesUnlocked => wallet!=null && wallet.shipLaunches>0;
-        private static readonly HashSet<string> LandingBiomes=new HashSet<string>
-        {
-            "TemperateForest", "Grasslands", "AridShrubland", "BorealForest", "TropicalRainforest",
-            "TemperateSwamp", "Desert", "TropicalSwamp", "ColdBog", "Tundra", "Glowforest",
-            "Scarlands", "GlacialPlain", "ExtremeDesert", "LavaField", "IceSheet", "SeaIce"
-        };
+        private static bool SettlementBiome(BiomeDef biome) => biome!=null && biome.implemented &&
+            biome.canBuildBase && !biome.impassable && !biome.inVacuum && !biome.isBackgroundBiome;
 
-        private static bool Selectable(BiomeDef biome) => biome!=null && biome.implemented &&
-            biome.canBuildBase && !biome.impassable && LandingBiomes.Contains(biome.defName);
+        private static string BiomeName(BiomeDef biome) =>
+            string.IsNullOrEmpty(biome.label) ? biome.defName : biome.LabelCap.ToString();
+
+        private static List<BiomeDef> LandingBiomes()
+        {
+            var surface=Find.WorldGrid.Surface;
+            // Some mods paint biomes directly, bypassing natural biome generation.
+            // Also include natural biomes that happen to be absent from this world.
+            var present=new HashSet<BiomeDef>();
+            for(int i=0;i<surface.TilesCount;i++) present.Add(surface[i].PrimaryBiome);
+            var choices=new List<BiomeDef>();
+            foreach(var biome in DefDatabase<BiomeDef>.AllDefs.Where(SettlementBiome))
+            {
+                try
+                {
+                    if(present.Contains(biome) || (biome.generatesNaturally && biome.Worker.CanPlaceOnLayer(biome,surface)))
+                        choices.Add(biome);
+                }
+                catch(Exception ex)
+                {
+                    Log.WarningOnce("[Rim Rogue] Could not check surface generation for "+biome.defName+". "+ex,
+                        GenText.StableStringHash("RimRogueBiome"+biome.defName));
+                }
+            }
+            return choices.OrderBy(BiomeName).ThenBy(b=>b.defName).ToList();
+        }
+
         private string LandingSummary
         {
             get
             {
                 var b=DefDatabase<BiomeDef>.GetNamedSilentFail(wallet.biome??"");
-                if(!Selectable(b)) return "Random location";
-                return b.LabelCap.ToString();
+                return (SettlementBiome(b) ? BiomeName(b) : "Random location")+(wallet.preferCaves ? "  ·  Caves" : "");
             }
         }
 
         private void ChooseBiome(BiomeDef biome)
         {
-            if(!Between || !BiomesUnlocked || (biome!=null && !Selectable(biome)))return;
+            if(!Between || !BiomesUnlocked || (biome!=null && !SettlementBiome(biome))) return;
             wallet.biome=biome?.defName;
+        }
+
+        private void ToggleCaves()
+        {
+            if(Between && BiomesUnlocked) wallet.preferCaves=!wallet.preferCaves;
+        }
+
+        // Biomes! Caverns marks whole biomes as caves instead of adding a tile mutator.
+        private static bool CavernBiome(BiomeDef biome) =>
+            biome.modExtensions?.Any(e=>e?.GetType().FullName=="BiomesCore.DefModExtensions.BiomesMap" &&
+                e.GetType().GetField("isCavern")?.GetValue(e) is true)==true;
+
+        // Geological Landforms allows some otherwise impassable tiles only during
+        // player selection. Scope its picker context to the normal settlement check.
+        private static class GeologicalPicker
+        {
+            private static readonly Type Context=AppDomain.CurrentDomain.GetAssemblies()
+                .FirstOrDefault(a=>a.GetName().Name=="GeologicalLandforms")
+                ?.GetType("GeologicalLandforms.Patches.Patch_RimWorld_TileFinder+PlayerSelectingTileContext");
+            private static MethodInfo Step(string name) => Context?.GetMethod(name,
+                BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic,null,Type.EmptyTypes,null);
+            private static readonly MethodInfo Enter=Step("Prefix"), Exit=Step("Finalizer");
+
+            internal static bool Valid(PlanetTile tile)
+            {
+                if(tile.Tile.hilliness!=Hilliness.Impassable || Enter==null || Exit==null)
+                    return TileFinder.IsValidTileForNewSettlement(tile,null,false);
+                Enter.Invoke(null,null);
+                try { return TileFinder.IsValidTileForNewSettlement(tile,null,false); }
+                finally { Exit.Invoke(null,null); }
+            }
+        }
+
+        // Randomize within each preference without replacement. Sampling the entire
+        // planet at random can miss a rare biome with only a handful of valid sites.
+        private static PlanetTile PickSite(BiomeDef biome,bool caves)
+        {
+            var surface=Find.WorldGrid.Surface;
+            var caverns=caves ? new HashSet<BiomeDef>(DefDatabase<BiomeDef>.AllDefs.Where(CavernBiome)) : null;
+            var mountains=new List<int>();
+            var otherCaves=new List<int>();
+            var ordinary=new List<int>();
+            for(int i=0;i<surface.TilesCount;i++)
+            {
+                var t=surface[i];
+                if(biome!=null ? t.PrimaryBiome!=biome : !SettlementBiome(t.PrimaryBiome)) continue;
+                if(caves && (caverns.Contains(t.PrimaryBiome) || Find.World.HasCaves(t.tile)))
+                {
+                    if(t.hilliness==Hilliness.Mountainous) mountains.Add(i);
+                    else otherCaves.Add(i);
+                }
+                else if(biome!=null) ordinary.Add(i);
+            }
+            foreach(var candidates in new[]{mountains,otherCaves,ordinary})
+            {
+                while(candidates.Count>0)
+                {
+                    int index=Rand.Range(0,candidates.Count);
+                    var tile=surface[candidates[index]].tile;
+                    candidates[index]=candidates[candidates.Count-1];
+                    candidates.RemoveAt(candidates.Count-1);
+                    if(GeologicalPicker.Valid(tile)) return tile;
+                }
+            }
+            return PlanetTile.Invalid;
         }
 
         private static string ChooseLanding(GameInitData data,Wallet w)
         {
+            string choice=w.shipLaunches>0 ? w.biome : null;
+            bool caves=w.shipLaunches>0 && w.preferCaves;
+            w.biome=null;
+            w.preferCaves=false;
             // PostWorldGenerate may already have paired a tile with a scenario map
             // generator. Replacing it with a surface tile breaks orbital starts.
             if(data.startingTile.Valid && (data.mapGeneratorDef!=null || Find.Scenario.AllParts.Any(p=>p is ScenPart_ForcedMap)))
+                return choice!=null || caves ? "This scenario determines the landing site. Landing preferences skipped." : null;
+
+            var biome=choice==null ? null : DefDatabase<BiomeDef>.GetNamedSilentFail(choice);
+            var site=SettlementBiome(biome) ? PickSite(biome,caves) : PlanetTile.Invalid;
+            string notice=choice!=null && !site.Valid ? "Chosen biome unavailable. " : "";
+            if(!site.Valid && caves) site=PickSite(null,true);
+            if(site.Valid)
             {
-                bool hadChoice=w.biome!=null;
-                w.biome=null;
-                return hadChoice ? "This scenario determines the landing site. Biome selection skipped." : null;
+                data.startingTile=site;
+                var landed=site.Tile.PrimaryBiome;
+                notice+="Landing biome  ·  "+BiomeName(landed);
+                if(caves) notice+=CavernBiome(landed) || Find.World.HasCaves(site) ? "  ·  Caves" : "  ·  No valid cave site in this biome.";
+                return notice;
             }
-            if(w.shipLaunches>0 && w.biome!=null)
-            {
-                var biome=DefDatabase<BiomeDef>.GetNamedSilentFail(w.biome);
-                if(Selectable(biome))
-                {
-                    // A random sample of the whole planet can miss rare biomes. Draw from
-                    // matching surface tiles without replacement, then check settlement rules.
-                    var surface=Find.WorldGrid.Surface;
-                    var candidates=new List<int>();
-                    for(int i=0;i<surface.TilesCount;i++)
-                        if(surface[i].PrimaryBiome==biome)candidates.Add(i);
-                    while(candidates.Count>0)
-                    {
-                        int index=Rand.Range(0,candidates.Count);
-                        var tile=surface[candidates[index]].tile;
-                        candidates[index]=candidates[candidates.Count-1];
-                        candidates.RemoveAt(candidates.Count-1);
-                        if(!TileFinder.IsValidTileForNewSettlement(tile,null,false))continue;
-                        data.startingTile=tile;
-                        w.biome=null;
-                        return "Landing biome  ·  "+biome.LabelCap;
-                    }
-                }
-            }
-            bool missed=w.biome!=null;
-            w.biome=null;
             data.ChooseRandomStartingTile();
-            return missed ? "Chosen biome unavailable. Random landing selected for free." : null;
+            if(caves) notice+="No valid cave site. ";
+            return notice.Length>0 ? notice+"Random landing selected for free." : null;
         }
 
         private sealed partial class BoundaryWindow
@@ -82,14 +156,18 @@ namespace RimRogue
             private List<BiomeDef> landings;
             private void Biomes(Rect area)
             {
-                if(landings==null)
-                    landings=DefDatabase<BiomeDef>.AllDefs.Where(Selectable)
-                        .OrderBy(b=>b.label).ToList();
-                var random=new Rect(area.x,area.y,214,42);
+                if(landings==null) landings=LandingBiomes();
+                bool caves=run.wallet.preferCaves;
+                var random=new Rect(area.x,area.y,176,42);
                 if(RogueUI.Button(random,"Random location",true,run.wallet.biome==null))
                     run.ChooseBiome(null);
-                RogueUI.Label(new Rect(random.xMax+14,area.y,area.width-random.width-14,44),
-                    "All biomes are free. If your chosen biome has no valid site, you’ll land at a random location.",RogueUI.Muted);
+                var toggle=new Rect(random.xMax+8,area.y,132,42);
+                if(RogueUI.Button(toggle,caves ? "Caves  ·  On" : "Caves  ·  Off",true,caves,
+                    "Prefer mountainous caves, then other cave sites. If none fit, keep your chosen biome. Works with Random location."))
+                    run.ToggleCaves();
+                RogueUI.Label(new Rect(toggle.xMax+14,area.y,area.xMax-toggle.xMax-14,42),
+                    caves ? "Prefers mountain caves, then other caves. Your chosen biome takes priority." :
+                    "All biomes are free. If a biome is unavailable, you’ll land at a random location.",RogueUI.Muted);
                 var list=new Rect(area.x,area.y+56,area.width,area.height-56);
                 int cols=list.width>=700 ? 2 : 1;
                 int rows=(landings.Count+cols-1)/cols;
@@ -105,11 +183,16 @@ namespace RimRogue
                     Widgets.DrawBoxSolid(row,selected ? new Color32(45,83,83,255) : RogueUI.Panel);
                     if(selected) Widgets.DrawBoxSolid(new Rect(row.x,row.y,4,row.height),RogueUI.Cyan);
                     else Widgets.DrawHighlightIfMouseover(row);
-                    float labelWidth=width-(selected ? 108 : 24);
-                    RogueUI.Label(new Rect(row.x+12,row.y,labelWidth,row.height),b.LabelCap.ToString().Truncate(labelWidth),
+                    string name=BiomeName(b);
+                    string source=b.modContentPack?.IsOfficialMod==false ? b.modContentPack.Name : null;
+                    string tag=selected ? "Selected" : source;
+                    float tagWidth=selected ? 80 : (string.IsNullOrEmpty(tag) ? 0 : Mathf.Min(width*0.36f,140));
+                    float labelWidth=width-24-(tagWidth>0 ? tagWidth+8 : 0);
+                    RogueUI.Label(new Rect(row.x+12,row.y,labelWidth,row.height),name.Truncate(labelWidth),
                         selected ? RogueUI.Cyan : Color.white);
-                    if(selected) RogueUI.Label(new Rect(row.xMax-92,row.y,80,row.height),"Selected",RogueUI.Cyan,GameFont.Small,TextAnchor.MiddleRight);
-                    TooltipHandler.TipRegion(row,b.LabelCap+"\n\n"+b.description);
+                    if(tagWidth>0) RogueUI.Label(new Rect(row.xMax-tagWidth-12,row.y,tagWidth,row.height),
+                        tag.Truncate(tagWidth),selected ? RogueUI.Cyan : RogueUI.Muted,GameFont.Small,TextAnchor.MiddleRight);
+                    TooltipHandler.TipRegion(row,name+(source==null ? "" : "  ·  "+source)+"\n\n"+b.description);
                     if(!selected && Widgets.ButtonInvisible(row)) run.ChooseBiome(b);
                 }
                 Widgets.EndScrollView();

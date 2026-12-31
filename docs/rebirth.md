@@ -94,7 +94,13 @@ Modded scenarios using standard scenario parts follow the same rules. Random pet
 
 ## Choosing a starting biome
 
-After launching a ship, choose **Biome** between lives. Every biome is free. **Random location** is the default each time. The game picks a random valid settlement site within your chosen biome. If none exists, it selects a random location. Biomes never award or spend RP or MP. Scenario reservations still use MP.
+After your first ship launch, open **Biome** between lives. Rim Rogue lists settleable surface biomes from the base game, enabled DLC and active mods. Modded biomes show their source mod. All landing choices are free. Scenario reservations still use MP.
+
+Turn on **Caves** with a specific biome or **Random location**. Rim Rogue looks for mountainous tiles with caves first, then other cave sites. It recognizes RimWorld’s cave marker, modded caves that use it, and the cavern biomes from **Biomes! Caverns**. With **Geological Landforms**, the same settlement rules apply as when you pick a starting tile by hand.
+
+Your chosen biome takes priority. If it has valid sites but none have caves, you land in that biome without caves. If the biome has no valid sites on the new world, Rim Rogue looks for caves in any biome when requested, then falls back to a random landing. Scenarios with a required starting site take priority over both choices.
+
+Both choices apply to the next life only. The defaults are **Random location** and **Caves off**.
 
 ## Choosing an ideology
 
