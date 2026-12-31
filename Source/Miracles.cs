@@ -13,7 +13,11 @@ namespace RimRogue
         DivineIntervention, SecondChance, PerfectRestoration, EternalYouth, RewriteReality, Genesis,
         CollectiveEnlightenment, Awakening, BountifulHarvest, DivineInspiration, GoldenAge,
         AbsoluteLoyalty, Paradise, UniversalPeace, MachineAscension, DivineRevelation, CelestialVoyage,
-        VoidDescent
+        VoidDescent,
+        DivineArchitecture, MastersTouch, Reconstruction, JudgementDay, Bloodlust, GuardianAngel, DivineDisarmament,
+        BoundlessPotential, ChosenChampions, TranscendentLearning, TheChosenOne, UnbreakableWill, ImperialMandate,
+        SacredArsenal, PerfectChildhood, Purification, Ascension, CelestialGate, LimitlessHorizons, PlanetarySurvey,
+        Omniscience, AgeOfHeroes, GardenOfEden, DivineTreasury, Apotheosis
     }
 
     public sealed partial class RogueRun
@@ -28,6 +32,8 @@ namespace RimRogue
         private void SaveMiracles()
         {
             // These belong to this life, unlike the permanent maximum in the wallet.
+            SaveBlessings();
+            SaveExpeditions();
             Scribe_Values.Look(ref goldenAgeUntil,"goldenAgeUntil");
             Scribe_Values.Look(ref secondChanceArmed,"secondChanceArmed");
             Scribe_Collections.Look(ref raidPawns,"miracleRaidPawns",LookMode.Reference);
@@ -36,7 +42,15 @@ namespace RimRogue
 
         internal static int MiracleCost(Miracle power) => power switch
         {
-            Miracle.VoidDescent => 5,
+            Miracle.Omniscience or Miracle.Apotheosis => 10,
+            Miracle.AgeOfHeroes => 8,
+            Miracle.VoidDescent or Miracle.TheChosenOne or Miracle.ImperialMandate or Miracle.Ascension or
+            Miracle.GardenOfEden or Miracle.DivineTreasury => 5,
+            Miracle.SacredArsenal or Miracle.ChosenChampions => 4,
+            Miracle.MastersTouch or Miracle.JudgementDay or Miracle.GuardianAngel or Miracle.BoundlessPotential or
+            Miracle.TranscendentLearning or Miracle.LimitlessHorizons => 3,
+            Miracle.DivineArchitecture or Miracle.Bloodlust or Miracle.DivineDisarmament or Miracle.UnbreakableWill or
+            Miracle.PerfectChildhood or Miracle.Purification or Miracle.CelestialGate or Miracle.PlanetarySurvey => 2,
             Miracle.Genesis or Miracle.GoldenAge or Miracle.Paradise or Miracle.UniversalPeace => 3,
             Miracle.CollectiveEnlightenment or Miracle.Awakening or Miracle.DivineInspiration or
             Miracle.AbsoluteLoyalty or Miracle.MachineAscension or Miracle.DivineRevelation => 2,
@@ -45,17 +59,19 @@ namespace RimRogue
 
         internal static string MissingExpansion(Miracle power) => power switch
         {
-            Miracle.Awakening when !ModsConfig.RoyaltyActive => "Royalty",
-            Miracle.MachineAscension when !ModsConfig.BiotechActive => "Biotech",
+            Miracle.Awakening or Miracle.ImperialMandate or Miracle.SacredArsenal when !ModsConfig.RoyaltyActive => "Royalty",
+            Miracle.MachineAscension or Miracle.PerfectChildhood or Miracle.Purification when !ModsConfig.BiotechActive => "Biotech",
             Miracle.DivineRevelation when !ModsConfig.IdeologyActive => "Ideology",
-            Miracle.VoidDescent when !ModsConfig.AnomalyActive => "Anomaly",
-            Miracle.CelestialVoyage when !ModsConfig.OdysseyActive => "Odyssey",
+            Miracle.VoidDescent or Miracle.Ascension when !ModsConfig.AnomalyActive => "Anomaly",
+            Miracle.CelestialVoyage or Miracle.LimitlessHorizons when !ModsConfig.OdysseyActive => "Odyssey",
             _ => null
         };
 
         private static bool LocalMiracle(Miracle power) => power is Miracle.DivineIntervention or
             Miracle.RewriteReality or Miracle.Genesis or Miracle.Awakening or Miracle.BountifulHarvest or
-            Miracle.Paradise or Miracle.MachineAscension or Miracle.CelestialVoyage or Miracle.VoidDescent;
+            Miracle.Paradise or Miracle.MachineAscension or Miracle.CelestialVoyage or Miracle.VoidDescent or
+            Miracle.DivineArchitecture or Miracle.MastersTouch or Miracle.Reconstruction or Miracle.JudgementDay or
+            Miracle.DivineDisarmament or Miracle.Purification or Miracle.PlanetarySurvey or Miracle.DivineTreasury;
 
         internal string MiracleBlock(Miracle power)
         {
@@ -70,10 +86,16 @@ namespace RimRogue
             if(power==Miracle.Paradise && Find.CurrentMap.gameConditionManager.GetActiveCondition(MiracleDefs.RimRogue_Paradise) is GameCondition climate)
                 return DaysRemaining(climate.TicksLeft);
             if(power==Miracle.SecondChance && secondChanceArmed)return "Armed";
+            if(power==Miracle.PlanetarySurvey && Surveyed(Find.CurrentMap))return "Surveyed";
+            if(power==Miracle.LimitlessHorizons && HorizonsActive)return DaysRemaining(horizonsUntil-Now);
+            if(BlessingBlock(power) is string status)return status;
             return MiraclePoints<MiracleCost(power) ? "Insufficient points" : null;
         }
 
-        internal bool InvokeMiracle(Miracle power,Map map)
+        internal bool InvokeMiracle(Miracle power,Map map) =>
+            InvokeSelectedMiracle(power,map,null,null,PlanetTile.Invalid);
+
+        internal bool InvokeSelectedMiracle(Miracle power,Map map,Pawn target,Caravan caravan,PlanetTile tile)
         {
             if(MiracleBlock(power)!=null)return false;
             if(LocalMiracle(power) && (map==null || map!=Find.CurrentMap))return false;
@@ -98,6 +120,21 @@ namespace RimRogue
                 case Miracle.MachineAscension: changed=RestoreMechs(map);break;
                 case Miracle.DivineRevelation: changed=InstantMiracle(ConvertColony);break;
                 case Miracle.CelestialVoyage: changed=ReadyGravship(map);break;
+                case Miracle.DivineArchitecture: case Miracle.MastersTouch: case Miracle.Reconstruction:
+                case Miracle.JudgementDay: case Miracle.DivineDisarmament: case Miracle.Purification:
+                    changed=InvokeIntervention(power,map);break;
+                case Miracle.Bloodlust: case Miracle.GuardianAngel: case Miracle.TranscendentLearning:
+                case Miracle.UnbreakableWill: case Miracle.GardenOfEden: case Miracle.Apotheosis:
+                    changed=StartBlessing(power);break;
+                case Miracle.BoundlessPotential: case Miracle.ChosenChampions: case Miracle.TheChosenOne:
+                case Miracle.AgeOfHeroes: case Miracle.ImperialMandate: case Miracle.SacredArsenal:
+                case Miracle.PerfectChildhood: case Miracle.Ascension:
+                    changed=InvokeChampion(power,target);break;
+                case Miracle.CelestialGate: changed=MoveCaravan(caravan,tile);break;
+                case Miracle.LimitlessHorizons: changed=OpenHorizons();break;
+                case Miracle.PlanetarySurvey: changed=Survey(map);break;
+                case Miracle.Omniscience: changed=CompleteResearch();break;
+                case Miracle.DivineTreasury: changed=SendTreasury(map);break;
                 default:return false;
             }
             if(!changed)

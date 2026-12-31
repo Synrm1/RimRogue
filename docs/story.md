@@ -164,7 +164,11 @@ Once unlocked, Miracles stay available through every Prestige Challenge and duri
 
 Every prestige permanently increases your maximum by **1 Miracle Point**, plus **1 more for each full 10,000 Max Points sacrificed** in that prestige. The 500 Max Points you keep do not count. Sacrificing 9,999 earns 1 Miracle Point, 10,000 earns 2, and 20,000 earns 3. Leftover amounts do not carry into the next prestige.
 
-The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Miracle** to see your available and maximum Miracle Points. They refill when you start a new life, including forced reincarnation. Loading a save keeps your current balance. Confirm a miracle to use it. If there are no valid targets, you keep your points. Of the 18 miracles, 13 work with the base game. The other five appear when their expansions are enabled. Golden Age and Paradise show the time remaining and cannot be stacked.
+The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Miracle** to see your available and maximum Miracle Points. They refill when you start a new life, including forced reincarnation. Loading a save keeps your current balance. Confirm a miracle to use it. If there are no valid targets, you keep your points.
+
+There are **43 Miracles**, including 32 available with Core alone. Expansion-specific options appear when their DLC is enabled. Choose a pawn or destination before confirming targeted powers. Cancelling keeps your points.
+
+Companion powers exclude the protagonist. Skills already above level 20 stay at their higher levels. Timed blessings show their remaining duration, survive saving and loading, and cannot stack with themselves. New recruits share the time left on active colony blessings. A new life clears those blessings.
 
 | Miracle | Cost | Effect |
 | --- | --- | --- |
@@ -186,5 +190,30 @@ The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Mira
 | Machine Ascension | 2 Miracle Points | Requires Biotech. Repairs and recharges colony mechs on the current map and resurrects those with a corpse still present there. |
 | Divine Revelation | 2 Miracle Points | Requires Ideology and an active belief system. Converts all colonists to the protagonist’s ideology. |
 | Celestial Voyage | 1 Miracle Point | Requires Odyssey. Fills connected gravship fuel tanks on the current map, including Vanilla Gravship Expanded astrofuel tanks, and clears the launch cooldown. |
+| Divine Architecture | 2 Miracle Points | Finishes unblocked construction plans on the current map, including floors and frames. Materials already delivered are returned. |
+| Master’s Touch | 3 Miracle Points | Improves colonists’ equipped weapons and worn apparel on the current map by one quality tier, up to Legendary. |
+| Reconstruction | 1 Miracle Point | Repairs damaged colony buildings, weapons and apparel on the current map. |
+| Judgement Day | 3 Miracle Points | Strikes each hostile pawn on the current map with divine lightning. The strikes target enemies directly to spare nearby allies. |
+| Bloodlust | 2 Miracle Points | Doubles melee damage, halves ranged cooldowns and blocks pain for 24 hours. |
+| Guardian Angel | 3 Miracle Points | Each companion can survive one fatal injury this life. The survivor collapses for six hours and can still die from a second strike. |
+| Divine Disarmament | 2 Miracle Points | Destroys weapons equipped by hostiles on the current map. |
+| Boundless Potential | 3 Miracle Points | Gives each companion up to three random major passions in eligible skills. |
+| Chosen Champions | 4 Miracle Points | Gives each companion a random beneficial trait compatible with their existing traits. |
+| Transcendent Learning | 3 Miracle Points | Companions learn skills five times as fast for 30 days. |
+| The Chosen One | 5 Miracle Points | Choose a companion to receive level 20 in enabled skills, major passions where permitted and up to three compatible beneficial traits. |
+| Unbreakable Will | 2 Miracle Points | Protects the colony from mental breaks for 30 days. |
+| Imperial Mandate | 5 Miracle Points | Requires Royalty and a non-hostile Empire. Choose a colonist to receive 100 honor. The Empire may immediately spend part of the award on a promotion. |
+| Sacred Arsenal | 4 Miracle Points | Requires Royalty. Places a persona weapon in each eligible colonist’s inventory. Prefers their strongest combat skill and supports modded ranged persona weapons. |
+| Perfect Childhood | 2 Miracle Points | Requires Biotech. Maximizes each eligible child’s current growth tier. |
+| Purification | 2 Miracle Points | Requires Biotech. Removes pollution, toxic buildup and toxic wastepacks on the current map. |
+| Ascension | 5 Miracle Points | Requires Anomaly. Choose a companion to receive Void touched and three compatible beneficial Anomaly powers. |
+| Celestial Gate | 2 Miracle Points | Select a player caravan, pick a different passable tile on its world layer and confirm to teleport. The caravan stops at the destination. |
+| Limitless Horizons | 3 Miracle Points | Requires Odyssey and a gravship. Removes launch fuel costs and cooldowns for 15 days. Normal range, pilot and trial restrictions still apply. |
+| Planetary Survey | 2 Miracle Points | Reveals mineral veins and locates all existing deep deposits on the current map. Use the survey letter to visit them and select a deep drill for the underground overlay. RimWorld creates further deposits as scanners work. |
+| Omniscience | 10 Miracle Points | Completes all visible research projects, including modded projects. Hidden Anomaly research stays hidden. |
+| Age of Heroes | 8 Miracle Points | Gives all companions level 20 in enabled skills, major passions where permitted and up to two compatible beneficial traits each. |
+| Garden of Eden | 5 Miracle Points | Removes food, sleep and recreation needs across the colony for 60 days. |
+| Divine Treasury | 5 Miracle Points | Delivers 10,000 silver, 1,000 gold, 1,500 plasteel, 1,000 uranium, 150 components and 30 advanced components to the current map. |
+| Apotheosis | 10 Miracle Points | Doubles movement, manipulation, consciousness and work speed across the colony. Prevents disease and biological aging, including childhood aging, for the rest of the life. |
 
 [↑ Back to top](#story-and-prestige) · [Rim Rogue](../README.md)

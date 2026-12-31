@@ -164,6 +164,7 @@ namespace RimRogue
             }
             if(raidPawns.Count>0) PruneRaidPawns();
             if(goldenAgeUntil>tick) ApplyGoldenAge();
+            TickBlessings();
             TrackColony();
             TickTrials();
             TickPandora();

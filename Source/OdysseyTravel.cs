@@ -41,7 +41,36 @@ namespace RimRogue
             Attach(typeof(GravshipUtility),"TryGetPathFuelCost",null,nameof(VoyageFuel));
             Attach(typeof(GravshipUtility),"MaxDistForFuel",nameof(VoyageRange));
             Attach(typeof(Building_GravEngine),"get_FuelPerTile",null,nameof(VoyageFuelLabel));
+            // Only substitute the fuel check inside CanLaunch. Tank readouts, trading
+            // and trial requirements still see the real amount on board.
+            h.Patch(AccessTools.Method(typeof(Building_GravEngine),"CanLaunch"),
+                transpiler:new HarmonyMethod(typeof(Hooks),nameof(HorizonsCheck)));
+            Attach(typeof(Building_GravEngine),"ConsumeFuel",nameof(SpendVoyageFuel));
             ExpandedGravships.Install(h);
+        }
+
+        private static IEnumerable<CodeInstruction> HorizonsCheck(IEnumerable<CodeInstruction> instructions)
+        {
+            var fuel=AccessTools.PropertyGetter(typeof(Building_GravEngine),"TotalFuel");
+            foreach(var instruction in instructions)
+            {
+                yield return instruction;
+                if(instruction.Calls(fuel))
+                {
+                    yield return new CodeInstruction(System.Reflection.Emit.OpCodes.Ldarg_0);
+                    yield return CodeInstruction.Call(typeof(Hooks),nameof(MinimumLaunchFuel));
+                }
+            }
+        }
+
+        private static float MinimumLaunchFuel(float actual,Building_GravEngine engine) =>
+            engine.Faction==Faction.OfPlayer && RogueRun.Live?.HorizonsActive==true ? Math.Max(10f,actual) : actual;
+
+        private static bool SpendVoyageFuel(Building_GravEngine __instance)
+        {
+            if(__instance.Faction!=Faction.OfPlayer || RogueRun.Live?.HorizonsActive!=true)return true;
+            __instance.cooldownCompleteTick=GenTicks.TicksGame;
+            return false;
         }
 
         private static void VoyageTakeoff(Gravship ___gravship,PlanetTile ___takeoffTile,PlanetTile ___landingTile)
@@ -75,11 +104,12 @@ namespace RimRogue
         // the returned cost so the game's cached quote stays at the normal rate.
         private static void VoyageFuel(bool __result,ref float __2)
         {
-            if(__result)__2*=VoyageFuelFactor;
+            if(__result)__2=RogueRun.Live?.HorizonsActive==true ? 0 : __2*VoyageFuelFactor;
         }
         private static void VoyageRange(ref float __0)
         {
-            __0/=VoyageFuelFactor;
+            if(RogueRun.Live?.HorizonsActive==true)__0=1000000f;
+            else __0/=VoyageFuelFactor;
         }
         private static void VoyageFuelLabel(ref float __result)
         {

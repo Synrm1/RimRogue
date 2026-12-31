@@ -26,6 +26,8 @@ namespace RimRogue
                 catch(Exception e) { Log.Error("[Rim Rogue] Cannot observe " + type.Name + "." + method + " — " + e); }
             }
             Watch(typeof(MapTemperature),"get_OutdoorTemp",nameof(ParadiseTemperature));
+            RogueRun.InstallBlessings(h);
+            Watch(typeof(DeepResourceGrid),"AnyActiveDeepScannersOnMap",nameof(SurveyOverlay));
             ObserveTrials(Watch);
             if(ModsConfig.IdeologyActive)
             {

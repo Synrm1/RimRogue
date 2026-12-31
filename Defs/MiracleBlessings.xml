@@ -1,0 +1,78 @@
+<Defs>
+  <HediffDef Name="RimRogue_Blessing" Abstract="True">
+    <hediffClass>RimRogue.Hediff_RogueBlessing</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+  </HediffDef>
+
+  <HediffDef ParentName="RimRogue_Blessing">
+    <defName>RimRogue_MiracleBloodlust</defName>
+    <label>bloodlust</label>
+    <description>Each blow strikes with twice the force. Ranged attacks recover twice as quickly and injuries cause no pain.</description>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <statFactors>
+          <MeleeDamageFactor>2</MeleeDamageFactor>
+          <RangedCooldownFactor>0.5</RangedCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RimRogue_Blessing">
+    <defName>RimRogue_TranscendentLearning</defName>
+    <label>transcendent learning</label>
+    <description>A single lesson now carries the weight of five.</description>
+    <stages><li><statFactors><GlobalLearningFactor>5</GlobalLearningFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RimRogue_Blessing">
+    <defName>RimRogue_UnbreakableWill</defName>
+    <label>unbreakable will</label>
+    <description>No matter how desperate things become, this mind will hold together.</description>
+    <stages><li><blocksMentalBreaks>true</blocksMentalBreaks></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RimRogue_Blessing">
+    <defName>RimRogue_GardenOfEden</defName>
+    <label>garden of eden</label>
+    <description>This colonist needs no food, sleep or recreation while the miracle lasts.</description>
+    <stages>
+      <li><disablesNeeds><li>Food</li><li>Rest</li><li>Joy</li></disablesNeeds></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RimRogue_Blessing">
+    <defName>RimRogue_Apotheosis</defName>
+    <label>apotheosis</label>
+    <description>This colonist moves, thinks and works beyond mortal limits. Disease and biological aging cannot touch them for the rest of this life.</description>
+    <stages>
+      <li>
+        <statFactors><WorkSpeedGlobal>2</WorkSpeedGlobal></statFactors>
+        <capMods>
+          <li><capacity>Moving</capacity><postFactor>2</postFactor></li>
+          <!-- Manipulation already multiplies by Consciousness in RimWorld. -->
+          <li><capacity>Consciousness</capacity><postFactor>2</postFactor></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RimRogue_AngelTrauma</defName>
+    <label>guardian angel trauma</label>
+    <description>A guardian angel took the killing blow. The survivor will remain unconscious for six hours. Further wounds can still prove fatal.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.2</setMax></li></capMods></li></stages>
+  </HediffDef>
+</Defs>

@@ -114,6 +114,7 @@ namespace RimRogue
 
         private static void GravliftCost(Building_GravEngine __0,ref float __1)
         {
+            if(__0.Faction==Faction.OfPlayer && RogueRun.Live?.HorizonsActive==true){__1=0f;return;}
             float factor=Hooks.VoyageFuelFactor;
             if(factor!=1f && __0.Faction==Faction.OfPlayer && LaunchFlag(__0,"isGravliftLaunch"))__1*=factor;
         }
