@@ -10,7 +10,7 @@ Your first victory for each ending brings up an illustrated card with its perman
 
 The **Legacy** tab appears between lives after your first unlock. Each milestone persists through rebirth. You can see unlocked benefits and active contract timers under **Quests → Story quests**.
 
-Story quests pay permanent MP on each completion. Each ending in the table grants one trait slot and one quest slot on the first win. Prestige requires Ship Launch and the endings available through your enabled expansions.
+Story quests pay permanent MP on each completion. Each ending in the table grants one trait slot and one quest slot on the first win. Your first prestige requires Ship Launch and the endings available through your enabled expansions.
 
 | Ending | Requires | Base permanent MP | After the ending |
 | --- | --- | --- | ---: |
@@ -132,12 +132,14 @@ The Cryptoforge stern and bow pay equally in either order. Deadlife pays for the
 
 ## Prestige
 
-After your first ending, including a recognized modded ending, open **Legacy → Prestige** between lives to see the requirements and preview the exchange. To prestige, complete each required story ending available with your enabled expansions once per cycle. **Quests → Story quests** also shows which endings still count toward this cycle. You can wait and earn more MP before prestiging.
+After your first ending, including a recognized modded ending, open **Legacy → Prestige** between lives to preview the exchange. Your **first prestige** requires Ship Launch and one completion of each story ending available through your enabled expansions. Check the list in **Quests → Story quests**.
+
+After that, you can prestige **at any time**. Use **Legacy → Prestige** between lives or **Overview → Prestige** during play. Confirming from Overview ends the current life immediately. The preview estimates final Colony Legacy and completed contract rewards. Those payouts count toward the sacrifice. Unfinished trials expire and unfinished contracts pay nothing. Use **Force reincarnate** to end a life without sacrificing your MP.
 
 - Prestige refunds every MP purchase, including passions, traits and purchased endogenes. Prestige removes drawback traits and their temporary MP, and cancels unfinished contracts. Completed contracts contribute their permanent MP to the sacrifice. Scenario and biome choices reset. This gives you the full underlying MP balance.
-- Keep **500 MP**. Every full 100 MP sacrificed permanently adds **0.1% to MP earnings** and **0.01 percentage points to daily RP recovery**. The recovery rate has no cap. Your RP balance still stops at your available MP.
-- For example, 8,259 MP after refunds leaves 7,759 MP to sacrifice. That raises the permanent MP earnings bonus to **+7.7%** and daily RP recovery from **1% to 1.77%**. Sacrificing 1,199 MP at a later prestige brings those totals to **+8.8%** and **1.88%**.
-- Milestones, extra trait and quest slots, vault contents, Shards, NanoMachine Points and purchases made with either currency persist. You keep the protagonist's own progress. Every required ending must be completed again after prestige. Extra completions from previous cycles do not count.
+- Sacrifice **all permanent MP** after refunds. The next life starts at **0 MP and 0 RP** before new selections. Every full 100 MP sacrificed permanently adds **0.1% to MP earnings** and **0.01 percentage points to daily RP recovery**. The recovery rate has no cap. Your RP balance still stops at your available MP.
+- For example, sacrificing 8,259 MP adds **8.2%** to permanent MP earnings and raises daily RP recovery from **1% to 1.82%**. Sacrificing 1,199 MP at a later prestige brings those totals to **9.3%** and **1.93%**.
+- Milestones, extra trait and quest slots, vault contents, Shards, NanoMachine Points and purchases made with either currency persist. You keep the protagonist's own progress. The ending checklist resets after each prestige. Completing the full list again earns a bonus [Miracle Point](#miracle-points). Extra completions do not carry over.
 - Refunds and temporary MP adjustments earn no bonus.
 
 After you prestige, **Apotheosis** summarizes the cycle you just finished. It shows lives, elapsed years, companions recruited and lost, peak population, permanent MP earned, the highest-earning colony, endings and the rewards from prestige. Expand the entry in **History** to revisit it.
@@ -189,7 +191,15 @@ Skill challenges reset only the protagonist’s base levels in the chosen groups
 
 Once unlocked, Miracles stay available through every Prestige Challenge and during trials that close the shops. The Exodus still blocks Paradise, and The Death of the Sun blocks Paradise on the affected map.
 
-Every prestige permanently increases your maximum by **1 Miracle Point**, plus **1 more for each full 10,000 Max Points sacrificed** in that prestige. The 500 Max Points you keep do not count. Sacrificing 9,999 earns 1 Miracle Point, 10,000 earns 2, and 20,000 earns 3. Leftover amounts do not carry into the next prestige.
+Each prestige permanently adds **1 Miracle Point per full 10,000 Max Points sacrificed**, plus **1 extra Miracle Point** if you completed every required ending this cycle. Completing all endings earns that point even below 10,000. A partial set of endings earns no extra point. Leftover Max Points do not carry over.
+
+| Max Points sacrificed | Incomplete checklist | All required endings completed |
+| ---: | ---: | ---: |
+| 0–9,999 | 0 | 1 |
+| 10,000–19,999 | 1 | 2 |
+| 20,000–29,999 | 2 | 3 |
+
+Prestiging for zero Miracle Points leaves your existing maximum intact.
 
 The **Miracle** tab appears after your first prestige. Open **Rim Rogue → Miracle** to see your available and maximum Miracle Points. They refill when you start a new life, including forced reincarnation. Loading a save keeps your current balance. Confirm a miracle to use it. If there are no valid targets, you keep your points.
 

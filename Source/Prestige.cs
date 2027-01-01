@@ -32,6 +32,7 @@ namespace RimRogue
     {
         internal bool WonThisCycle(StoryGoal goal) =>
             goal.Wins(wallet)>(wallet.prestigeBaseline.TryGetValue(goal.name,out int wins) ? wins : 0);
+        internal string EndingStatus(StoryGoal goal) => WonThisCycle(goal) ? "Complete" : PrestigeCount==0 ? "Needed" : "Optional";
         internal bool CycleComplete => StoryGoal.All.Where(s=>s.Enabled).All(WonThisCycle);
         internal string CycleProgress
         {
@@ -51,11 +52,26 @@ namespace RimRogue
         internal bool PrestigeFeaturesUnlocked => PrestigeCount>0 || MaximumMiraclePoints>0;
 
         // Both reservations and drawback credits affect available MP but leave wallet.mp intact.
-        private int Sacrifice => Math.Max(0,wallet.mp-500);
-        private int MiracleGrant => 1+Sacrifice/10000;
+        private int Sacrifice => Math.Max(0,wallet.mp);
+        internal const string MiracleRule="Prestige grants 1 Miracle Point per full 10,000 Max Points sacrificed. Completing every required ending this cycle adds 1 more, even below 10,000.";
+        private static int SacrificeMiracles(int amount) => amount/10000;
+        private int MiracleGrantFor(int amount) => SacrificeMiracles(amount)+(CycleComplete ? 1 : 0);
+        private int MiracleGrant => MiracleGrantFor(Sacrifice);
         private static string MiracleReward(int count) => count.ToString("N0")+(count==1 ? " Miracle Point" : " Miracle Points");
-        private int PrestigeCredit => Sacrifice/100*100;
-        private bool CanPrestige => Between && CycleComplete && wallet.mp>=500;
+        private static int CreditFor(int amount) => amount/100*100;
+        private int PrestigeCredit => CreditFor(Sacrifice);
+        private bool CanPrestige => Between && (PrestigeCount>0 || CycleComplete);
+        internal bool CanPrestigeNow => PrestigeCount>0 && CanForceReincarnate;
+
+        internal void PrestigeNow()
+        {
+            if(!CanPrestigeNow)return;
+            // Settle the departing colony before calculating the full sacrifice.
+            outcome="Prestige";
+            RecordDeath(hero);
+            Prestige();
+        }
+
         private void Prestige()
         {
             if(!CanPrestige)return;
@@ -84,11 +100,12 @@ namespace RimRogue
             wallet.deposit=0;
             wallet.scenario=wallet.biome=null;
             wallet.preferCaves=false;
-            wallet.mp=500;
+            wallet.mp=0;
+            wallet.mpFraction=wallet.trialFraction=0;
             wallet.rp=0;
             string title="Prestige "+PrestigeCount+"  ·  Apotheosis";
             string gains=Percent(credit)+" permanent MP earnings  ·  +"+MiracleReward(miracles);
-            string details=cycle+"\n\n"+amount.ToString("N0")+" Max Points sacrificed  ·  500 kept"+
+            string details=cycle+"\n\n"+amount.ToString("N0")+" Max Points sacrificed  ·  0 MP kept"+
                 "\nPermanent MP earnings bonus  "+PrestigeBonus+
                 "\nDaily RP recovery  "+RecoveryPercent(wallet.prestigeMP-credit)+" → "+RecoveryPercent(wallet.prestigeMP)+
                 "\nMaximum Miracle Points  "+MaximumMiraclePoints;

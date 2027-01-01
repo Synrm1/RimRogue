@@ -8,9 +8,8 @@ namespace RimRogue
 {
     public sealed partial class RogueRun
     {
-        internal string DepartureSummary()
+        internal string DepartureSummary(LegacyReport report)
         {
-            var report=ProjectLegacy();
             string note="Colony Legacy now   +"+report.projected+" permanent MP";
             if(report.nextName!=null)
                 note+="\n"+report.nextName+" qualifies in "+LegacyReport.DaysLeft(report.nextTicks)+".";

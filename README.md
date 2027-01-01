@@ -27,7 +27,7 @@ Use **Locate** on an active trial to jump to a visible target. Check **Didn’t 
 | **Rogue Points (RP)** | By default, you start each life with RP equal to available MP after reservations. Daily recovery starts at 1% of available MP. [Prestige Challenges](docs/story.md#prestige-challenges) can reduce starting RP or recovery. |
 | **Trait and quest slots** | Each required ending grants one extra slot of each kind on its first completion. Repeating an ending still pays permanent MP. |
 
-To end a run early, use **Overview → Force reincarnate**. Review your [vault](docs/story.md#ship-launch) first. The [reincarnation save setting](docs/rebirth.md#reincarnation-saves) lets you reuse one checkpoint per playthrough.
+Use **Overview → Force reincarnate** to end a life and keep your permanent MP. After your first [prestige](docs/story.md#prestige), you can also use **Overview → Prestige** to end the life and sacrifice all permanent MP. Each full 10,000 MP earns 1 Miracle Point. Completing all required endings that cycle earns 1 extra, even below 10,000. Review your [vault](docs/story.md#ship-launch) first. The [reincarnation save setting](docs/rebirth.md#reincarnation-saves) lets you reuse one checkpoint per playthrough.
 
 Your [end-of-life report](docs/rebirth.md#ending-a-life) summarizes the colony and its trials. Between lives, **Review next life** shows your balance, landing preferences, inheritance and restrictions before you start.
 
@@ -69,7 +69,7 @@ Enable development mode and open **Rim Rogue → Dev**. Use a spare save because
   - **Start test** starts a real trial after confirmation. It skips the draw, slot limit and cooldown. The panel shows any unmet setup requirements or conflicts. Trial effects, permanent MP rewards and forfeiture penalties apply to this save.
   - Free and purchased Mythical offers stay concealed on the normal board until accepted.
 - **Add MP** adds the positive whole number you enter as permanent MP. The default is 1,000. Earnings bonuses do not multiply it. Use **Fill RP** separately to refill RP.
-- **Prestige** asks for confirmation, ends the life and opens the between-lives menu. It skips the ending and MP requirements, sets permanent MP to 500 and applies the usual upgrade reset, sacrifice bonus and Miracle Point rewards.
+- **Prestige** asks for confirmation, ends the life and opens the between-lives menu. It skips the first prestige’s ending requirement, sacrifices all permanent MP and applies the usual upgrade reset, sacrifice bonus and Miracle Point rewards.
 - **Unlock everything** asks for confirmation and grants missing first-win milestones for enabled story endings, including trait and quest slots. It opens Miracles and Challenges and gives one Miracle Point if you have no capacity yet. Your colony keeps running. You get no story MP, purchases or additional prestige count. Repeating the action does not stack milestones.
 - You can still simulate individual endings for their usual rewards or select **End life**.
 

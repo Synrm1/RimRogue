@@ -138,9 +138,15 @@ namespace RimRogue
             Widgets.EndScrollView();
 
             var action=new Rect(r.xMax-192,r.yMax-38,192,38);
-            RogueUI.Label(new Rect(12,action.y,r.width-216,38),"End this life and choose your next traits and passions.",RogueUI.Muted);
+            bool unlocked=owner.PrestigeCount>0;
+            var prestige=new Rect(action.x-148,action.y,140,38);
+            RogueUI.Label(new Rect(12,action.y,(unlocked ? prestige.x : action.x)-24,38),
+                unlocked ? "Choose how to end this life." : "End this life and choose your next traits and passions.",RogueUI.Muted);
+            if(unlocked && RogueUI.Button(prestige,"Prestige…",owner.CanPrestigeNow,
+                hint:"End this life and sacrifice all permanent MP. "+RogueRun.MiracleRule,accent:RogueUI.Amber))
+                ConfirmDeparture(true);
             if(RogueUI.Button(action,"Force reincarnate",owner.CanForceReincarnate))
-                ConfirmReincarnation();
+                ConfirmDeparture(false);
         }
 
         private static string SkillDetails(SkillRecord skill,int peak) =>
@@ -149,21 +155,25 @@ namespace RimRogue
             "\nPeak base level "+peak+
             "\nXP  "+skill.xpSinceLastLevel.ToString("N0")+" / "+skill.XpRequiredForLevelUp.ToString("N0");
 
-        private void ConfirmReincarnation()
+        private void ConfirmDeparture(bool prestige)
         {
             var run=owner;
-            if(run==null || !run.CanForceReincarnate)return;
+            bool Allowed() => run!=null && (prestige ? run.CanPrestigeNow : run.CanForceReincarnate);
+            if(!Allowed())return;
             string reminder=run.VaultReminder();
-            string prompt="End life "+run.Life+" and open the between-lives menu?\n\n"+
-                (reminder==null ? "" : reminder.Colorize(RogueUI.Gold)+"\n\n")+
+            var report=run.ProjectLegacy();
+            string prompt=prestige ? run.PrestigePrompt(report) :
+                "End life "+run.Life+" and open the between-lives menu?\n\n"+
                 "You can change traits, passions and other choices before you begin life "+(run.Life+1)+".\n\n"+
-                "Your usual progression carries over. Your colony and items outside the vault stay behind."+
-                "\n\n"+run.DepartureSummary();
+                "Your usual progression carries over. Your colony and items outside the vault stay behind.";
+            if(reminder!=null) prompt+="\n\n"+reminder.Colorize(RogueUI.Gold);
+            prompt+="\n\n"+run.DepartureSummary(report);
             var dialog=Dialog_MessageBox.CreateConfirmation(prompt,()=>{
-                if(!run.CanForceReincarnate)return;
+                if(!Allowed())return;
                 Find.MainTabsRoot.EscapeCurrentTab(false);
-                run.ForceReincarnate();
-            },true,"Force reincarnation");
+                if(prestige)run.PrestigeNow();
+                else run.ForceReincarnate();
+            },true,prestige ? "Prestige" : "Force reincarnation");
             if(reminder!=null)
             {
                 dialog.buttonCText="Review vault";

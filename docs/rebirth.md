@@ -6,7 +6,7 @@
 
 ## Lives and points
 
-Your first life starts with **0 MP**. Earn **permanent MP** from Rogue Trials, Colony Legacy, story quests, Corruption Contracts and supported Vanilla Quests Expanded campaigns. It carries across lives until prestige. **Each prestige leaves you with 500 MP** before reservations. Drawbacks grant **temporary MP** only while selected and contribute nothing to prestige.
+Your first life starts with **0 MP**. Earn **permanent MP** from Rogue Trials, Colony Legacy, story quests, Corruption Contracts and supported Vanilla Quests Expanded campaigns. It carries across lives until prestige. [Prestige](story.md#prestige) sacrifices **all permanent MP** and returns you to **0 MP and 0 RP** before new selections. Drawbacks grant **temporary MP** only while selected and contribute nothing to prestige.
 
 By default, each life starts with **RP equal to available MP** after reservations. [Prestige Challenges](story.md#prestige-challenges) can halve starting RP, reduce it to zero or halve daily recovery. With no drawbacks selected, you begin your first life with **0 RP**. Daily RP recovery starts at **1% of available MP** and increases permanently with prestige. You recover RP after each full day. Fractional points carry over. At the starting rate, 150 available MP restores 3 RP every two days. Recovery stops at full RP and unspent RP expires at reincarnation.
 

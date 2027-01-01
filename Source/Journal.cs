@@ -75,8 +75,11 @@ namespace RimRogue
             int extra=deserters ? 24 : 0;
             var full=new Rect(0,0,area.width-18,Math.Max(area.height,stories.Count*82+42+extra+contracts.Count*40+optional.Count*60+expanded.Count*60+(challenge==null ? 0 : 52)));
             Widgets.BeginScrollView(area,ref storyScroll,full);
-            RogueUI.Label(new Rect(0,0,full.width,36),"Prestige "+owner.PrestigeCount+"   ·   "+owner.PrestigeBonus+" permanent MP earnings   ·   "+owner.CycleProgress+
-                (owner.CycleComplete?"   ·   Ready between lives in Legacy":"   ·   Complete each required ending"),RogueUI.Amber);
+            string prestigeStatus=owner.PrestigeCount==0
+                ? (owner.CycleComplete ? "First prestige ready in Legacy" : "Complete all for first prestige")
+                : (owner.CycleComplete ? "+1 Miracle Point at prestige" : "Complete all for +1 Miracle Point");
+            RogueUI.Label(new Rect(0,0,full.width,36),"Prestige "+owner.PrestigeCount+"   ·   "+owner.PrestigeBonus+" MP earnings   ·   "+owner.CycleProgress+
+                "   ·   "+prestigeStatus,RogueUI.Amber);
             void Price(float top,int amount) => RogueUI.Label(new Rect(full.width-200,top,186,24),
                 "+"+owner.PreviewMP(amount).ToString("N0")+" permanent MP",RogueUI.Gold,GameFont.Small,TextAnchor.MiddleRight);
             float y=40;
@@ -94,7 +97,7 @@ namespace RimRogue
                 var row=new Rect(0,y,full.width,78+(royal ? extra : 0));
                 Widgets.DrawBoxSolid(row,RogueUI.Panel);
                 RogueUI.Insignia(new Rect(8,row.center.y-17,34,34),story.name,owner.HasEnding(story));
-                RogueUI.Label(new Rect(50,y+4,row.width-256,24),story.name+(owner.WonThisCycle(story) ? "  ·  Complete" : "  ·  Needed")+
+                RogueUI.Label(new Rect(50,y+4,row.width-256,24),story.name+"  ·  "+owner.EndingStatus(story)+
                     (owner.HasEnding(story) ? "  ·  Trait and quest slots earned" : "  ·  First win gives +1 trait slot and +1 quest slot"),RogueUI.Cyan);
                 if(royal)
                 {

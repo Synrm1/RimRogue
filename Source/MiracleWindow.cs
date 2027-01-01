@@ -67,7 +67,7 @@ namespace RimRogue
                 RogueUI.Icon(new Rect(x+10,10,28,28),RogueUI.Glyph.Grace,tint);
                 RogueUI.Label(new Rect(x+44,0,half-120,48),label,RogueUI.Muted);
                 RogueUI.Label(new Rect(x+half-74,0,62,48),value.ToString("N0"),tint,GameFont.Medium,TextAnchor.MiddleRight);
-                TooltipHandler.TipRegion(box,"Earn 1 Miracle Point per prestige and 1 more for every full 10,000 Max Points sacrificed. Miracle Points refill with each new life.");
+                TooltipHandler.TipRegion(box,RogueRun.MiracleRule+" Miracle Points refill with each new life.");
             }
             Balance(0,"Available Miracle Points",owner.MiraclePoints,RogueUI.Grace);
             Balance(half+8,"Maximum Miracle Points",owner.MaximumMiraclePoints,RogueUI.Grace);

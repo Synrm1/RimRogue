@@ -86,8 +86,8 @@ namespace RimRogue
                 run.DebugGrantMP(devMP);
             if(RogueUI.Button(new Rect(half+8,32,half,36),"Fill RP",active)) run.DebugAction("Fill RP");
             if(RogueUI.Button(new Rect(0,76,half,36),"Prestige",active))
-                ConfirmDev(run,"Prestige","End this life and prestige without meeting the usual requirements?\n\n"+
-                    "This clears MP upgrades, sets permanent MP to 500 and opens the between-lives menu. "+
+                ConfirmDev(run,"Prestige","End this life and prestige without the usual ending requirement?\n\n"+
+                    "This clears MP upgrades, sacrifices all permanent MP and opens the between-lives menu. "+
                     "The usual sacrifice bonus and Miracle Points apply. Story milestones stay unlocked.");
             if(RogueUI.Button(new Rect(half+8,76,half,36),"Unlock everything",active))
                 ConfirmDev(run,"Unlock everything","Grant all missing first wins for enabled story endings, including their slots and milestones?\n\n"+
