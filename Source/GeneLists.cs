@@ -93,15 +93,14 @@ namespace RimRogue
                     line.note="Requires "+ShopFilters.GeneName(parent);
                 else if(target.FirstOrDefault(g=>g.ConflictsWith(gene)) is GeneDef conflict)
                     line.note="Conflicts with "+ShopFilters.GeneName(conflict);
-                else if(order.after<=MetabolicFloor) line.note="At limit";
                 else
                 {
                     target.Add(gene);
                     int next=Efficiency(endo,xeno);
-                    if(next<MetabolicFloor)
+                    if(GenePurchaseLimit(order.after,next) is string reason)
                     {
                         target.Remove(gene);
-                        line.note="Below −5";
+                        line.note=reason;
                     }
                     else
                     {
