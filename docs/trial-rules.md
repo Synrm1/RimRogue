@@ -20,7 +20,7 @@ The **time limit** starts at acceptance. Only new progress counts. When an objec
 
 ### Progress and rewards
 
-- **Rewards** — The tables list **base permanent MP** at starting wealth. Visible payouts include wealth, quality and prestige. The game rounds to the nearest whole MP, with halves rounded up. [Prestige Challenges](story.md#prestige-challenges) apply to that payout. Your RP balance has no effect. Completed trials have a 30-day cooldown.
+- **Rewards** — The tables list **base permanent MP** at starting wealth. Trial payouts account for quality, wealth and any active forfeiture penalty, then apply both the prestige and [challenge](story.md#prestige-challenges) multipliers. The game rounds the result to the nearest whole MP, with halves rounded up. Your RP balance has no effect. Completed trials have a 30-day cooldown.
 - **Bonus items** — Every Legendary and Mythical completion also awards the goods listed in the [trial catalog](trial-catalog.md). Legendary offers show them up front. Mythical offers reveal them after acceptance. The quantity is fixed, even when an MP bonus or penalty applies. If another mod removes a reward item, the fallback is 125 gold for Legendary trials and 300 gold for Mythical trials. These are physical goods subject to normal vault and reincarnation rules. Archotech shards are inventory items, separate from Rim Rogue's Shard points.
 - **Delivery** — Rewards arrive by drop pod where there is a safe landing spot. Covered or orbital settlements can receive goods directly. The protagonist's caravan gets the shipment if it can carry it. Otherwise it goes to a home map. If you earn items in flight, the game saves them for delivery after landing.
 - **Progress** — Saving and loading preserves progress within the same life. Lowering the threat scale fails active trials. Failed and abandoned trials pay nothing. Only confirming **Abandon trial** applies the [forfeiture penalties](#forfeiture-penalties).
@@ -107,7 +107,7 @@ Rim Rogue combines the storyteller wealth of all player homes. Under normal sett
 The game’s curve converts this total into wealth points. In vanilla RimWorld 1.7, those points start rising above 14,000 silver and reach 4,200 at 1,000,000 silver. Rim Rogue uses the following formulas, with `p` limited to the range 0–1.
 
 - `p = wealth points / 4,200`
-- **Permanent MP** multiplier before prestige = `1 + 1.5 × √p` (up to 2.5×).
+- **Permanent MP** multiplier before prestige and challenges = `1 + 1.5 × √p` (up to 2.5×).
 - **Large orders** such as research and crops = `minimum + (maximum − minimum) × p^1.25`. The exponent keeps early workloads manageable.
 - **Smaller orders and consecutive days** = `minimum + (maximum − minimum) × p`. Longer consecutive goals add the same number of days to the deadline.
 - **Survival** times grow by up to 60% in proportion to `√p`. Utopia uses the consecutive-day formula for its duration. **Deadline** trials shorten their time limit by up to 30% in proportion to `√p`.

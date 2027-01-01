@@ -158,7 +158,7 @@ namespace RimRogue
                 (reminder==null ? "" : reminder.Colorize(RogueUI.Gold)+"\n\n")+
                 "You can change traits, passions and other choices before you begin life "+(run.Life+1)+".\n\n"+
                 "Your usual progression carries over. Your colony and items outside the vault stay behind."+
-                "\n\n"+run.DepartureSummary()+run.PendingChallengeWarning;
+                "\n\n"+run.DepartureSummary();
             var dialog=Dialog_MessageBox.CreateConfirmation(prompt,()=>{
                 if(!run.CanForceReincarnate)return;
                 Find.MainTabsRoot.EscapeCurrentTab(false);

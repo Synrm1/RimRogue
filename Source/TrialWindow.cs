@@ -221,7 +221,7 @@ namespace RimRogue
             if(qualityBonus>0) wealth+="\nBase includes the larger of the tier minimum and the +"+qualityBonus+"% quality adjustment.";
             string cut=owner.TrialCutNotice();
             if(cut!="")wealth+="\n"+cut+". The reduction applies at completion.";
-            TooltipHandler.TipRegion(payout,wealth+"\nThe reward includes any prestige bonus.\n"+
+            TooltipHandler.TipRegion(payout,wealth+"\n"+owner.ActiveRewardFormula+"\n"+
                 "Difficulty and permanent MP follow the storyteller’s wealth curve.\n"+
                 "Accepting locks the wealth bonus, up to +150%.");
             if(active)

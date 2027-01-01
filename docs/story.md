@@ -82,7 +82,7 @@ The protagonist receives fresh mechs on arrival, subject to available bandwidth.
 
 Each signed penalty affects the protagonist and every other colonist, including starting companions, new recruits and colonists traveling away from home. Guests and prisoners are excluded. A colonist who leaves the colony loses the penalties. Perfect Restoration cannot remove them.
 
-Survive 60 days in one life to automatically lift the penalties and earn permanent MP once per contract. Recruits join the existing timer. Colony size never multiplies the reward. An early reincarnation pays nothing and restarts unfinished timers unless you cancel between lives. Completed contracts can be signed again between lives for a fresh 60-day term. The rewards count toward prestige and receive the usual prestige bonus. Completing all eight together earns 500 permanent MP before that bonus, the same as one Void Awakening.
+Survive 60 days in one life to automatically lift the penalties and earn permanent MP once per contract. Recruits join the existing timer. Colony size never multiplies the reward. An early reincarnation pays nothing and restarts unfinished timers unless you cancel between lives. Completed contracts can be signed again between lives for a fresh 60-day term. The rewards count toward prestige and use both the prestige and challenge multipliers. Completing all eight together earns 500 permanent MP before multipliers, the same as one Void Awakening.
 
 | Contract | Penalty | Base permanent MP after 60 days |
 |---|---|---:|
@@ -103,7 +103,7 @@ The combined finale counts as **Void Awakening and Mechhive** for prestige. Each
 
 ## Modded endings
 
-**Quests → Story quests** lists detected endings. All payouts below are permanent MP before your prestige bonus and repeat on each victory.
+**Quests → Story quests** lists detected endings. All payouts below are permanent MP before prestige and challenge multipliers and repeat on each victory.
 
 | Ending | Permanent MP | Permanent powers |
 | --- | ---: | --- |
@@ -118,7 +118,7 @@ Other mod endings are optional for prestige and grant no trait or quest slots. R
 
 ## Vanilla Quests Expanded
 
-Each enabled campaign pays **250 permanent MP** in stages before the usual prestige bonus. Open **Quests → Story quests** and hover over a campaign for its breakdown. Progress is saved for this life. Each new life starts fresh and keeps the permanent MP already earned. The campaigns are optional and grant no RP, slots or prestige credit. Finishing one continues the current life.
+Each enabled campaign pays **250 permanent MP** in stages before prestige and challenge multipliers. Open **Quests → Story quests** and hover over a campaign for its breakdown. Progress is saved for this life. Each new life starts fresh and keeps the permanent MP already earned. The campaigns are optional and grant no RP, slots or prestige credit. Finishing one continues the current life.
 
 | Campaign | Main-story stages and base permanent MP | Total |
 | --- | --- | ---: |
@@ -144,15 +144,17 @@ After you prestige, **Apotheosis** summarizes the cycle you just finished. It sh
 
 ## Prestige Challenges
 
-After your first prestige, open **Legacy → Challenges** between lives. Choose from 24 options across Skills, Supplies, Legacy and Powers. Use **Selected** to review your choices or **Clear all** to start over. Each restriction lasts one life. You can keep adding restrictions after the **+50% permanent MP** cap.
+After your first prestige, open **Legacy → Challenges** between lives. Choose from 24 options across Skills, Supplies, Legacy and Powers. Use **Selected** to review your choices or **Clear all** to start over. Each restriction lasts one life. **Every active challenge counts from the start of the life, with no cap or waiting period.**
 
 Choose **Half Rations** or **Empty Pockets** to reduce starting RP. Either combines with **The Long Road**. For psychic inheritance, choose **Forgotten Arts** to keep your levels or **Severance** to leave both levels and psycasts behind. **Swap** replaces the other choice.
 
 The game hides choices tied to inactive DLC. Some choices require specific rewards or purchases. For example, Cold Start requires the starting mechlink and at least one purchased mech. The next-life review checks your final selections again. Suspended purchases stay reserved and return the following life. Miracles remain available.
 
-You receive normal rewards immediately. The game sets aside the extra percentage of permanent MP earned since arrival, after wealth and prestige bonuses. **Survive 30 full days** to collect that amount once. Later payouts include the bonus immediately. Fractional credit carries between payouts in the same life. Ending the life early forfeits only the pending bonus. Refunds, deposits and temporary MP never contribute.
+**Permanent MP earned = base reward × prestige multiplier × challenge multiplier**
 
-For example, **Rusty Aim** and **Empty Pockets** together give +25%. Earn 200 permanent MP in the first 30 days and you receive 200 immediately and 50 on day 30. A later reward of 100 permanent MP pays 125 immediately.
+Add the percentages of all active challenges to get the challenge bonus. Multiply each reward by both bonuses as soon as you earn it. Ending a life early keeps the permanent MP already earned. Refunds, deposits and temporary MP earn no bonus. Challenges leave the normal completion requirements for trials and contracts in place.
+
+For example, **Empty Pockets**, **The Long Road**, **Self Made**, **Fate's Hands** and **Luck of the Draw** give +75% together. With +20% from prestige, a 100 MP reward pays **100 × 1.20 × 1.75 = 210 permanent MP**, even on the first day.
 
 | Group | Challenge | Extra permanent MP | Effect for this life |
 | --- | --- | ---: | --- |

@@ -128,7 +128,6 @@ namespace RimRogue
             if(secondChanceArmed && dead.Dead)return;
             // Forced reincarnation and departing story endings bypass Pawn.Kill.
             if(!dead.Dead) RememberPawnSettings();
-            MatureChallenges();
             if(started>=0 && Now-started>=Contract.Days*GenDate.TicksPerDay) CheckContracts();
             // End trial effects before taking the life snapshot. Unfinished trials pay nothing.
             var previousBoard=board;
@@ -320,6 +319,7 @@ namespace RimRogue
             SaveMiracles();
             Scribe_References.Look(ref hero, "protagonist");
             Scribe_Deep.Look(ref memory, "deathMemory");
+            LoadChallengeCredit();
             Scribe_References.Look(ref departingIdeo, "departingIdeo");
             Scribe_Values.Look(ref nextIdeoFile, "nextIdeoFile");
             Scribe_Values.Look(ref nextIdeoName, "nextIdeoName");

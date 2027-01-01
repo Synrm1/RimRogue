@@ -146,8 +146,8 @@ namespace RimRogue
                 RogueUI.Label(new Rect(full.width-252,y+4,238,24),earned+" / 250 base permanent MP",RogueUI.Gold,GameFont.Small,TextAnchor.MiddleRight);
                 RogueUI.Label(new Rect(50,y+27,full.width-62,23),"Vanilla Quests Expanded  ·  Optional  ·  Hover for stage rewards",RogueUI.Muted);
                 string stages=string.Join("\n",line.stages.Select(s=>(owner.CompletedStage(s) ? "Complete  ·  " : "")+
-                    s.label+"  +"+s.reward+" permanent MP"));
-                TooltipHandler.TipRegion(row,stages+"\n\nBase rewards before prestige. Each stage pays once this life. Side quests grant no MP.");
+                    s.label+"  +"+s.reward+" base permanent MP"));
+                TooltipHandler.TipRegion(row,stages+"\n\n"+owner.ActiveRewardFormula+"\nEach stage pays once this life. Side quests grant no MP.");
                 y+=60;
             }
             foreach(var c in contracts)

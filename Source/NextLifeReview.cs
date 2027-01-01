@@ -91,7 +91,7 @@ namespace RimRogue
                     if(run.PrestigeFeaturesUnlocked)
                     {
                         string challenge=selected.Count==0 ? "None" :
-                            "+"+Math.Min(run.SelectedRate,ChallengeCap)+"% permanent MP after 30 days\n"+
+                            run.RewardFormula(run.SelectedRate)+"\n"+
                             string.Join("\n",selected.Select(c=>c.name+"  ·  "+c.description));
                         if(w.nextChallenges.Count>selected.Count)
                             challenge+="\nSome choices no longer apply and will be skipped.";

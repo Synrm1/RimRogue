@@ -9,25 +9,20 @@ namespace RimRogue
 {
     public sealed partial class RogueRun
     {
-        private const int ChallengeCap=50, ChallengeDelay=30*Day;
         private HashSet<string> challenges=new HashSet<string>();
-        private int challengeRate, challengeRemainder, challengeBank;
-        private bool challengeMature;
+        private int challengeRate;
         private LifeMemory protectedMemory;
         internal bool ChallengeActive(string id) => challenges.Contains(id);
 
         private void SaveChallenges()
         {
             Scribe_Collections.Look(ref challenges,"activeChallenges",LookMode.Value);
-            Scribe_Values.Look(ref challengeRate,"challengeRate");
-            Scribe_Values.Look(ref challengeRemainder,"challengeHundredths");
-            Scribe_Values.Look(ref challengeBank,"pendingChallengeMP");
-            Scribe_Values.Look(ref challengeMature,"challengeMature");
+
             Scribe_Deep.Look(ref protectedMemory,"suppressedInheritance");
             if(Scribe.mode!=LoadSaveMode.PostLoadInit)return;
             challenges??=new HashSet<string>();
-            // Retire restrictions on load, keeping any MP already banked for day 30.
-            if(Challenge.Normalize(challenges))challengeRate=ActiveRate;
+            Challenge.Normalize(challenges);
+            challengeRate=ActiveRate;
         }
 
         internal bool SuspendsSkill(SkillDef skill) => ChallengeActive(Challenge.SkillGroup(skill));
@@ -75,7 +70,7 @@ namespace RimRogue
         private IEnumerable<Challenge> SelectedChallenges(LifeMemory inherited) =>
             Challenge.All.Where(c=>wallet.nextChallenges.Contains(c.id) && ChallengeBlock(c,inherited)==null);
         private int SelectedRate => SelectedChallenges(memory).Sum(c=>c.bonus);
-        private int ActiveRate => Math.Min(ChallengeCap,Challenge.All.Where(c=>ChallengeActive(c.id)).Sum(c=>c.bonus));
+        private int ActiveRate => Challenge.All.Where(c=>ChallengeActive(c.id)).Sum(c=>c.bonus);
 
         private void ToggleChallenge(Challenge choice)
         {
@@ -95,60 +90,27 @@ namespace RimRogue
                 protectedMemory=inherited;
         }
 
-        private bool HasChallengeBonus => challengeRate>0 || challengeBank>0;
-        private bool ChallengeDue => HasChallengeBonus && started>=0 && Now-started>=ChallengeDelay;
-        internal string PendingChallengeWarning => HasChallengeBonus && !challengeMature && !ChallengeDue ?
-            "\n\nLeaving before day 30 forfeits the Prestige Challenge bonus. Earned base MP stays with you." : "";
-        internal string ChallengeProgress => !HasChallengeBonus ? null :
-            "Prestige Challenges  ·  "+(challengeRate>0 ? "+"+challengeRate+"% permanent MP  ·  " : "")+
-            (challengeMature ? "Active for this life" : challengeBank+" pending  ·  "+Math.Max(0,(ChallengeDelay-(Now-started))/(float)Day).ToString("0.0")+" days to payout");
-        internal string ChallengeTooltip => challengeRate==0 ? "Previously earned bonus MP becomes permanent on day 30." :
+        // Older lives could have already calculated MP awaiting the day-30 payout.
+        // Read these fields only on load. The migrated wallet is saved in their place.
+        private void LoadChallengeCredit()
+        {
+            if(Scribe.mode!=LoadSaveMode.LoadingVars || wallet==null || memory!=null)return;
+            int pending=0,hundredths=0;
+            Scribe_Values.Look(ref pending,"pendingChallengeMP");
+            Scribe_Values.Look(ref hundredths,"challengeHundredths");
+            if(pending==0 && hundredths==0)return;
+            wallet.mpFraction+=hundredths*(FractionUnits/100);
+            CreditMP(pending+wallet.mpFraction/FractionUnits);
+            wallet.mpFraction%=FractionUnits;
+        }
+
+        internal string ChallengeProgress => challengeRate==0 ? null : ActiveRewardFormula;
+        internal string ChallengeTooltip =>
             (challenges.Count<=8
                 ? string.Join("\n",Challenge.All.Where(c=>ChallengeActive(c.id)).Select(c=>c.name+"  ·  "+c.description))
                 : string.Join("\n",Challenge.All.Where(c=>ChallengeActive(c.id)).GroupBy(c=>c.group)
                     .Select(g=>g.Key+"  ·  "+string.Join(", ",g.Select(c=>c.name)))))+
-            "\n\nThe extra permanent MP unlocks after 30 days. Restrictions last for this life.";
-        internal int PreviewWithChallenges(int gain) => challengeMature || ChallengeDue ?
-            gain+(int)(((long)gain*challengeRate+challengeRemainder)/100) : gain;
-
-        // Contracts mature in the next life, after its 30-day challenge gate.
-        private int NextContractReward(int amount)
-        {
-            int gain=Scaled(amount,wallet.mpFraction,out _);
-            int rate=PrestigeFeaturesUnlocked ? Math.Min(ChallengeCap,SelectedRate) : 0;
-            return gain+(int)((long)gain*rate/100);
-        }
-
-        // Every normal payout passes through here once, after wealth and prestige.
-        // Delay only the bonus. Maintain fractional credit for small rewards.
-        private int CreditMP(int gain)
-        {
-            MatureChallenges();
-            if(challengeRate>0)
-            {
-                long hundredths=(long)gain*challengeRate+challengeRemainder;
-                challengeRemainder=(int)(hundredths%100);
-                int extra=(int)(hundredths/100);
-                if(challengeMature) gain+=extra;
-                else challengeBank+=extra;
-            }
-            wallet.mp+=gain;
-            earnedMP+=gain;
-            return gain;
-        }
-
-        private void MatureChallenges()
-        {
-            if(challengeMature || !ChallengeDue)return;
-            challengeMature=true;
-            int payout=challengeBank;
-            challengeBank=0;
-            wallet.mp+=payout;
-            earnedMP+=payout;
-            Messages.Message("Prestige Challenges  ·  Day 30  ·  +"+payout+" permanent MP."+
-                (challengeRate>0 ? " Future rewards include the "+challengeRate+"% bonus." : ""),
-                MessageTypeDefOf.PositiveEvent,false);
-        }
+            "\n\n+"+challengeRate+"% from challenges. Every reward includes the bonus from the start of this life.";
 
         private sealed partial class BoundaryWindow
         {
@@ -163,9 +125,8 @@ namespace RimRogue
                 int selected=choices.Where(x=>x.on && x.reason==null).Sum(x=>x.choice.bonus);
                 int count=choices.Count(x=>x.on && x.reason==null);
                 var header=new Rect(area.x,area.y,area.width-118,26);
-                string cap=selected>=ChallengeCap ? "Cap reached" : "Max +"+ChallengeCap+"%";
-                RogueUI.Label(header,count+" active   ·   +"+Math.Min(selected,ChallengeCap)+"% permanent MP   ·   "+cap,RogueUI.Gold);
-                TooltipHandler.TipRegion(header,"Survive 30 days to collect the bonus on all permanent MP earned since arrival. Later rewards include it immediately. Ending early loses only the pending bonus.");
+                RogueUI.Label(header,count+" selected   ·   +"+selected+"% from challenges",RogueUI.Gold);
+                TooltipHandler.TipRegion(header,"Challenge bonuses add together without a cap. They multiply permanent MP earnings from the start of the next life.");
                 if(RogueUI.Button(new Rect(area.xMax-110,area.y,110,26),"Clear all",ids.Count>0))
                 {
                     ids.Clear();
@@ -173,8 +134,7 @@ namespace RimRogue
                     return;
                 }
                 string info=ids.Count>count ? "Unavailable selections are skipped. Review them under Selected." :
-                    selected>=ChallengeCap ? "Extra restrictions add no further MP. The bonus pays on day 30, then as you earn." :
-                    "Day 30 pays the bonus since arrival. Later earnings include it immediately.";
+                    run.RewardFormula(selected);
                 RogueUI.Label(new Rect(area.x,area.y+27,area.width,24),info,ids.Count>count?RogueUI.Amber:RogueUI.Muted);
                 var groups=ChallengeGroups.Where(g=>g=="All" || g=="Selected" || choices.Any(x=>x.choice.group==g)).ToList();
                 float width=area.width/groups.Count;
@@ -198,11 +158,9 @@ namespace RimRogue
                 Rows(list,rows.Count,78,(i,row)=>{
                     var (c,reason,on)=rows[i];
                     var other=c.alternative==null ? null : choices.FirstOrDefault(x=>x.on && x.choice.id==c.alternative).choice;
-                    int old=other!=null && run.ChallengeBlock(other,run.memory)==null ? other.bonus : 0;
-                    int gain=Math.Min(ChallengeCap,selected-old+c.bonus)-Math.Min(ChallengeCap,selected);
-                    string action=on ? "Remove" : reason!=null ? "Locked" : other!=null ? "Swap" : gain==0 ? "Add" : "Add +"+gain+"%";
+                    string action=on ? "Remove" : reason!=null ? "Locked" : other!=null ? "Swap" : "Add +"+c.bonus+"%";
                     string hint=reason ?? (other!=null ? "Replaces "+other.name+"." : "Applies for one life.")+
-                        " Combined bonuses stop at +50%. Suspended upgrades stay reserved.";
+                        " The bonus starts immediately. Suspended upgrades stay reserved.";
                     if(c.group=="Skills" && c.id!="passions") hint+=" Only base levels reset. Keep passions and recover your best levels next life.";
                     var ink=reason!=null ? RogueUI.Muted : on ? RogueUI.Gold : RogueUI.Cyan;
                     string title=c.name+"   ·   +"+c.bonus+"%"+(reason!=null ? "   ·   "+reason : other!=null ? "   ·   Replaces "+other.name : "");

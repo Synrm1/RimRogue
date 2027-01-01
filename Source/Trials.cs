@@ -26,9 +26,10 @@ namespace RimRogue
         {
             double scale=state?.scale ?? TrialScale;
             int bonus=state?.qualityBonus ?? t.QualityBonus(scale);
-            int tenths=Scaled(t.Earnings(scale,bonus),wallet.trialFraction,out remainder);
-            // Apply the current reduction once, before rounding the preview or actual award.
-            return TrialWealth.Round((long)tenths*(100-TrialCut)/1000d);
+            // Apply any forfeit reduction to the base, then both earning multipliers.
+            decimal tenths=t.Earnings(scale,bonus)*(100-TrialCut)/100m;
+            int scaled=Scaled(tenths,challengeRate,wallet.trialFraction,out remainder);
+            return TrialWealth.Round(scaled/10d);
         }
         // Include all home maps so moving the protagonist to an outpost cannot lower the challenge.
         internal double TrialScale
@@ -50,7 +51,7 @@ namespace RimRogue
             try { return StorytellerUtility.DefaultThreatPointsNow(map); }
             finally { Rand.PopState(); }
         }
-        internal int TrialReward(Trial t) => PreviewWithChallenges(TrialPayout(t,Running(t.id),out _));
+        internal int TrialReward(Trial t) => TrialPayout(t,Running(t.id),out _);
         internal int TrialTarget(Trial t) => Running(t.id)?.goal ?? t.Target(TrialScale);
         internal int TrialDays => Math.Max(0,(int)Math.Ceiling((board.next-Now)/(double)Day));
         internal int TrialTime(TrialState state) => Math.Max(0,state.start+state.duration*Day-Now);

@@ -98,20 +98,34 @@ namespace RimRogue
                 Find.WindowStack.Add(new ApotheosisWindow(title,gains,details));
         }
 
-        // Carry sub-point earnings so even small recurring rewards benefit from prestige.
-        // A preview reads the same fractions but never advances them.
-        private int Scaled(int amount,int fraction,out int remainder)
-        {
-            long extra=(long)amount*wallet.prestigeMP+fraction;
-            remainder=(int)(extra%100000);
-            return (int)Math.Min(int.MaxValue,amount+extra/100000);
-        }
-        internal int PreviewMP(int amount) => PreviewWithChallenges(Scaled(amount,wallet.mpFraction,out _));
-        private int EarnMP(int amount)
-        {
-            int gain=Scaled(amount,wallet.mpFraction,out wallet.mpFraction);
-            return CreditMP(gain);
-        }
+        // Prestige is recorded in 100 MP increments. Combining both multipliers
+        // before converting to whole points keeps small bonuses meaningful.
+        private const int FractionUnits=100000;
+        private decimal PrestigeMultiplier => 1m+wallet.prestigeMP/100000m;
+        private static decimal ChallengeMultiplier(int rate) => 1m+rate/100m;
+        private decimal RewardMultiplier(int rate) => PrestigeMultiplier*ChallengeMultiplier(rate);
+        private string RewardFormula(int rate) =>
+            "Base MP × "+PrestigeMultiplier.ToString("0.###")+" prestige × "+ChallengeMultiplier(rate).ToString("0.##")+
+            " challenges = "+RewardMultiplier(rate).ToString("0.#####")+"× permanent MP";
+        internal string ActiveRewardFormula => RewardFormula(challengeRate);
 
+        // Use the wallet's existing fractional units for both MP and trial tenths.
+        // Previews use the same calculation without advancing the remainder.
+        private int Scaled(decimal amount,int rate,int fraction,out int remainder)
+        {
+            decimal total=amount*RewardMultiplier(rate)+fraction/(decimal)FractionUnits;
+            remainder=(int)(total%1m*FractionUnits);
+            return (int)Math.Min(int.MaxValue,total);
+        }
+        internal int PreviewMP(int amount) => Scaled(amount,challengeRate,wallet.mpFraction,out _);
+        private int NextContractReward(int amount) => Scaled(amount,SelectedRate,wallet.mpFraction,out _);
+        private int EarnMP(int amount) => CreditMP(Scaled(amount,challengeRate,wallet.mpFraction,out wallet.mpFraction));
+
+        private int CreditMP(int gain)
+        {
+            wallet.mp+=gain;
+            earnedMP+=gain;
+            return gain;
+        }
     }
 }

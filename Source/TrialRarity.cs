@@ -93,7 +93,7 @@ namespace RimRogue
             return Math.Max(minimum,baseMP*(1+qualityBonus/100d));
         }
 
-        // The wallet applies prestige in tenths of a permanent MP before rounding.
+        // Trials use tenths of a permanent MP until prestige and challenges are applied.
         internal int Earnings(double scale,int qualityBonus) =>
             TrialWealth.Round(RatedMP(scale,qualityBonus)*TrialWealth.Percent(scale)/10d);
     }
