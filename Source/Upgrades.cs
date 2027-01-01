@@ -181,12 +181,13 @@ namespace RimRogue
             foreach(var key in onlyShards ? w.shardUpgrades.Keys : w.UpgradeKeys)
             {
                 // Keep drawbacks and reservations intact while the benefits are suspended.
-                if(ChallengeActive("mortal") && w.shardUpgrades.ContainsKey(key)) continue;
+                if(w.shardUpgrades.ContainsKey(key) && SuspendsShard(key)) continue;
+                if(key.StartsWith("t/") && ChallengeActive("traits") && w.upgrades.TryGetValue(key,out int cost) && cost>0) continue;
                 var k=key.Split('/');
                 switch(k[0])
                 {
                     case "g":
-                        if(ChallengeActive("genes"))break;
+                        if(ChallengeActive("endo"))break;
                         var gene=DefDatabase<GeneDef>.GetNamedSilentFail(k[1]);
                         if (gene!=null && !Filters.Astrogene(gene) && p.genes!=null && !p.genes.HasEndogene(gene)) p.genes.AddGene(gene,false);
                         break;

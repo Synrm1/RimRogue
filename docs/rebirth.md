@@ -8,7 +8,7 @@
 
 Your first life starts with **0 MP**. Earn **permanent MP** from Rogue Trials, Colony Legacy, story quests, Corruption Contracts and supported Vanilla Quests Expanded campaigns. It carries across lives until prestige. **Each prestige leaves you with 500 MP** before reservations. Drawbacks grant **temporary MP** only while selected and contribute nothing to prestige.
 
-Each life starts with **RP equal to available MP** after reservations. With no drawbacks selected, you begin your first life with **0 RP**. Daily RP recovery starts at **1% of available MP** and increases permanently with prestige. You recover RP after each full day. Fractional points carry over. At the starting rate, 150 available MP restores 3 RP every two days. Recovery stops at full RP and unspent RP expires at reincarnation.
+By default, each life starts with **RP equal to available MP** after reservations. [Prestige Challenges](story.md#prestige-challenges) can halve starting RP, reduce it to zero or halve daily recovery. With no drawbacks selected, you begin your first life with **0 RP**. Daily RP recovery starts at **1% of available MP** and increases permanently with prestige. You recover RP after each full day. Fractional points carry over. At the starting rate, 150 available MP restores 3 RP every two days. Recovery stops at full RP and unspent RP expires at reincarnation.
 
 Hover over the **RP / MP** balance to see permanent MP, temporary drawback MP, reservations, the scenario deposit and your RP limit. During a life it also shows daily recovery and the time until your next RP when you are below the limit.
 
@@ -50,7 +50,7 @@ The protagonist keeps work priorities, self-tend and hostility response across l
 
 Rim Rogue remembers the highest base level your protagonist has reached in each skill. A skill that falls from 16 to 13 still plays at 13 for the rest of the life unless you train it again. On reincarnation it returns to 16 with zero progress toward 17. If you finish at your peak, you keep your current progress toward the next level. Gene aptitude bonuses do not raise the recorded peak.
 
-Peaks survive saving, forced reincarnation and prestige. **Mortal Beginnings** still starts you at zero for one life. You can set new records during that challenge. Companions are unaffected. For existing saves, tracking begins with the skill levels available when the save loads.
+Peaks survive saving, forced reincarnation and prestige. [Skill challenges](story.md#prestige-challenges) start selected groups at zero for one life. You can still set new records. Companions are unaffected. For existing saves, tracking begins with the skill levels available when the save loads.
 
 **Overview** and the **Passions** picker use RimWorld’s skill order, including the display positions set by mods. Read down the left column of Overview, then the right. The order stays the same as skills level up. Between lives, **Passions** shows the inherited peak beside each skill, before temporary modifiers. Gold ticks on the Overview bars mark peak base levels. Hover over a skill for its current level, base level, aptitude, peak and XP. Above 20 the bar stays full and the tooltip gives exact numbers.
 

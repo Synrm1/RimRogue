@@ -53,7 +53,7 @@ namespace RimRogue
         {
             var order=new GeneOrder { balance=permanent ? MP : RP };
             if(!ModsConfig.BiotechActive || changingWorld || (memory==null && hero?.genes==null) ||
-                (permanent ? !openingPending && memory==null : !Here || openingPending || TrialShopLocked || ChallengeActive("genes")))
+                (permanent ? !openingPending && memory==null : !Here || openingPending || TrialShopLocked || ChallengeActive("xeno")))
             {
                 order.error="Gene purchases are unavailable right now.";
                 return order;

@@ -33,7 +33,7 @@ namespace RimRogue
         }
         internal float NeuralHeat => hero?.psychicEntropy?.EntropyValue ?? 0f;
         internal int HeatCost => (int)Math.Round(NeuralHeat, MidpointRounding.AwayFromZero);
-        internal bool CanEraseHeat => !TrialShopLocked && ModsConfig.RoyaltyActive && Here && RoyalShop &&
+        internal bool CanEraseHeat => !ChallengeActive("heat") && !TrialShopLocked && ModsConfig.RoyaltyActive && Here && RoyalShop &&
             NeuralHeat > 0f && HeatCost >= 0 && RP >= HeatCost;
 
         internal bool EraseHeat()
@@ -180,7 +180,8 @@ namespace RimRogue
             float heat = owner.NeuralHeat;
             int cost = owner.HeatCost;
             string amount = heat > 0f && heat < .01f ? "<0.01" : heat.ToString("0.##");
-            string hint = !owner.Here ? "Open the protagonist’s map to erase neural heat." :
+            string hint = owner.ChallengeActive("heat") ? "Burnout disables Erase Heat for this life." :
+                !owner.Here ? "Open the protagonist’s map to erase neural heat." :
                 heat <= 0f ? "No neural heat to erase." :
                 cost > owner.RP ? "You need " + (cost - owner.RP) + " more RP to erase all neural heat." :
                 "Clear all neural heat at 1 RP per heat, rounded to the nearest RP. Half points round up.";
@@ -200,10 +201,13 @@ namespace RimRogue
                 Widgets.DrawBoxSolid(row,RogueUI.Panel);
                 RogueUI.Label(new Rect(10,row.y,row.width-166,40),"Level "+a.level+"  ·  "+a.LabelCap,Color.white);
                 TooltipHandler.TipRegion(row.LeftPart(.7f),a.description ?? a.label);
-                bool owned=owner.Hero.abilities.GetAbility(a)!=null;
-                if(RogueUI.Button(new Rect(row.xMax-150,row.y+3,146,34),owner.PermanentCast(a)?"Permanent":owned?"This life":a.level*200+" RP",
-                    !owned && !owner.PermanentCast(a) && owner.Here && a.level<=level && owner.RP>=a.level*200,
-                    hint:owner.PermanentCast(a)?"Earned through Royal Ascent.":"RP purchases last for this life only.")) owner.Learn(a);
+                bool owned=owner.Hero.abilities.GetAbility(a)!=null, permanent=owner.PermanentCast(a);
+                bool paused=permanent && !owned && (owner.ChallengeActive("casts") || owner.ChallengeActive("psychic"));
+                string status=paused?"Suspended":permanent?"Permanent":owned?"This life":a.level*200+" RP";
+                string note=paused?"Your challenge suspends this permanent psycast for one life.":
+                    permanent?"Earned through Royal Ascent.":"RP purchases last for this life only.";
+                if(RogueUI.Button(new Rect(row.xMax-150,row.y+3,146,34),status,
+                    !owned && !permanent && owner.Here && a.level<=level && owner.RP>=a.level*200,hint:note)) owner.Learn(a);
             }
             Widgets.EndScrollView();
         }

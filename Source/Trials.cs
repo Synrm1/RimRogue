@@ -176,7 +176,7 @@ namespace RimRogue
             if(t.Workshop)return WorkshopRequirement(t,map);
             if(t.GradedOrder)return OrderRequirement(t,map);
             if(t.group==TrialGroup.Community)return CommunityRequirement(t);
-            bool HasPowers() => !ChallengeActive("mortal") && ModsConfig.AnomalyActive && wallet.shardUpgrades.Count>0;
+            bool HasPowers() => ModsConfig.AnomalyActive && wallet.shardUpgrades.Keys.Any(k=>!SuspendsShard(k));
             bool HasPsy() => ModsConfig.RoyaltyActive && KnownPsycasts(hero).Any();
             string Need(bool met,string reason) => met ? null : reason;
             string Work(SkillDef skill) => Need(CanWork(skill),"No colonist can use "+skill.LabelCap);

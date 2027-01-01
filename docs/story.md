@@ -144,19 +144,44 @@ After you prestige, **Apotheosis** summarizes the cycle you just finished. It sh
 
 ## Prestige Challenges
 
-After your first prestige, choose optional challenges under **Legacy → Challenges** between lives. Each selection lasts one life. The combined bonus is capped at **+50% permanent MP**.
+After your first prestige, open **Legacy → Challenges** between lives. Choose from 24 options across Skills, Supplies, Legacy and Powers. Use **Selected** to review your choices or **Clear all** to start over. Each restriction lasts one life. You can keep adding restrictions after the **+50% permanent MP** cap.
+
+Choose **Half Rations** or **Empty Pockets** to reduce starting RP. Either combines with **The Long Road**. For psychic inheritance, choose **Forgotten Arts** to keep your levels or **Severance** to leave both levels and psycasts behind. **Swap** replaces the other choice.
+
+The game hides choices tied to inactive DLC. Some choices require specific rewards or purchases. For example, Cold Start requires the starting mechlink and at least one purchased mech. The next-life review checks your final selections again. Suspended purchases stay reserved and return the following life. Miracles remain available.
 
 You receive normal rewards immediately. The game sets aside the extra percentage of permanent MP earned since arrival, after wealth and prestige bonuses. **Survive 30 full days** to collect that amount once. Later payouts include the bonus immediately. Fractional credit carries between payouts in the same life. Ending the life early forfeits only the pending bonus. Refunds, deposits and temporary MP never contribute.
 
-For example, with a +25% challenge, earning 200 permanent MP in the first 30 days pays 200 immediately and another 50 on day 30. A later reward of 100 permanent MP pays 125 immediately.
+For example, **Rusty Aim** and **Empty Pockets** together give +25%. Earn 200 permanent MP in the first 30 days and you receive 200 immediately and 50 on day 30. A later reward of 100 permanent MP pays 125 immediately.
 
-| Challenge | Extra permanent MP | Effect for this life |
-| --- | ---: | --- |
-| Mortal Beginnings | +25% | Start with zero base skill levels and keep passions. Afterward, recover your lifetime peaks, including any new records from the challenge. At equal levels, keep the better XP progress. |
-| Sealed Vault | +10% | No deposits, repairs or withdrawals. Stored items stay safe. |
-| Genetic Purity | +15% | Suspend purchased endogenes and close the xenogene shop. Gene reservations stay in place. Requires Biotech. |
-| The Long Road | +25% | Begin with full RP. Daily RP recovery is halved after prestige bonuses. At the base rate, 100 available MP restores 1 RP every two days. |
-| A True Mortal | +30% | Suspend inherited psylinks, psycasts, Anomaly powers, beneficial Anomaly traits and Void touched. Requires Royalty or Anomaly. |
+| Group | Challenge | Extra permanent MP | Effect for this life |
+| --- | --- | ---: | --- |
+| Skills | Rusty Aim | +5% | Start Shooting and Melee at zero. |
+| Skills | Green Hands | +8% | Start Construction, Mining, Plants and Animals at zero. |
+| Skills | Apprentice | +7% | Start Cooking, Crafting and Artistic at zero. |
+| Skills | Lost Knowledge | +5% | Start Medical, Social, Intellectual and extra modded skills at zero. |
+| Skills | Fading Fire | +10% | Suspend purchased passions. Natural passions stay. |
+| Supplies | Half Rations | +10% | Start with half your available RP, rounded down. Your RP limit stays the same. |
+| Supplies | Empty Pockets | +20% | Start with zero RP. Recover RP up to your normal limit. |
+| Supplies | The Long Road | +25% | Recover half your usual daily RP, including prestige bonuses. |
+| Supplies | Self Made | +15% | Close the item shop, including shopping lists and instant installs. |
+| Supplies | Fate's Hands | +10% | Close the event shop. Natural events still occur. |
+| Supplies | Luck of the Draw | +5% | Give up buying trial offers. Free offers arrive as usual. |
+| Legacy | Unwritten | +10% | Suspend positive traits bought with MP. Keep drawbacks and innate traits. |
+| Legacy | Leave No Trace | +4% | No vault deposits. Items already stored stay safe. |
+| Legacy | Under Seal | +4% | No vault withdrawals. Items can still carry over to later lives. |
+| Legacy | Wear and Tear | +2% | Disable vault repairs. Ordinary repairs are unaffected. |
+| Legacy | Cold Start | +5% | Leave your purchased starting mechs behind. Keep the mechlink and bandwidth. |
+| Legacy | Original Blood | +8% | Suspend purchased endogenes. Keep your natural genes. |
+| Legacy | Fixed Genome | +7% | Close the xenogene shop. Ordinary gene implantation still works. |
+| Powers | Forgotten Arts | +5% | Suspend permanent psycasts. Keep your inherited psylink levels. |
+| Powers | Severance | +12% | Suspend the entire psychic inheritance, including psylink levels and permanent psycasts. |
+| Powers | Burnout | +5% | Disable Erase Heat. Use normal ways to reduce neural heat. |
+| Powers | Dormant Gifts | +6% | Suspend inherited Anomaly abilities. Void touched is a separate choice. |
+| Powers | Human Nature | +5% | Suspend beneficial Anomaly traits. Keep drawbacks. |
+| Powers | Beyond Reach | +7% | Suspend Void touched and its granted effects. |
+
+Skill challenges reset only the protagonist’s base levels in the chosen groups. Passions stay unless you choose Fading Fire. After that life you recover the best levels you reached, including new records. Ties keep the higher XP.
 
 ## Miracle Points
 

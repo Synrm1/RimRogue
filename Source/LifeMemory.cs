@@ -94,6 +94,7 @@ namespace RimRogue
         }
 
         internal IEnumerable<GeneDef> Genes => endogenes ?? Enumerable.Empty<GeneDef>();
+        internal bool HasAnomalyPower => powers?.Any(d=>d!=null && (!touched || d.defName!="VoidTerror"))==true;
         internal bool HasPower(AbilityDef d) => powers?.Contains(d) == true;
         internal void RestoreInnateTraits(Wallet w)
         {
@@ -120,22 +121,21 @@ namespace RimRogue
 
         // Challenges borrow a life. Preserve the best raw skill progress and any
         // innate powers that were deliberately omitted from the temporary pawn.
-        internal void RestoreSuppressed(LifeMemory prior,bool skillsPaused,bool powersPaused)
+        internal void RestoreSuppressed(LifeMemory prior,RogueRun run)
         {
             if(prior==null)return;
-            if(skillsPaused)
-                foreach(var previous in prior.skills)
+            foreach(var previous in prior.skills)
+                if(run.SuspendsSkill(previous.Def))
                     skills.FirstOrDefault(s=>s.Def==previous.Def)?.KeepBest(previous);
-            if(!powersPaused)return;
-            touched|=prior.touched;
-            if(prior.powers!=null)
+            if(run.ChallengeActive("void")) touched|=prior.touched;
+            if(run.ChallengeActive("abilities") && prior.powers!=null)
                 powers=(powers ?? new List<AbilityDef>()).Concat(prior.powers).Where(d=>d!=null).Distinct().ToList();
         }
 
         public Pawn CreateSuccessor(bool naked = true, Ideo startingIdeo = null) =>
-            CreateSuccessor(naked,startingIdeo,false,false);
+            CreateSuccessor(naked,startingIdeo,null);
 
-        internal Pawn CreateSuccessor(bool naked,Ideo startingIdeo,bool skillsPaused,bool powersPaused)
+        internal Pawn CreateSuccessor(bool naked,Ideo startingIdeo,RogueRun run)
         {
             var request = StartingPawnUtility.GetGenerationRequest(0);
             if (startingIdeo != null) request.FixedIdeo = startingIdeo;
@@ -171,9 +171,9 @@ namespace RimRogue
                 p.genes.xenotypeName = xenotypeName;
                 foreach (var gene in endogenes.Where(g => g != null)) p.genes.AddGene(gene, false);
             }
-            foreach (var memory in traits) if(!powersPaused || !memory.AnomalyBenefit) memory.Apply(p);
+            foreach (var memory in traits) if(run?.ChallengeActive("anomalyTraits")!=true || !memory.AnomalyBenefit) memory.Apply(p);
             p.Notify_DisabledWorkTypesChanged();
-            foreach (var memory in skills) memory.Apply(p,skillsPaused);
+            foreach (var memory in skills) memory.Apply(p,run?.SuspendsSkill(memory.Def)==true);
 
             p.story.bodyType = body;
             p.story.headType = head;
@@ -183,10 +183,10 @@ namespace RimRogue
             if (p.style != null && beard != null) p.style.beardDef = beard;
             if (faceParts != null)
                 foreach (var part in faceParts) part?.Apply(p);
-            if (!powersPaused && ModsConfig.AnomalyActive)
+            if (ModsConfig.AnomalyActive)
             {
-                if (touched) p.health.AddHediff(DefDatabase<HediffDef>.GetNamed("VoidTouched"));
-                if (powers != null) foreach (var d in powers)
+                if (touched && run?.ChallengeActive("void")!=true) p.health.AddHediff(DefDatabase<HediffDef>.GetNamed("VoidTouched"));
+                if (powers != null && run?.ChallengeActive("abilities")!=true) foreach (var d in powers)
                     if (d != null && p.abilities.GetAbility(d) == null) p.abilities.GainAbility(d);
             }
             if (!naked) return p;

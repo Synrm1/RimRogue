@@ -164,7 +164,7 @@ namespace RimRogue
             var reviewed=order;
             string action=permanent ? "Reserve" : "Buy";
             string prompt=permanent
-                ? "Reserve "+reviewed.total+" MP for "+reviewed.additions.Count+" endogenes? Your starting balance will be "+(reviewed.balance-reviewed.total)+" RP."
+                ? "Reserve "+reviewed.total+" MP for "+reviewed.additions.Count+" endogenes? Your starting balance will be "+run.PlannedRP(reviewed.balance-(int)reviewed.total)+" RP."
                 : "Spend "+reviewed.total+" RP on "+reviewed.additions.Count+" xenogenes for this life?";
             Confirm(prompt,action,()=>
             {
@@ -183,7 +183,7 @@ namespace RimRogue
             float split=area.width*.38f;
             Saved(new Rect(0,76,split-12,area.height-162));
             Selection(new Rect(split,76,area.width-split,area.height-162));
-            string summary=order.error ?? notice ?? (permanent ? "MP reservations reduce next life’s starting RP." : "Each new xenogene increases the next price by 20%.");
+            string summary=order.error ?? notice ?? (permanent ? "MP reservations reduce next life’s RP limit." : "Each new xenogene increases the next price by 20%.");
             RogueUI.Label(new Rect(0,area.yMax-80,area.width,32),summary.Truncate(area.width),order.error==null ? RogueUI.Muted : RogueUI.Gold);
             var info=new Rect(0,area.yMax-40,area.width-265,40);
             string balance=order.balance+unit+" available  ·  Metabolism "+order.before+" → "+order.after;

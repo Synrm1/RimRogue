@@ -29,7 +29,7 @@ namespace RimRogue
                 {
                     // A solo colonist can use the shop's paid instant installation service.
                     var item=recipe.addsHediff.spawnThingOnRemoved;
-                    if(p!=hero || TrialShopLocked || item==null || !ShopCart.Listed(item) ||
+                    if(p!=hero || ItemShopLocked || item==null || !ShopCart.Listed(item) ||
                         InstallTarget.Price((decimal)item.BaseMarketValue)>MP)continue;
                 }
                 foreach(var part in recipe.Worker.GetPartsToApplyOn(p,recipe))

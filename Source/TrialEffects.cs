@@ -234,6 +234,7 @@ namespace RimRogue
         {
             foreach(var key in wallet.shardUpgrades.Keys)
             {
+                if(SuspendsShard(key))continue;
                 var k=key.Split('/');
                 if(k[0]=="a")
                 {

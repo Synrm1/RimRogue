@@ -25,6 +25,7 @@ namespace RimRogue
             if(Live!=this || openingPending || shipEnding)return "Trial purchases unavailable";
             if(GravshipInFlight)return "Wait for landing";
             if(!Here || !hero.Map.IsPlayerHome)return "Open the protagonist’s home map";
+            if(ChallengeActive("offers"))return "Trial purchases disabled by Luck of the Draw";
             if(TrialShopLocked)return "Locked by "+ShopRestriction.title;
             return null;
         }

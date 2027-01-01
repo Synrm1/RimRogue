@@ -47,14 +47,15 @@ namespace RimRogue
                 private static string Names(IEnumerable<string> names) =>
                     string.Join("  ·  ",names.Where(n=>!n.NullOrEmpty()));
 
-                private IEnumerable<string> TraitNames(bool mortal)
+                private IEnumerable<string> TraitNames(bool noAnomalyTraits,bool noPaidTraits)
                 {
                     var w=run.wallet;
                     foreach(var t in w.innateTraits)
-                        if(t?.Def!=null && (!mortal || !t.AnomalyBenefit)) yield return t.ReviewLabel;
+                        if(t?.Def!=null && (!noAnomalyTraits || !t.AnomalyBenefit)) yield return t.ReviewLabel;
                     foreach(var key in w.UpgradeKeys)
                     {
-                        if(!key.StartsWith("t/") || (mortal && w.shardUpgrades.ContainsKey(key))) continue;
+                        if(!key.StartsWith("t/") || (noAnomalyTraits && w.shardUpgrades.ContainsKey(key)) ||
+                            (noPaidTraits && w.upgrades.TryGetValue(key,out int price) && price>0)) continue;
                         var parts=key.Split('/');
                         if(parts.Length!=3 || !int.TryParse(parts[2],out int degree)) continue;
                         var def=DefDatabase<TraitDef>.GetNamedSilentFail(parts[1]);
@@ -66,7 +67,7 @@ namespace RimRogue
                 private void Build()
                 {
                     var w=run.wallet;
-                    if(run.RP==0)
+                    if(run.MP==0)
                         Add(Glyph.Rogue,"Zero RP","Daily recovery starts once you have available MP. You can still earn permanent MP from trials.",RogueUI.Amber);
                     var scenario=DefDatabase<ScenarioDef>.GetNamedSilentFail(w.scenario??"RimRogue");
                     string start=w.scenario==null ? "Solo start" : scenario?.LabelCap.ToString()??"Unavailable. Using solo start.";
@@ -85,13 +86,15 @@ namespace RimRogue
                         Add(Glyph.Legacy,"Ideology",!run.nextIdeoFile.NullOrEmpty() ? "Load "+(run.nextIdeoName??run.nextIdeoFile) :
                             run.CurrentIdeology!=null ? "Keep "+run.CurrentIdeology.name : "Scenario default");
 
-                    var selected=Challenge.All.Where(c=>run.PrestigeFeaturesUnlocked && c.Available && w.nextChallenges.Contains(c.id)).ToList();
+                    var selected=run.SelectedChallenges(run.memory).ToList();
                     bool Paused(string id) => selected.Any(c=>c.id==id);
                     if(run.PrestigeFeaturesUnlocked)
                     {
                         string challenge=selected.Count==0 ? "None" :
                             "+"+Math.Min(run.SelectedRate,ChallengeCap)+"% permanent MP after 30 days\n"+
                             string.Join("\n",selected.Select(c=>c.name+"  ·  "+c.description));
+                        if(w.nextChallenges.Count>selected.Count)
+                            challenge+="\nSome choices no longer apply and will be skipped.";
                         Add(Glyph.Challenges,"Challenges",challenge,RogueUI.Amber);
                     }
                     if(ModsConfig.AnomalyActive && run.VoidShop)
@@ -102,42 +105,41 @@ namespace RimRogue
                                 c.name+"  ·  +"+run.NextContractReward(c.reward)+" permanent MP  ·  "+c.effect)),RogueUI.Crimson);
                     }
 
-                    bool mortal=Paused("mortal");
-                    Add(Glyph.Traits,"Traits",Names(TraitNames(mortal)));
+                    Add(Glyph.Traits,"Traits",Names(TraitNames(Paused("anomalyTraits"),Paused("traits"))));
                     var skills=RogueUI.OrderedSkills(run.memory.Skills,s=>s);
-                    Add(Glyph.Passions,"Passions",Names(skills.Select(s=>(skill:s,tier:run.AppliedPassion(s,run.Natural(s))))
+                    Add(Glyph.Passions,"Passions",Names(skills.Select(s=>(skill:s,tier:Paused("passions") ? run.Natural(s) : run.AppliedPassion(s,run.Natural(s))))
                         .Where(p=>p.tier!=Passion.None).Select(p=>p.skill.LabelCap+" ("+p.tier+")")));
                     if(ModsConfig.BiotechActive)
                     {
-                        var genes=Paused("genes") ? run.memory.Genes : run.PermanentGenes();
+                        var genes=Paused("endo") ? run.memory.Genes : run.PermanentGenes();
                         Add(Glyph.Endogenes,"Endogenes",Names(genes.Where(g=>g!=null && !Filters.Astrogene(g)).Select(ShopFilters.GeneName)));
                     }
-                    if(!mortal && ModsConfig.RoyaltyActive && run.RoyalShop)
+                    if(!Paused("psychic") && ModsConfig.RoyaltyActive && run.RoyalShop)
                     {
                         string psychic="Psylink level "+run.LinkLevel;
-                        if(!Expanded) psychic=Names(w.permanentCasts.Where(a=>a!=null && a.IsPsycast && a.level<=run.LinkLevel)
+                        if(!Expanded && !Paused("casts")) psychic=Names(w.permanentCasts.Where(a=>a!=null && a.IsPsycast && a.level<=run.LinkLevel)
                             .Select(a=>a.LabelCap.ToString()).Prepend(psychic));
                         Add(Glyph.Imperial,"Imperial legacy",psychic,RogueUI.Gold);
                     }
-                    if(!mortal && ModsConfig.AnomalyActive)
+                    if(ModsConfig.AnomalyActive)
                     {
-                        var powers=DefDatabase<AbilityDef>.AllDefs.Where(a=>run.memory.HasPower(a) ||
+                        var powers=Paused("abilities") ? new List<string>() : DefDatabase<AbilityDef>.AllDefs.Where(a=>run.memory.HasPower(a) ||
                             w.shardUpgrades.ContainsKey("a/"+a.defName) || w.upgrades.ContainsKey("a/"+a.defName))
                             .Select(a=>a.LabelCap.ToString()).ToList();
-                        if(run.memory.touched || w.UpgradeKeys.Contains("v/VoidTouched")) powers.Insert(0,"Void touched");
+                        if(!Paused("void") && (run.memory.touched || w.UpgradeKeys.Contains("v/VoidTouched"))) powers.Insert(0,"Void touched");
                         if(powers.Count>0) Add(Glyph.Anomaly,"Anomaly powers",Names(powers),RogueUI.Shard);
                     }
                     if(run.MaximumMiraclePoints>0) Add(Glyph.Miracle,"Miracles",MiracleReward(run.MaximumMiraclePoints),RogueUI.Grace);
-                    if(run.MechanitorUnlocked) Mechs();
+                    if(run.MechanitorUnlocked) Mechs(Paused("mechs"));
                     if(run.VaultOpen)
                     {
-                        string storage=run.Stored.Count+" / "+run.VaultSlots+" slots"+(Paused("sealed") ? "  ·  Sealed this life" : "");
+                        string storage=run.Stored.Count+" / "+run.VaultSlots+" slots";
                         if(run.Stored.Count>0) storage+="\n"+Names(run.Stored.Select(t=>t.LabelCap.ToString()));
                         Add(Glyph.Vault,"Sub Space Vault",storage,RogueUI.Shard);
                     }
                 }
 
-                private void Mechs()
+                private void Mechs(bool paused)
                 {
                     var w=run.wallet;
                     string info=w.startWithMechlink ? "Starting mechlink" : "Starting mechlink off";
@@ -145,7 +147,7 @@ namespace RimRogue
                     if(w.startingMechs.Count>0)
                     {
                         var catalog=StarterMech.Catalog().ToDictionary(m=>m.Id);
-                        if(!w.startWithMechlink) info+="  ·  Deployment paused";
+                        if(paused || !w.startWithMechlink) info+="  ·  Deployment paused";
                         info+="\n"+Names(w.startingMechs.GroupBy(o=>o.model).Select(g=>g.Count()+" × "+
                             (catalog.TryGetValue(g.Key,out var mech) ? mech.Name : g.Key+" (unavailable)")));
                     }

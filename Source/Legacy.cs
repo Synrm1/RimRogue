@@ -57,7 +57,7 @@ namespace RimRogue
                 if (brain!=null && !health.HasHediff(HediffDefOf.MechlinkImplant))
                     pawn.health.AddHediff(HediffDefOf.MechlinkImplant,brain);
             }
-            if (!ChallengeActive("mortal") && RoyalShop && ModsConfig.RoyaltyActive)
+            if (!ChallengeActive("psychic") && RoyalShop && ModsConfig.RoyaltyActive)
             {
                 int missing=LinkLevel-pawn.GetPsylinkLevel();
                 var prior=pawn.abilities.abilities.Select(a=>a.def).ToList();
@@ -73,9 +73,10 @@ namespace RimRogue
                     // Discard the temporary random powers from vanilla level changes.
                     foreach(var a in pawn.abilities.abilities.Select(a=>a.def).Where(d=>d.IsPsycast && !prior.Contains(d)).ToList())
                         pawn.abilities.RemoveAbility(a);
-                    foreach(var a in wallet.permanentCasts)
-                        if(a.IsPsycast && a.level<=pawn.GetPsylinkLevel() && pawn.abilities.GetAbility(a)==null)
-                            pawn.abilities.GainAbility(a);
+                    if(!ChallengeActive("casts"))
+                        foreach(var a in wallet.permanentCasts)
+                            if(a!=null && a.IsPsycast && a.level<=pawn.GetPsylinkLevel() && pawn.abilities.GetAbility(a)==null)
+                                pawn.abilities.GainAbility(a);
                 }
             }
             if (VoidShop && ModsConfig.AnomalyActive && wallet.contracts.Count>0)

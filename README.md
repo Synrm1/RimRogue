@@ -24,7 +24,7 @@ Use **Locate** on an active trial to jump to a visible target. Check **Didn’t 
 | Resource | How it works |
 | --- | --- |
 | **Max Points (MP)** | Trials, Colony Legacy and story endings award permanent MP. It carries across lives until prestige. Drawbacks grant temporary MP while selected. |
-| **Rogue Points (RP)** | Each new life starts with RP equal to available MP after reservations. Spend it in the shop. Recovery starts at 1% of available MP per day. |
+| **Rogue Points (RP)** | By default, you start each life with RP equal to available MP after reservations. Daily recovery starts at 1% of available MP. [Prestige Challenges](docs/story.md#prestige-challenges) can reduce starting RP or recovery. |
 | **Trait and quest slots** | Each required ending grants one extra slot of each kind on its first completion. Repeating an ending still pays permanent MP. |
 
 To end a run early, use **Overview → Force reincarnate**. Review your [vault](docs/story.md#ship-launch) first. The [reincarnation save setting](docs/rebirth.md#reincarnation-saves) lets you reuse one checkpoint per playthrough.

@@ -76,7 +76,7 @@ namespace RimRogue
         public bool Active => hero != null || memory != null;
         public int Life => life;
         // During setup the balance is a preview of the next life after reservations.
-        public int RP => openingPending || memory!=null ? MP : wallet?.rp ?? 0;
+        public int RP => openingPending || memory!=null ? PlannedRP(MP) : wallet?.rp ?? 0;
         public int MP => wallet == null ? 0 : Math.Max(0, wallet.mp - wallet.deposit - wallet.upgrades.Values.Sum() - LegacyPassionCost * wallet.passions.Count - wallet.purchased.Values.Sum(PassionPrice));
         public bool Here => hero != null && !hero.Dead && hero.Spawned && hero.Map == Find.CurrentMap && memory == null;
 
@@ -187,7 +187,7 @@ namespace RimRogue
 
         internal bool Buy(ShopCart cart)
         {
-            if (TrialShopLocked || !cart.Valid || cart.Cost < 1 || cart.Cost > RP || cart.Count == 0) return false;
+            if (ItemShopLocked || !cart.Valid || cart.Cost < 1 || cart.Cost > RP || cart.Count == 0) return false;
             var caravan = DeliveryCaravan;
             if (caravan == null ? !MapDelivery : !cart.TryPack(caravan)) return false;
             if(Running("wealth") is TrialState wealth) wealth.wealth+=(float)cart.Silver;

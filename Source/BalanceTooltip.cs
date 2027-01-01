@@ -25,7 +25,7 @@ namespace RimRogue
             text+="\n\nDaily recovery   "+daily.ToString("0.#####")+" RP  ("+CurrentRecoveryRate.ToString("0.####")+"%)";
             if(Running("usurper")!=null) text+="\nThe Usurper   ·   Half of daily recovery siphoned";
             if(LongRoad) text+="\nThe Long Road   ·   Half recovery rate";
-            if(planning)return text+"\nStarting RP   "+cap.ToString("N0");
+            if(planning)return text+"\nStarting RP   "+RP.ToString("N0");
             if(cap<=0)return text+"\nEarn permanent MP to unlock RP recovery.";
             if(RP>=cap)return text+"\nRP is full.";
             // A new recovery tick occurs on the next anniversary of the landing hour.

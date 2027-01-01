@@ -25,6 +25,7 @@ namespace RimRogue
         internal string EventBlock(EventOffer offer)
         {
             if(!Here || openingPending || changingWorld || offer==null)return "Return to the protagonist";
+            if(ChallengeActive("events"))return "Event purchases disabled by Fate's Hands";
             if(TrialShopLocked)return "Locked by "+ShopRestriction.title;
             int wait=EventWait(offer);
             if(wait>0)return "Ready in "+TrialClock(wait);

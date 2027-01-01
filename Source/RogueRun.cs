@@ -61,10 +61,10 @@ namespace RimRogue
             if (openingPending) RememberInnateTraits(hero.story.traits.allTraits);
             if (!openingPending)
             {
-                wallet.rp = MP;
+                wallet.rp = StartingRP(MP,challenges);
                 wallet.RestorePawnSettings(hero);
                 FillStartingNeeds();
-                startingMechsPending = MechanitorUnlocked && wallet.startWithMechlink && wallet.startingMechs.Count>0;
+                startingMechsPending = !ChallengeActive("mechs") && MechanitorUnlocked && wallet.startWithMechlink && wallet.startingMechs.Count>0;
             }
             // Both voluntary and normal rebirths start a new game. Loading a save does not.
             wallet.miraclePoints=wallet.maximumMiraclePoints;
@@ -152,7 +152,7 @@ namespace RimRogue
             if (ModsConfig.IdeologyActive) departingIdeo = dead.Ideo;
             memory = new LifeMemory(dead);
             memory.Prepare(wallet);
-            memory.RestoreSuppressed(protectedMemory,ChallengeActive("skills"),ChallengeActive("mortal"));
+            memory.RestoreSuppressed(protectedMemory,this);
             memory.RestorePeakLevels(wallet);
             protectedMemory=null;
             Archive();
@@ -292,8 +292,7 @@ namespace RimRogue
                 var run = next.GetComponent<RogueRun>();
                 run.wallet = nextWallet;
                 run.StartChallenges(inherited);
-                var successor = inherited.CreateSuccessor(wallet.scenario == null, chosenIdeo,
-                    run.ChallengeActive("skills"),run.ChallengeActive("mortal"));
+                var successor = inherited.CreateSuccessor(wallet.scenario == null, chosenIdeo, run);
                 run.ApplyUpgrades(successor, nextWallet);
                 inherited.isekai?.Apply(successor);
                 nextWallet.ReassignVaultIds();

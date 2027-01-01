@@ -26,8 +26,12 @@ namespace RimRogue
             private ShopFilters filters;
             private void Confirm(int cost,Action action)
             {
-                if (run.RP<=run.MP-cost) { action(); return; }
-                var dialog=Dialog_MessageBox.CreateConfirmation("Your starting balance will fall from "+run.RP+" RP to "+(run.MP-cost)+" RP.",action);
+                if (cost<=0) { action(); return; }
+                int cap=run.MP-cost;
+                int after=run.PlannedRP(cap);
+                string change=run.RP>after ? "Your starting balance will fall from "+run.RP+" RP to "+after+" RP." :
+                    "Your RP limit will fall to "+cap+". You will start with "+after+" RP.";
+                var dialog=Dialog_MessageBox.CreateConfirmation(change,action);
                 dialog.layer=WindowLayer.Super;
                 Find.WindowStack.Add(dialog);
             }

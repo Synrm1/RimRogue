@@ -75,6 +75,10 @@ namespace RimRogue
             else GUI.BeginGroup(viewport);
             if (owner.TrialShopLocked && (page==Section.Items || page==Section.Events || page==Section.Xenogenes || page==Section.Psycasts))
                 RogueUI.Label(area,"Purchases suspended by "+owner.ShopRestriction.title+". See Quests → Rogue Trials.",RogueUI.Gold);
+            else if(page==Section.Items && owner.ChallengeActive("items"))
+                RogueUI.Label(area,"Self Made  ·  The item shop is closed for this life.",RogueUI.Gold);
+            else if(page==Section.Events && owner.ChallengeActive("events"))
+                RogueUI.Label(area,"Fate's Hands  ·  The event shop is closed for this life.",RogueUI.Gold);
             else switch (page)
             {
                 case Section.Overview: DrawOverview(area); break;

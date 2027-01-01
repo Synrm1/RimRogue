@@ -18,9 +18,9 @@ namespace RimRogue
 
         private void DrawGenes(Rect rect)
         {
-            if(owner.ChallengeActive("genes"))
+            if(owner.ChallengeActive("xeno"))
             {
-                RogueUI.Label(rect,"Genetic Purity  ·  Purchased genes are disabled for this life.",RogueUI.Gold);
+                RogueUI.Label(rect,"Fixed Genome  ·  The xenogene shop is closed for this life.",RogueUI.Gold);
                 return;
             }
             float searchWidth = rect.width - RogueUI.ArchogeneWidth - 12 - RogueUI.GeneListsWidth;

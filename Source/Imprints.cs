@@ -25,6 +25,7 @@ namespace RimRogue
 
         private void ApplyImprints(Pawn pawn)
         {
+            if (ChallengeActive("passions")) return;
             foreach (var skill in pawn.skills.skills)
             {
                 var tier = AppliedPassion(skill.def, skill.passion);

@@ -51,7 +51,7 @@ namespace RimRogue
 
         private string Prepare(RogueRun run)
         {
-            if(!run.Here || run.TrialShopLocked)return "Open the shop on the protagonist’s map.";
+            if(!run.Here || run.ItemShopLocked)return "Open the shop on the protagonist’s map.";
             var installed=pawn.health.hediffSet.hediffs.Where(h=>h.Part!=null).ToList();
             foreach(var entry in list.goods)
             {
@@ -110,7 +110,7 @@ namespace RimRogue
 
         internal bool Valid(RogueRun run)
         {
-            if(!run.Here || run.Hero!=pawn || run.TrialShopLocked || !run.ShoppingLists.Contains(list) ||
+            if(!run.Here || run.Hero!=pawn || run.ItemShopLocked || !run.ShoppingLists.Contains(list) ||
                 Count==0 || Total>run.RP)return false;
             foreach(var line in lines)
             {
@@ -152,7 +152,7 @@ namespace RimRogue
                 {
                     // A modded worker can change anatomy or reject surgery. Never charge for a failed part.
                     var item=line.entry.Item;
-                    if(!Here || TrialShopLocked || RP<line.price || !line.target.Available(hero,item) ||
+                    if(!Here || ItemShopLocked || RP<line.price || !line.target.Available(hero,item) ||
                         !InstallUnit(item,units[count],line.target,line.price))break;
                     spent+=(int)line.price;
                     count++;

@@ -38,13 +38,14 @@ namespace RimRogue
         internal bool VaultOpen => VaultSlots>0;
         internal int VaultSlots => wallet?.shipLaunches ?? 0;
         internal ThingOwner<Thing> Stored => wallet.vault;
-        internal bool VaultAccessible => VaultOpen && !ChallengeActive("sealed") && hero != null && !hero.Dead && memory == null && !changingWorld;
+        internal bool VaultAccessible => VaultOpen && hero != null && !hero.Dead && memory == null && !changingWorld;
         internal const int VaultRepairCost = 100;
 
         internal string VaultRepairBlock(Thing item)
         {
             if (!VaultAccessible || openingPending || item==null || item.Destroyed || item.Spawned || !Stored.Contains(item))
                 return "Item unavailable.";
+            if (ChallengeActive("repair")) return "Wear and Tear disables repairs for this life.";
             if (!item.def.useHitPoints || item.HitPoints<=0) return "This item cannot be repaired.";
             if (item.HitPoints>=item.MaxHitPoints) return "Already at full durability.";
             if (TrialShopLocked) return "Purchases suspended by "+ShopRestriction.title+".";
@@ -72,7 +73,7 @@ namespace RimRogue
 
         internal string VaultReminder()
         {
-            if(!VaultAccessible || Stored.Count>=VaultSlots) return null;
+            if(!VaultAccessible || ChallengeActive("deposit") || Stored.Count>=VaultSlots) return null;
             int free=VaultSlots-Stored.Count;
             var valuable=Carried().Where(t=>t!=null && !t.Destroyed && !t.Spawned && !(t is Pawn))
                 .Select(t=>new { item=t, value=t.MarketValue*t.stackCount })
@@ -88,7 +89,7 @@ namespace RimRogue
 
         internal bool TransferVault(Thing t,bool deposit)
         {
-            if (!VaultAccessible || t==null || t.Destroyed || t.Spawned) return false;
+            if (!VaultAccessible || ChallengeActive(deposit?"deposit":"withdraw") || t==null || t.Destroyed || t.Spawned) return false;
             if (!deposit)
                 return Stored.Contains(t) && Stored.TryTransferToContainer(t,hero.inventory.innerContainer,true);
             if (Stored.Count>=VaultSlots || !Carried().Contains(t) || t is Pawn) return false;
@@ -102,14 +103,15 @@ namespace RimRogue
         private Vector2 packScroll,vaultScroll;
         private void Vault(Rect area)
         {
-            if(owner.ChallengeActive("sealed"))
-            {
-                RogueUI.Label(area,"Sealed Vault  ·  Storage, repairs and withdrawals are disabled for this life. Your items are safe.",RogueUI.Gold);
-                return;
-            }
+            var locks=new List<string>();
+            if(owner.ChallengeActive("deposit")) locks.Add("deposits");
+            if(owner.ChallengeActive("withdraw")) locks.Add("withdrawals");
+            if(owner.ChallengeActive("repair")) locks.Add("repairs");
             RogueUI.Label(new Rect(0,0,area.width-218,36),"Sub Space Vault  ·  "+owner.Stored.Count+" / "+owner.VaultSlots,RogueUI.Cyan,GameFont.Medium);
             RogueUI.Label(new Rect(area.width-215,0,215,36),"+1 slot per Ship Launch",RogueUI.Gold,GameFont.Small,TextAnchor.MiddleRight);
-            RogueUI.Label(new Rect(0,40,area.width,42),"Only stored items survive death. Repair a full stack for "+RogueRun.VaultRepairCost+" RP. Withdrawals go to your inventory.",RogueUI.Muted);
+            RogueUI.Label(new Rect(0,40,area.width,42),locks.Count>0 ?
+                "Disabled this life  ·  "+string.Join(", ",locks)+". Stored items remain safe." :
+                "Only stored items survive death. Repair a full stack for "+RogueRun.VaultRepairCost+" RP. Withdrawals go to your inventory.",RogueUI.Muted);
             float half=(area.width-12)/2;
             var carried=owner.Carried().ToList();
             var stored=owner.Stored.ToList();
@@ -155,7 +157,8 @@ namespace RimRogue
                         feedback=owner.RepairVaultItem(item) ? item.LabelCap+" repaired for "+RogueRun.VaultRepairCost+" RP." : "Repair unavailable.";
                 }
                 bool space=!deposit || owner.Stored.Count<owner.VaultSlots;
-                if(RogueUI.Button(transfer,deposit?(space?"Store":"Full"):"Withdraw",space && owner.VaultAccessible))
+                bool locked=owner.ChallengeActive(deposit?"deposit":"withdraw");
+                if(RogueUI.Button(transfer,locked?"Locked":deposit?(space?"Store":"Full"):"Withdraw",!locked && space && owner.VaultAccessible))
                     feedback=owner.TransferVault(item,deposit) ? name+(deposit?" stored.":" returned to inventory.") : "Transfer unavailable.";
             }
             Widgets.EndScrollView();

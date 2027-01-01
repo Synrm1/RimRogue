@@ -44,7 +44,7 @@ namespace RimRogue
             if(Scribe.mode!=LoadSaveMode.PostLoadInit)return;
             cycle??=new PrestigeCycle();
             nextChallenges??=new HashSet<string>();
-            nextChallenges.RemoveWhere(Challenge.Retired);
+            Challenge.Normalize(nextChallenges);
         }
     }
 
