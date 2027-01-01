@@ -140,7 +140,7 @@ namespace RimRogue
                     RogueUI.Label(new Rect(row.xMax-259,row.y,102,42),price,run.UsesShards(o) ? RogueUI.Shard : RogueUI.Gold);
                     int need=delta-run.Balance(o);
                     string label=block ?? (paid?(delta>0?"Return bonus":"Refund"):need>0?"Need "+need+Unit(need):"Select");
-                    string hint=block=="At limit" || block=="Below -5" ? RogueUI.EfficiencyRule : o.info;
+                    string hint=block=="Below -5" ? RogueUI.EfficiencyRule : o.info;
                     if(RogueUI.Button(new Rect(row.xMax-154,row.y+4,149,34),label,block==null && need<=0,paid,hint,run.UsesShards(o) ? RogueUI.Shard : RogueUI.Gold))
                     {
                         if(run.UsesShards(o)) run.Toggle(o);

@@ -23,20 +23,15 @@ namespace RimRogue
         internal int CurrentEfficiency => MetabolicBonus + (hero?.genes?.GenesListForReading
             .Where(g=>!g.Overridden).Sum(g=>g.def.biostatMet) ?? 0);
 
-        // A gene can suppress another gene or be suppressed itself. Use the net
-        // change after overrides for both individual purchases and list previews.
-        private static string GenePurchaseLimit(int before,int after)
-        {
-            if (before<=MetabolicFloor && after<=before) return "At limit";
-            return after<MetabolicFloor ? "Below -5" : null;
-        }
+        // Only the resulting total after overrides matters. Exactly −5 is valid.
+        private static string GenePurchaseLimit(int after) => after<MetabolicFloor ? "Below -5" : null;
 
         internal string XenogeneLimit(GeneDef gene)
         {
             if (hero?.genes == null) return "Unavailable";
             int after = Efficiency(hero.genes.Endogenes.Select(g=>g.def),
                 hero.genes.Xenogenes.Select(g=>g.def).Append(gene));
-            return GenePurchaseLimit(CurrentEfficiency,after);
+            return GenePurchaseLimit(after);
         }
 
         // A new life loses all xenogenes. The initial setup may already include some.
@@ -46,12 +41,11 @@ namespace RimRogue
         private string EndogeneLimit(GeneDef gene,bool refund)
         {
             var current = PermanentGenes().ToList();
+            if (!refund) return GenePurchaseLimit(SetupEfficiency(current.Append(gene)));
             int before = SetupEfficiency(current);
-            if (refund) current.Remove(gene);
-            else current.Add(gene);
+            current.Remove(gene);
             int after = SetupEfficiency(current);
-            if (!refund) return GenePurchaseLimit(before,after);
-            return after<MetabolicFloor && after<before ? "Below -5" : null;
+            return after<before ? GenePurchaseLimit(after) : null;
         }
     }
 }

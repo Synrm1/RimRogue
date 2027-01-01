@@ -52,7 +52,7 @@ Filter items and genes by category, source mod or expansion, and affordability. 
 
 Each xenogene purchase multiplies the complexity price by 1.2 for this life. Round up before adding the archite cost. Archogenes unlock through Archonexus, or through Ship Launch when Ideology is disabled.
 
-At **−5 metabolic efficiency**, both shops let you buy genes that raise your total after gene overrides. Each purchase must leave you at −5 or higher. Saved lists apply the same check to each gene in order, so put metabolism-raising genes first. Between lives, the shop counts the genes the protagonist will carry into the next life.
+Both shops allow purchases that leave metabolic efficiency at **−5 or higher** after gene overrides. At −5, you can still buy genes that leave your total unchanged or raise it. Saved lists apply the same check to each gene in order, so put metabolism-raising genes first. Between lives, the shop counts the genes the protagonist will carry into the next life.
 
 ### Gene lists
 

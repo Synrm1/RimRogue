@@ -97,7 +97,7 @@ namespace RimRogue
                 {
                     target.Add(gene);
                     int next=Efficiency(endo,xeno);
-                    if(GenePurchaseLimit(order.after,next) is string reason)
+                    if(GenePurchaseLimit(next) is string reason)
                     {
                         target.Remove(gene);
                         line.note=reason;
