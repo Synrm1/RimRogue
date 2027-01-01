@@ -158,6 +158,7 @@ namespace RimRogue
                 }
                 rows.Add(("Trials",counts,Color.white));
                 if(wins.Count>0) rows.Add(("Greatest trial",wins[0].title+"   ·   "+wins[0].tier,RogueUI.Cyan));
+                if(!string.IsNullOrEmpty(run.legacyResult)) rows.Add(("Colony Legacy",run.legacyResult,RogueUI.Cyan));
                 rows.Add(("Earned","+"+run.earnedMP.ToString("N0")+" permanent MP",RogueUI.Gold));
             }
 

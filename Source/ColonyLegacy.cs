@@ -12,8 +12,7 @@ namespace RimRogue
         internal int id, tenure, kills, rescues, masterpieces;
         internal bool died, raisedChild, specialist, mechanitor, psychic, recruited;
         internal string name, role, relation;
-        internal List<float> moods=new List<float>();
-        internal const int Samples=240; // ten days of hourly observations
+
         public LegacyMember() {}
         public void ExposeData()
         {
@@ -31,8 +30,6 @@ namespace RimRogue
             Scribe_Values.Look(ref name,"name");
             Scribe_Values.Look(ref role,"role");
             Scribe_Values.Look(ref relation,"relation");
-            Scribe_Collections.Look(ref moods,"moods",LookMode.Value);
-            if(Scribe.mode==LoadSaveMode.PostLoadInit) moods??=new List<float>();
         }
     }
 
@@ -40,7 +37,7 @@ namespace RimRogue
     {
         private Dictionary<int,int> joined=new Dictionary<int,int>();
         private HashSet<int> young=new HashSet<int>(), bornHere=new HashSet<int>(), raisedHere=new HashSet<int>();
-        private int lastLoss=-1, lossCount, peakPopulation, lastMoodHour=-1;
+        private int lossCount, peakPopulation, lastRosterHour=-1;
         private HashSet<int> friendsAtDeath;
         private List<LegacyMember> companions=new List<LegacyMember>();
         private readonly Dictionary<int,LegacyMember> roster=new Dictionary<int,LegacyMember>();
@@ -54,10 +51,9 @@ namespace RimRogue
             Scribe_Collections.Look(ref young,"youngColonists",LookMode.Value);
             Scribe_Collections.Look(ref bornHere,"bornHere",LookMode.Value);
             Scribe_Collections.Look(ref raisedHere,"raisedHere",LookMode.Value);
-            Scribe_Values.Look(ref lastLoss,"lastCompanionDeath",-1);
             Scribe_Values.Look(ref lossCount,"legacyLosses");
             Scribe_Values.Look(ref peakPopulation,"legacyPeak");
-            Scribe_Values.Look(ref lastMoodHour,"legacyMoodHour",-1);
+            Scribe_Values.Look(ref lastRosterHour,"legacyRosterHour",-1);
             Scribe_Collections.Look(ref companions,"legacyCompanions",LookMode.Deep);
             if(Scribe.mode!=LoadSaveMode.PostLoadInit)return;
             joined??=new Dictionary<int,int>();
@@ -97,7 +93,6 @@ namespace RimRogue
             var m=Member(pawn);
             m.died=true;
             lossCount++;
-            lastLoss=Now;
             Leave(m.id);
             TrialViolation("shepherd","a colonist died");
         }
@@ -105,10 +100,7 @@ namespace RimRogue
         private void Leave(int id)
         {
             if(roster.TryGetValue(id,out var m) && joined.TryGetValue(id,out int since))
-            {
                 m.tenure+=Math.Max(0,Now-since);
-                m.moods.Clear();
-            }
             joined.Remove(id);
             young.Remove(id);
         }
@@ -174,8 +166,8 @@ namespace RimRogue
                 if(!rosterIds.Contains(id)) departedIds.Add(id);
             foreach(int id in departedIds) Leave(id);
             int hour=(Now-started)/GenDate.TicksPerHour;
-            bool sample=hour!=lastMoodHour;
-            lastMoodHour=hour;
+            bool sample=hour!=lastRosterHour;
+            lastRosterHour=hour;
             foreach(var p in group)
             {
                 int id=p.thingIDNumber;
@@ -184,11 +176,7 @@ namespace RimRogue
                 if(p==hero)continue;
                 var m=Member(p);
                 if(arrived || sample) RememberMember(p,m);
-                if(sample && p.needs?.mood!=null)
-                {
-                    if(m.moods.Count>=LegacyMember.Samples)m.moods.RemoveAt(0);
-                    m.moods.Add(p.needs.mood.CurLevel);
-                }
+
                 if(!ModsConfig.BiotechActive)continue;
                 if(!p.DevelopmentalStage.Adult()) young.Add(id);
                 else if(young.Remove(id) && raisedHere.Add(id))
@@ -199,115 +187,58 @@ namespace RimRogue
                             Member(parent).raisedChild=true;
                 }
             }
+            SampleDevelopment(group);
         }
 
-        internal sealed class LegacyReport
+        // Accomplishments stay in the memorial. Only the colony ratings pay MP.
+        internal void AppendMemorial(LegacyReport report)
         {
-            internal readonly List<string> rewards=new List<string>(), people=new List<string>();
-            internal int total, projected, eligible, nextTicks=int.MaxValue;
-            internal string nextName, mood;
-            internal static string DaysLeft(int ticks)
-            {
-                int days=Math.Max(1,(int)Math.Ceiling(ticks/(double)Day));
-                return days+(days==1 ? " day" : " days");
-            }
-            internal void Add(string label,int points)
-            {
-                total+=points;
-                rewards.Add(label+"  +"+points);
-            }
-        }
-
-        // Previews do not settle rewards or mutate the wallet's fractional prestige credit.
-        internal LegacyReport ProjectLegacy() => SummarizeLegacy(false);
-
-        private LegacyReport SummarizeLegacy(bool archived)
-        {
-            var report=new LegacyReport();
-            var current=Colonists().Where(p=>p!=hero && !p.Dead).ToDictionary(p=>p.thingIDNumber);
-            var eligible=current.Values.Where(p=>joined.TryGetValue(p.thingIDNumber,out var since) &&
-                Now-since>=60*Day).ToList();
-            report.eligible=eligible.Count;
-            var moods=new List<float>();
-            int moodMembers=0;
+            var current=Colonists().Where(p=>p!=hero).ToDictionary(p=>p.thingIDNumber);
             foreach(var m in companions)
             {
-                bool active=current.TryGetValue(m.id,out var p) && joined.ContainsKey(m.id);
-                int ticks=active ? Math.Max(0,Now-joined[m.id]) : 0;
-                int remaining=60*Day-ticks;
-                var badges=new List<string>();
-                int points=0;
-                void Award(string title,int value){points+=value;badges.Add(title+" +"+value);}
-                if(active && remaining<=0)
+                int ticks=0;
+                bool present=current.TryGetValue(m.id,out var p);
+                if(present && joined.TryGetValue(m.id,out int since)) ticks=Math.Max(0,Now-since);
+                string status=m.died ? "Died" : present ? "In colony" : "Left";
+                string line=m.name+"  ·  "+m.role+"  ·  "+m.relation+"  ·  "+((ticks+m.tenure)/(double)Day).ToString("0.#")+" days  ·  "+status;
+                var story=new List<string>();
+                if(m.specialist) story.Add("Reached skill level 20");
+                if(m.mechanitor) story.Add("Mechanitor");
+                if(m.psychic) story.Add("Psylink level 6");
+                if(m.raisedChild) story.Add("Raised a child");
+                if(bornHere.Contains(m.id)) story.Add(raisedHere.Contains(m.id)?"Born and raised here":"Born here");
+                if(present)
                 {
-                    Award("Survivor",15);
-                    if(ticks>=180*Day) Award("Three years",30);
-                    if(m.specialist || p.skills?.skills.Any(s=>!s.TotallyDisabled && s.Level>=20)==true)
-                        Award("Specialist",25);
-                    if(hero.Dead && friendsAtDeath!=null ? friendsAtDeath.Contains(m.id) : CloseFriend(p))Award("Friend",30);
-                    if(m.raisedChild)Award("Raised own child",50);
-                    if(m.mechanitor || (ModsConfig.BiotechActive && MechanitorUtility.IsMechanitor(p)))Award("Mechanitor",25);
-                    if(m.psychic || (ModsConfig.RoyaltyActive && p.GetPsylinkLevel()>=6))Award("Psylink 6",50);
-                    if(m.rescues>0)Award("Rescuer",15);
-                    if(m.kills>=50)Award("50 hostile kills",25);
-                    if(bornHere.Contains(m.id) && raisedHere.Contains(m.id)) Award("Colony-born adult",100);
-                    if(p.needs?.mood!=null)
-                    {
-                        moodMembers++;
-                        if(m.moods.Count==LegacyMember.Samples)moods.Add(m.moods.Average());
-                    }
+                    if((hero.Dead ? friendsAtDeath?.Contains(m.id)==true : CloseFriend(p)) && m.relation!="Close friend")
+                        story.Add("Close friend");
                     if(p.relations!=null)
                         foreach(var link in p.relations.DirectRelations)
-                            if(link.def==PawnRelationDefOf.Spouse && link.otherPawn.thingIDNumber>m.id && eligible.Contains(link.otherPawn))
-                                report.Add(m.name+" and "+link.otherPawn.LabelShortCap+" married",25);
-                    report.Add(m.name,points);
+                            if(link.def==PawnRelationDefOf.Spouse && current.ContainsKey(link.otherPawn.thingIDNumber))
+                                story.Add("Married to "+link.otherPawn.LabelShortCap);
                 }
-                if(active && remaining>0 && remaining<report.nextTicks)
-                {
-                    report.nextTicks=remaining;
-                    report.nextName=m.name;
-                }
-                string status=m.died ? "Died" : !active ? "Left" : remaining>0 ?
-                    archived ? "Under 60 days" : "Qualifies in "+LegacyReport.DaysLeft(remaining) : "Eligible";
-                var story=new List<string>();
                 if(m.rescues>0) story.Add("Rescued the protagonist "+m.rescues+"×");
                 if(m.masterpieces>0) story.Add("Legendary crafts "+m.masterpieces);
                 if(m.kills>0) story.Add("Hostile kills "+m.kills);
-                string line=m.name+"  ·  "+m.role+"  ·  "+m.relation+"  ·  "+((ticks+m.tenure)/(double)Day).ToString("0.#")+" days  ·  "+status;
-                if(story.Count>0)line+="\n"+string.Join("  ·  ",story);
-                if(badges.Count>0)line+="\n"+string.Join("  ·  ",badges);
+                if(story.Count>0) line+="\n"+string.Join("  ·  ",story);
                 report.people.Add(line);
             }
-            if(Now-started>=60*Day)
-            {
-                if(moodMembers>0)
-                {
-                    if(moods.Count==moodMembers)
-                    {
-                        float average=moods.Average();
-                        report.mood="Ten-day mood  "+average.ToString("0.#%")+"  ·  Goal above 80%";
-                        if(average>.8f)report.Add("Ten-day mood above 80%",100);
-                    }
-                    else report.mood="Recording ten days of companion mood";
-                }
-                if(lastLoss<0 || Now-lastLoss>=60*Day)report.Add("A year without a companion death",100);
-                if(Now-started>=300*Day)report.Add("Five years survived",250);
-            }
-            report.projected=PreviewMP(report.total);
-            return report;
         }
 
         private string ColonyLegacy()
         {
             TrackColony();
             foreach(var p in Colonists().Where(p=>p!=hero))RememberMember(p,Member(p));
-            var report=SummarizeLegacy(true);
+            var report=ProjectLegacy();
+            AppendMemorial(report);
             int paid=EarnMP(report.total);
-            string details="Peak population  "+PeakPopulation+"  ·  Recruited  "+RecruitsThisLife+"  ·  Lost  "+LossesThisLife;
-            if(report.rewards.Count>0)details+="\nBase permanent MP  ·  "+string.Join("  ·  ",report.rewards);
+            legacyResult=report.Title+"  ·  +"+paid.ToString("N0")+" permanent MP";
+            string details="Peak population  "+PeakPopulation+"  ·  Recruited  "+RecruitsThisLife+"  ·  Lost  "+LossesThisLife+
+                "\n"+report.SurveyText+"  ·  "+report.ScaleText;
+            for(int i=0;i<report.scores.Length;i++)
+                details+="\n"+LegacyReport.Labels[i]+"  "+report.scores[i].ToString("0.#")+"%  ·  +"+report.awards[i]+" base permanent MP";
             if(paid>report.total) details+="\nEarnings bonuses  +"+(paid-report.total)+" permanent MP";
             if(report.people.Count>0)details+="\n\nCompanions remembered\n"+string.Join("\n\n",report.people);
-            return "  ·  Legacy +"+paid+" permanent MP\n"+details;
+            return "  ·  "+report.Title+"  ·  Legacy +"+paid+" permanent MP\n"+details;
         }
     }
 }

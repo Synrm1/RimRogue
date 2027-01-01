@@ -66,6 +66,8 @@ namespace RimRogue
                 FillStartingNeeds();
                 startingMechsPending = !ChallengeActive("mechs") && MechanitorUnlocked && wallet.startWithMechlink && wallet.startingMechs.Count>0;
             }
+            StartScience();
+            StartColonistDevelopment();
             // Both voluntary and normal rebirths start a new game. Loading a save does not.
             wallet.miraclePoints=wallet.maximumMiraclePoints;
             if (biomeNotice!=null) Messages.Message(biomeNotice,MessageTypeDefOf.NeutralEvent,false);

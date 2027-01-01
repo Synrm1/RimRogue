@@ -72,7 +72,7 @@ Every Rim Rogue tab has a celestial banner, including the subtabs under Items, Q
 
 ## Ending a life
 
-The end-of-life report shows the world, time survived, cause of death or departure, companions recruited and lost, trial outcomes and total permanent MP earned. **Greatest trial** highlights the highest rarity you completed. The largest permanent MP payout breaks a tie. Press **Esc** or **Continue to setup** to dismiss the report immediately.
+The end-of-life report shows the world, time survived, cause of death or departure, companions recruited and lost, trial outcomes, [Colony Legacy](#colony-legacy) rank and payout, and total permanent MP earned. **Greatest trial** highlights the highest rarity you completed. The largest permanent MP payout breaks a tie. Press **Esc** or **Continue to setup** to dismiss the report immediately.
 
 Between lives, **Review next life** beside **Begin life** opens an optional summary. Check starting RP, available MP, daily recovery, traits, passions, scenario, biome, cave preference and ideology. The review also shows applicable inherited powers, endogenes, challenges, contracts, mechanoids and vault contents. **Back to setup** lets you change your choices. Reviewing does not spend points.
 
@@ -124,26 +124,37 @@ Use **Change ideology** to choose a different file or **Reset** to keep the prot
 
 ## Colony Legacy
 
-Open **History** to see the permanent MP you would earn by ending this life, who qualifies next and how each companion contributes. **Force reincarnate** shows the estimate again before you confirm, along with unfinished trials, contracts and vault usage. Reincarnation pays Legacy once. Expand a past life in History to read its memorial, including companions who died or left. Only the protagonist returns.
+Open **History** to see your colony’s rank and the **permanent MP** you would earn if this life ended now. Hover over a score to see its latest daily breakdown. The three scores have equal weight, and a solo colony can earn all three.
 
-A free companion must still be alive and in the colony after at least **60 continuous days** of membership. Each milestone pays once per eligible companion per life unless the table specifies otherwise. These are base permanent MP amounts before earnings bonuses.
+| Area | What improves the score | Weight within the area |
+| --- | --- | --- |
+| **Colonists** | Adults’ three strongest usable skills, population, health and implants, mood, and coverage of different professions | 35%, 20%, 15%, 15%, 15% |
+| **Settlement** | Buildings and floors, room quality, production and power, beds and food, and defenses | 25%, 25%, 20%, 15%, 15% |
+| **Science** | Research points invested in completed projects and technological advancement | 60%, 40% |
 
-| Milestone | Permanent MP |
-| --- | ---: |
-| Remain a member for 60 days | 15 |
-| Remain a member for three years | 30 more |
-| Reach level 20 in a skill | 25 |
-| Have mutual opinion of at least +75 with the protagonist | 30 |
-| Be married to another eligible companion | 25 per couple |
-| Raise a biological child to adulthood | 50 per qualifying parent |
-| Be born and raised to adulthood in the colony | 100 per qualifying child |
-| Become a mechanitor | 25 |
-| Reach psylink level 6 | 50 |
-| Rescue the downed protagonist | 15 |
-| Reach 50 hostile kills | 25 |
+**Colonists.** Free colonists contribute even when traveling. Children count toward population, health and mood. Temporary guests do not count. Eight distinct specialties at level 12 give full professional coverage. Skills above 20 and populations above 20 keep contributing at a slower rate. The protagonist’s inherited skill levels and enhancements count at half weight from life two onward. Growth during the current life counts at full weight.
 
-If eligible companions average **above 80% mood over the last ten days**, the colony earns another **100 permanent MP**. The calculation uses hourly samples and requires a full ten days of readings.
+**Settlement.** Sleeping areas, dining rooms, recreation spaces and hospitals benefit from space, beauty, cleanliness and furnishings. A week of food, enough indoor beds, working equipment and defenses all help. A stockpile of silver adds no construction value. Home bases count together. At a visited Odyssey site, only the landed ship counts. Assessments pause in flight.
 
-Solo and group runs can both earn **100 permanent MP** for finishing with 60 consecutive days without a companion death and **250 permanent MP** for surviving at least five years. The protagonist’s death ends the evaluation without counting as a casualty.
+**Science.** Each completed project counts once. Starting research, free projects and unspent research points give no credit. The investment score reaches 100% at 100,000 research points and continues growing with diminishing returns. When a mod changes the player faction’s tech level, the score uses the current tier and progress from the starting tier. Otherwise it uses the four highest project tiers earned this life, with empty places counting as zero.
+
+### How Legacy pays
+
+The colony gets one assessment per day. Each score uses the available assessments from the **last 15 days**. Arrival gives a preview worth zero MP. The payout grows by one sixtieth per completed day and reaches full value on **day 60**. An older save starts with one assessment and builds its history from there.
+
+Each area at 100% is worth **500 base permanent MP** at full payout. Scores can exceed 100%. Add the three percentages, multiply by five and apply the fraction of 60 days survived. The game rounds this total once, then applies prestige and challenge multipliers.
+
+| Example colony | Development | Base permanent MP on day 60 |
+| --- | ---: | ---: |
+| Colonists | 78% | 390 |
+| Settlement | 64% | 320 |
+| Science | 52% | 260 |
+| **Regional Power** | **64.7% average** | **970** |
+
+The same colony would earn **485 base permanent MP** on day 30. On day 60, a 1.5× prestige multiplier and a 1.75× challenge multiplier bring 970 to **2,546 permanent MP**, before any fractional carry from earlier rewards.
+
+Your rank follows average development. From 0% upward, each 10 percentage points advances the colony through Survivors, Encampment, Frontier Settlement, Established Colony, Prosperous Settlement, City-State, Regional Power, Advanced Civilization, Planetary Power and Golden Civilization. At 100% or higher the colony becomes a **Transcendent Civilization**.
+
+Legacy pays once when the life ends. **Force reincarnate** shows your estimate before you confirm. If you prestige during play, the final payout joins the MP you sacrifice. Expand a past life in **History** to see its scores and the memorial of companions who stayed, left or died. Their deeds remain in the memorial. Only the protagonist returns.
 
 [↑ Back to top](#reincarnation) · [Rim Rogue](../README.md)

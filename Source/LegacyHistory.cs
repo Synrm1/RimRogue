@@ -10,12 +10,8 @@ namespace RimRogue
     {
         internal string DepartureSummary(LegacyReport report)
         {
-            string note="Colony Legacy now   +"+report.projected+" permanent MP";
-            if(report.nextName!=null)
-                note+="\n"+report.nextName+" qualifies in "+LegacyReport.DaysLeft(report.nextTicks)+".";
-            int remaining=60*Day-(Now-started);
-            if(remaining>0 && report.nextName==null)
-                note+="\nColony Legacy opens in "+LegacyReport.DaysLeft(remaining)+".";
+            string note=report.Title+"  ·  Legacy +"+report.projected.ToString("N0")+" permanent MP";
+            int remaining=Contract.Days*Day-(Now-started);
             if(ActiveCount>0)
                 note+="\n"+ActiveCount+" unfinished trial"+(ActiveCount==1 ? "" : "s")+" will expire without rewards.";
             if(remaining>0 && wallet.contracts.Count>0)
@@ -33,17 +29,43 @@ namespace RimRogue
         private bool showLegacyMembers=true, showCurrentTrials, showPastTrials;
 
         private const string LegacyRules=
-            "Companions must survive at least 60 days in the colony. Each milestone counts once per companion this life."+
-            "\n\nBase permanent MP"+
-            "\n+15 survivor   ·   +30 after three years"+
-            "\n+25 level 20 specialist   ·   +30 close friend (mutual opinion of 75 or more)"+
-            "\n+25 per married pair of eligible companions"+
-            "\n+50 raise a biological child to adulthood   ·   +100 colony-born child raised to adulthood"+
-            "\n+25 mechanitor   ·   +50 psylink level 6"+
-            "\n+15 rescue the downed protagonist   ·   +25 for 50 hostile kills"+
-            "\n+100 when eligible companions average above 80% mood over ten days"+
-            "\n\nSolo or together"+
-            "\n+100 after 60 days without a companion death   ·   +250 after five years";
+            "The colony is assessed once per day. Each area contributes 500 base permanent MP at 100% development. Exceptional colonies can go higher."+
+            "\n\nThe last 15 daily assessments carry equal weight. The payout grows with each completed day until day 60. Prestige and challenge multipliers apply when this life ends."+
+            "\n\nHover over an area for the latest assessment. Companion deeds remain in the memorial.";
+
+        private const float DevelopmentHeight=186;
+        private void DrawDevelopment(Rect area,RogueRun.LegacyReport report)
+        {
+            var panel=area.ContractedBy(1);
+            Widgets.DrawBoxSolid(panel,RogueUI.Panel);
+            RogueUI.Frame(panel,RogueUI.Muted);
+            var title=new Rect(12,4,panel.width-24,27);
+            RogueUI.Label(title,report.Title,RogueUI.Cyan);
+            RogueUI.Label(title,report.SurveyText,RogueUI.Muted,anchor:TextAnchor.MiddleRight);
+            TooltipHandler.TipRegion(title,LegacyRules);
+            for(int i=0;i<3;i++)
+            {
+                var row=new Rect(12,34+i*32,panel.width-24,30);
+                var tint=i==0 ? RogueUI.Cyan : i==1 ? RogueUI.Gold : RogueUI.Shard;
+                var icon=i==0 ? RogueUI.Glyph.Traits : i==1 ? RogueUI.Glyph.Legacy : RogueUI.Glyph.Nexus;
+                RogueUI.Icon(new Rect(row.x,row.y+4,21,21),icon,tint);
+                RogueUI.Label(new Rect(row.x+27,row.y,102,30),RogueRun.LegacyReport.Labels[i],Color.white);
+                double score=report.scores[i];
+                var bar=new Rect(row.x+126,row.y+11,row.width-314,8);
+                Widgets.DrawBoxSolid(bar,RogueUI.Surface);
+                if(score>0)Widgets.DrawBoxSolid(new Rect(bar.x,bar.y,bar.width*Mathf.Min(1,(float)score/100),bar.height),tint);
+                RogueUI.Frame(bar.ExpandedBy(1),RogueUI.Muted,.5f);
+                RogueUI.Label(new Rect(row.xMax-184,row.y,66,30),score.ToString("0.#")+"%",tint,anchor:TextAnchor.MiddleRight);
+                RogueUI.Label(new Rect(row.xMax-114,row.y,114,30),"+"+report.awards[i].ToString("N0")+" base MP",RogueUI.Gold,anchor:TextAnchor.MiddleRight);
+                TooltipHandler.TipRegion(row,"Latest daily assessment\n"+(report.details[i]??"Waiting for the first survey.")+
+                    "\n\n"+report.SurveyText+"   ·   "+score.ToString("0.#")+"% development");
+            }
+            var payout=new Rect(12,130,panel.width-24,24);
+            RogueUI.Label(payout,report.ScaleText,RogueUI.Muted);
+            RogueUI.Label(payout,report.total.ToString("N0")+" base permanent MP",RogueUI.Gold,anchor:TextAnchor.MiddleRight);
+            RogueUI.Label(new Rect(12,154,panel.width-24,24),owner.ActiveRewardFormula,RogueUI.Muted);
+            TooltipHandler.TipRegion(payout,LegacyRules);
+        }
 
         private void DrawColonyHistory(Rect r)
         {
@@ -52,20 +74,21 @@ namespace RimRogue
             {
                 if(legacyPreviewOwner!=owner) { expandedLife=-1; showLegacyMembers=true; showCurrentTrials=showPastTrials=false; }
                 legacyPreview=owner.ProjectLegacy();
+                owner.AppendMemorial(legacyPreview);
                 legacyPreviewOwner=owner;
                 legacyPreviewTick=tick/60;
             }
             var report=legacyPreview;
             var header=new Rect(r.x,r.y,r.width,34);
-            RogueUI.Label(header,"Colony Legacy  ·  Hover for rewards",RogueUI.Cyan);
-            RogueUI.Label(header,"End now  +"+report.projected+" permanent MP",RogueUI.Gold,GameFont.Small,TextAnchor.MiddleRight);
+            RogueUI.Label(header,"Colony Legacy",RogueUI.Cyan);
+            RogueUI.Label(header,"End now  +"+report.projected.ToString("N0")+" permanent MP",RogueUI.Gold,GameFont.Small,TextAnchor.MiddleRight);
             TooltipHandler.TipRegion(header,LegacyRules);
             r.yMin+=38;
             float width=r.width-18;
             var list=owner.History;
             // Lay out expanded details in the same scroll view so large memorials remain readable.
             var rows=new List<(Rect box,string text,int key,bool heading,Color color)>();
-            float y=0;
+            float y=DevelopmentHeight+6;
             void Row(string text,Color color,bool heading=false,int key=-1)
             {
                 float height=Math.Max(key>=0 ? 50 : 34,Text.CalcHeight(text,width-(key>=0 ? 74 : 24))+14);
@@ -94,19 +117,11 @@ namespace RimRogue
                 }
             }
             TrialsFor(list.Count,true);
-            string current=(showLegacyMembers ? "−  " : "+  ")+"This life  ·  "+report.eligible+" eligible  ·  Peak population "+owner.PeakPopulation;
-            if(report.nextName!=null)
-                current+="\n"+report.nextName+" qualifies in "+RogueRun.LegacyReport.DaysLeft(report.nextTicks)+".";
-            if(report.mood!=null)current+="\n"+report.mood;
+            string current=(showLegacyMembers ? "−  " : "+  ")+"Companions  ·  "+owner.RecruitsThisLife+" recruited  ·  "+
+                owner.LossesThisLife+" lost  ·  Peak population "+owner.PeakPopulation;
             Row(current,RogueUI.Cyan,true);
             if(showLegacyMembers)
-            {
-                if(report.rewards.Count>0)
-                    Row("Base permanent MP  ·  "+string.Join("  ·  ",report.rewards),RogueUI.Gold);
-                else Row("Companions qualify after 60 days in the colony. Solo runs can earn survival rewards.",RogueUI.Muted);
-                if(report.projected>report.total)Row("Earnings bonuses  +"+(report.projected-report.total)+" permanent MP",RogueUI.Gold);
                 foreach(string member in report.people)Row(member,Color.white);
-            }
             y+=6;
             for(int i=list.Count-1;i>=0;i--)
             {
@@ -123,6 +138,7 @@ namespace RimRogue
                 }
             }
             Widgets.BeginScrollView(r,ref journal,new Rect(0,0,width,Math.Max(r.height,y)));
+            if(journal.y<DevelopmentHeight)DrawDevelopment(new Rect(0,0,width,DevelopmentHeight),report);
             foreach(var row in rows)
             {
                 if(row.box.yMax<journal.y || row.box.y>journal.y+r.height)continue;

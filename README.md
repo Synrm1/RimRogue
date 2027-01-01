@@ -23,7 +23,7 @@ Use **Locate** on an active trial to jump to a visible target. Check **Didn’t 
 
 | Resource | How it works |
 | --- | --- |
-| **Max Points (MP)** | Trials, Colony Legacy and story endings award permanent MP. [Prestige Challenges](docs/story.md#prestige-challenges) multiply your earnings immediately and stack without a cap. Permanent MP carries across lives until prestige. Drawbacks grant temporary MP while selected. |
+| **Max Points (MP)** | Trials and story endings award permanent MP. At the end of each life, [Colony Legacy](docs/rebirth.md#colony-legacy) grants permanent MP for colonist development, settlement quality and scientific progress. See your projected payout in **History**. [Prestige Challenges](docs/story.md#prestige-challenges) multiply your earnings immediately and stack without a cap. Permanent MP carries across lives until prestige. Drawbacks grant temporary MP while selected. |
 | **Rogue Points (RP)** | By default, you start each life with RP equal to available MP after reservations. Daily recovery starts at 1% of available MP. [Prestige Challenges](docs/story.md#prestige-challenges) can reduce starting RP or recovery. |
 | **Trait and quest slots** | Each required ending grants one extra slot of each kind on its first completion. Repeating an ending still pays permanent MP. |
 
