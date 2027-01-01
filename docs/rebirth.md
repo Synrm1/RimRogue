@@ -31,7 +31,7 @@ Rim Rogue tracks starting traits, Biotech growth moments, inherited endogenes an
 
 | Carries over | Resets with each life |
 | --- | --- |
-| Peak skills, passions and selected traits | Companions, relationships, titles and honor |
+| Peak skills, passions and selected traits | Companions, relationships, Royalty titles and honor |
 | Endogenes, Anomaly abilities and Void touched | Xenogenes, temporary psylinks and temporary psycasts |
 | Stored vault items and [story milestones](story.md) | Health conditions and possessions outside the vault |
 | Work priorities, self-tend and hostility response | Current needs refill on arrival |
@@ -53,6 +53,14 @@ Rim Rogue remembers the highest base level your protagonist has reached in each 
 Peaks survive saving, forced reincarnation and prestige. **Mortal Beginnings** still starts you at zero for one life. You can set new records during that challenge. Companions are unaffected. For existing saves, tracking begins with the skill levels available when the save loads.
 
 **Overview** and the **Passions** picker use RimWorld’s skill order, including the display positions set by mods. Read down the left column of Overview, then the right. The order stays the same as skills level up. Between lives, **Passions** shows the inherited peak beside each skill, before temporary modifiers. Gold ticks on the Overview bars mark peak base levels. Hover over a skill for its current level, base level, aptitude, peak and XP. Above 20 the bar stays full and the tooltip gives exact numbers.
+
+### Isekai RPG Leveling
+
+With [ISEKAI RPG LEVELING](https://steamcommunity.com/sharedfiles/filedetails/?id=3657580708) enabled, the protagonist keeps their level, XP, all six attributes and unspent stat points. Their primary class, unlocked nodes across all constellations, unspent constellation points, absorbed star fragments and respec count carry over too.
+
+Weapon mastery, earned and equipped Isekai titles, automatic stat distribution and aura preferences follow the protagonist. Temporary combat effects and cooldowns reset. Companions start with their own progression. Royalty titles and honor still reset.
+
+Keep Isekai enabled when ending a life and starting the next one. The transfer works on death and forced reincarnation, including when you reload a between-lives checkpoint made with this version.
 
 ### Appearance
 

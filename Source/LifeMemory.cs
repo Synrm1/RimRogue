@@ -21,6 +21,7 @@ namespace RimRogue
         private BeardDef beard;
         private Color hairColor, skinColor;
         private List<RememberedFacePart> faceParts;
+        internal IsekaiProgress isekai;
         private XenotypeDef xenotype;
         private string xenotypeName;
         private List<GeneDef> endogenes;
@@ -49,6 +50,7 @@ namespace RimRogue
             hairColor = p.story.HairColor;
             skinColor = p.story.SkinColorBase;
             faceParts = RememberedFacePart.Capture(p);
+            isekai = IsekaiProgress.Capture(p);
             if (p.genes != null)
             {
                 xenotype = p.genes.Xenotype;
@@ -213,6 +215,8 @@ namespace RimRogue
             Scribe_Values.Look(ref hairColor, "hairColor");
             Scribe_Values.Look(ref skinColor, "skinColor");
             Scribe_Collections.Look(ref faceParts, "facialAnimationParts", LookMode.Deep);
+            if(isekai!=null || Scribe.mode!=LoadSaveMode.Saving)
+                Scribe_Deep.Look(ref isekai,"isekaiProgress");
             Scribe_Defs.Look(ref xenotype, "xenotype");
             Scribe_Values.Look(ref xenotypeName, "xenotypeName");
             Scribe_Collections.Look(ref endogenes, "endogenes", LookMode.Def);

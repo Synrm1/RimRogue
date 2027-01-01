@@ -259,6 +259,7 @@ namespace RimRogue
                 MemoryUtility.ClearAllMapsAndWorld();
                 Current.ProgramState = ProgramState.Entry;
                 Game.ClearCaches();
+                inherited.isekai?.StartWorld();
                 var next = new Game();
                 Current.Game = next;
                 next.InitData = new GameInitData
@@ -294,6 +295,7 @@ namespace RimRogue
                 var successor = inherited.CreateSuccessor(wallet.scenario == null, chosenIdeo,
                     run.ChallengeActive("skills"),run.ChallengeActive("mortal"));
                 run.ApplyUpgrades(successor, nextWallet);
+                inherited.isekai?.Apply(successor);
                 nextWallet.ReassignVaultIds();
                 next.InitData.PrepForMapGen();
                 next.Scenario.PreMapGenerate();
