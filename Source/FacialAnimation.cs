@@ -7,7 +7,7 @@ namespace RimRogue
 {
     // Store only the appearance that [NL] Facial Animation itself saves. Never carry
     // a controller, its old pawn, or transient expressions into the new world.
-    internal sealed class RememberedFacePart : IExposable
+    internal sealed partial class RememberedFacePart : IExposable
     {
         private string controller, defName;
         private Color color, secondColor;

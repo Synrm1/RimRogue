@@ -6,7 +6,7 @@ namespace RimRogue
 {
     // Isekai's character transfer object contains values and Defs only. Keeping it
     // inside LifeMemory avoids tying progression to a pawn ID in the previous world.
-    internal sealed class IsekaiProgress : IExposable
+    internal sealed partial class IsekaiProgress : IExposable
     {
         private const string ComponentName="IsekaiLeveling.IsekaiComponent";
         private const string TransferName="IsekaiLeveling.Patches.IsekaiStackData";

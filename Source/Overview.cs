@@ -140,8 +140,10 @@ namespace RimRogue
             var action=new Rect(r.xMax-192,r.yMax-38,192,38);
             bool unlocked=owner.PrestigeCount>0;
             var prestige=new Rect(action.x-148,action.y,140,38);
-            RogueUI.Label(new Rect(12,action.y,(unlocked ? prestige.x : action.x)-24,38),
-                unlocked ? "Choose how to end this life." : "End this life and choose your next traits and passions.",RogueUI.Muted);
+            if(RogueUI.Button(new Rect(0,action.y,140,38),"Backups",
+                hint:"Export Rim Rogue data or review a backup from another save.")) owner.ShowBackups();
+            float space=(unlocked ? prestige.x : action.x)-164;
+            if(space>240)RogueUI.Label(new Rect(154,action.y,space,38),"Choose how to end this life.",RogueUI.Muted);
             if(unlocked && RogueUI.Button(prestige,"Prestige…",owner.CanPrestigeNow,
                 hint:"End this life and sacrifice all permanent MP. "+RogueRun.MiracleRule,accent:RogueUI.Amber))
                 ConfirmDeparture(true);

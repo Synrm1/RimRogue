@@ -232,7 +232,7 @@ namespace RimRogue
 
         private void SuspendAnomaly()
         {
-            foreach(var key in wallet.shardUpgrades.Keys)
+            foreach(var key in CurrentShardPowers)
             {
                 if(SuspendsShard(key))continue;
                 var k=key.Split('/');

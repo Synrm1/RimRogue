@@ -2,7 +2,7 @@
 
 [Rim Rogue](../README.md) · **Reincarnation** · [Shops](shops.md) · [Trials](trial-catalog.md) · [Rules](trial-rules.md) · [Story](story.md)
 
-[Lives and points](#lives-and-points) · [Passions and traits](#passions-and-traits) · [What carries over](#what-carries-over) · [Ending a life](#ending-a-life) · [Scenarios](#scenarios) · [Choosing a starting biome](#choosing-a-starting-biome) · [Choosing an ideology](#choosing-an-ideology) · [Colony Legacy](#colony-legacy)
+[Lives and points](#lives-and-points) · [Passions and traits](#passions-and-traits) · [What carries over](#what-carries-over) · [Ending a life](#ending-a-life) · [Portable backups](#portable-backups) · [Scenarios](#scenarios) · [Choosing a starting biome](#choosing-a-starting-biome) · [Choosing an ideology](#choosing-an-ideology) · [Colony Legacy](#colony-legacy)
 
 ## Lives and points
 
@@ -85,6 +85,28 @@ If the vault has space and is accessible, the confirmation flags equipped or car
 The game saves a checkpoint before replacing the world. Load it to retry selection or generation. By default, each reincarnation creates a separate checkpoint.
 
 To save disk space, enable **Options → Mod settings → Rim Rogue → Overwrite reincarnation saves**. The next reincarnation creates a **Rim Rogue - Reincarnation** checkpoint for that playthrough. Each later reincarnation replaces it, including forced reincarnations. Other playthroughs have their own checkpoints. Existing numbered saves, manual saves and autosaves stay untouched. Turn the setting off to resume separate saves. RimWorld may keep its usual backup in commitment mode.
+
+### Portable backups
+
+**Export before you change your mod list.** Open **Rim Rogue → Overview → Backups → Export backup** while your save still loads. The opening screen and between-lives screen also have a **Backups** button. Each export creates a separate timestamped XML file, reads it back to check the format and leaves your current game running.
+
+Choose **Open folder** to find the files. The folder is `RimRogueBackups` inside the RimWorld save-data directory, beside `Saves`. Copy the XML file to the same folder on another computer or profile, then press **Refresh**. Keep the original export if you might reinstall missing mods later.
+
+1. Start a new **Rim Rogue** game with the new mod list, or open an existing Rim Rogue save.
+2. Open **Backups**, choose **Review** beside the file and select a restore mode.
+3. Check the permanent MP total, available balance, supported vault slots and compatibility notes. Missing purchases release their reservations. Missing drawbacks also remove their temporary MP. The preview lists any further refunds needed for the new balance, trait slots or gene requirements.
+4. Choose **Import backup…** and **Confirm replacement**. The mod writes and verifies a separate **Rim Rogue - Before import** recovery save first, even when checkpoint overwriting is enabled. Load that save with the destination mod list to undo the import.
+
+| Restore mode | What happens |
+| --- | --- |
+| **Start next life** | Take the exported protagonist through between-lives setup and generate a new world. Supported skills, peak levels, appearance, inherited genes and powers travel with the character. Choose an ideology using the normal picker if you want one. Starting RP and Miracle Points follow the usual new-life rules. |
+| **Keep this colony** | Available during play. Keep the destination world, pawn, skills, work settings and current trials. Replace Rim Rogue progression, history, lists and vault contents. Imported RP is limited to the available balance. Purchased character upgrades apply to the pawn on the next reincarnation. |
+
+Both modes **replace** balances. They carry permanent MP, prestige progress, ending counts, unlocks, compatible purchases, Miracle Points, Shards and NanoMachine Points. The backup also includes history, trial records, favorites, shopping lists and gene lists. Missing IDs in saved lists stay available for later use.
+
+Map data, companions, items outside the vault, active trials, ongoing contract timers and unfinished rewards stay in the source game. Exporting during play pays no Legacy or quest rewards. The vault can transfer ordinary stacks, compatible gear, persona weapon traits and supported genepacks. Quest items, books, unique weapons, filled containers and other items with unsupported state can be skipped. Custom artwork, colors and mod-specific item data may be lost. Check the export and import notes before switching mods.
+
+A portable backup cannot repair a broken world save or make incompatible mods work together. If a save already fails to load and you have no export, restore the old mod list or a working checkpoint first.
 
 ## Scenarios
 

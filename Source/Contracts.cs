@@ -29,6 +29,10 @@ namespace RimRogue
     public sealed partial class RogueRun
     {
         internal bool Signed(Contract c) => wallet.contracts.Contains(c.id);
+        // A progression import can replace the unlock while the local colony
+        // is already serving a contract. That challenge still runs to completion.
+        private bool ServingContracts => ModsConfig.AnomalyActive && wallet!=null &&
+            wallet.contracts.Count>0 && (VoidShop || appliedBeforeImport!=null);
         internal string ContractProgress(Contract c)
         {
             int left=Math.Max(0,Contract.Days*GenDate.TicksPerDay-(Now-started));
@@ -71,8 +75,7 @@ namespace RimRogue
 
         private void CheckContracts()
         {
-            if (!ModsConfig.AnomalyActive || wallet==null || !VoidShop || wallet.contracts.Count==0 ||
-                hero==null || memory!=null || started<0) return;
+            if (!ServingContracts || hero==null || memory!=null || started<0) return;
             var members=Colonists();
             if(!members.Contains(hero)) members.Add(hero);
             if(Now-started<Contract.Days*GenDate.TicksPerDay)

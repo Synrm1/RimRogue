@@ -74,8 +74,9 @@ namespace RimRogue
             int power = Math.Max(1,Math.Abs(data.degree)) + (Strong.Contains(id) ? 2 : 0);
             return negative ? -25*(power+rarity+1) : 50*(power+rarity+1);
         }
-        private int Slots => Math.Max(0, ((IntRange)AccessTools.Field(typeof(PawnGenerator),"TraitsCountRange").GetValue(null)).max)
-            + wallet.EndingSlots;
+        private static int TraitSlotsFor(Wallet w) => Math.Max(0, ((IntRange)AccessTools.Field(typeof(PawnGenerator),"TraitsCountRange").GetValue(null)).max)
+            + w.EndingSlots;
+        private int Slots => TraitSlotsFor(wallet);
         private static bool UsesSlot(TraitDef t) => !Anomaly(t) && t.defName!="Gay" && t.defName!="Bisexual" && t.defName!="Asexual";
         private string TraitDescription(TraitDegreeData data)
         {
@@ -178,11 +179,11 @@ namespace RimRogue
         }
         private void ApplyUpgrades(Pawn p,Wallet w,bool onlyShards=false)
         {
-            foreach(var key in onlyShards ? w.shardUpgrades.Keys : w.UpgradeKeys)
+            foreach(var key in onlyShards ? CurrentShardPowers : w.UpgradeKeys)
             {
                 // Keep drawbacks and reservations intact while the benefits are suspended.
-                if(w.shardUpgrades.ContainsKey(key) && SuspendsShard(key)) continue;
-                if(key.StartsWith("t/") && ChallengeActive("traits") && w.upgrades.TryGetValue(key,out int cost) && cost>0) continue;
+                if((onlyShards || w.shardUpgrades.ContainsKey(key)) && SuspendsShard(key)) continue;
+                if(!onlyShards && key.StartsWith("t/") && ChallengeActive("traits") && w.upgrades.TryGetValue(key,out int cost) && cost>0) continue;
                 var k=key.Split('/');
                 switch(k[0])
                 {

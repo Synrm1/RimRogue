@@ -8,7 +8,7 @@ namespace RimRogue
 {
     // Only character data belongs here. A Thing, faction, map or relationship
     // from the previous game would carry references to a discarded world.
-    public sealed class LifeMemory : IExposable
+    public sealed partial class LifeMemory : IExposable
     {
         public Name name;
         private Gender gender;
@@ -104,12 +104,12 @@ namespace RimRogue
             traits.RemoveAll(t=>!t.FromGene);
             traits.AddRange(w.innateTraits);
         }
-        internal void Prepare(Wallet w)
+        internal void Prepare(Wallet w,HashSet<string> applied=null)
         {
             age = w.firstAge;
             chronologicalAge = w.firstChrono;
             stage = w.firstStage;
-            var paid = new HashSet<string>(w.UpgradeKeys);
+            var paid = applied ?? new HashSet<string>(w.UpgradeKeys);
             endogenes?.RemoveAll(g=>g != null && paid.Contains("g/"+g.defName));
             RestoreInnateTraits(w);
             traits.RemoveAll(t=>t.Purchased(paid));
@@ -157,8 +157,10 @@ namespace RimRogue
             p.Name = name;
             p.ageTracker.AgeBiologicalTicks = age;
             p.ageTracker.AgeChronologicalTicks = chronologicalAge;
-            p.story.Childhood = childhood;
-            p.story.Adulthood = adulthood;
+            // A portable backup may refer to a backstory or appearance mod
+            // that is no longer installed. Keep the generated defaults then.
+            if (childhood != null) p.story.Childhood = childhood;
+            if (adulthood != null) p.story.Adulthood = adulthood;
 
             // Removing a gene-granted trait also removes its source gene. Clear
             // the generated pawn's traits before restoring inherited endogenes.
@@ -175,9 +177,9 @@ namespace RimRogue
             p.Notify_DisabledWorkTypesChanged();
             foreach (var memory in skills) memory.Apply(p,run?.SuspendsSkill(memory.Def)==true);
 
-            p.story.bodyType = body;
-            p.story.headType = head;
-            p.story.hairDef = hair;
+            if (body != null) p.story.bodyType = body;
+            if (head != null) p.story.headType = head;
+            if (hair != null) p.story.hairDef = hair;
             p.story.HairColor = hairColor;
             p.story.SkinColorBase = skinColor;
             if (p.style != null && beard != null) p.style.beardDef = beard;
@@ -225,7 +227,7 @@ namespace RimRogue
         }
     }
 
-    public sealed class RememberedSkill : IExposable
+    public sealed partial class RememberedSkill : IExposable
     {
         private SkillDef def;
         private int level;
@@ -274,7 +276,7 @@ namespace RimRogue
         }
     }
 
-    public sealed class RememberedTrait : IExposable
+    public sealed partial class RememberedTrait : IExposable
     {
         private TraitDef def;
         private int degree;

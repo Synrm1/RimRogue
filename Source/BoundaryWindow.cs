@@ -115,7 +115,11 @@ namespace RimRogue
                     first ? "Choose what your soul will carry. Reserved MP lowers your RP limit." :
                     (run.outcome ?? "Life ended")+"  ·  "+(run.wallet.scenario==null?"Solo start":DefDatabase<ScenarioDef>.GetNamedSilentFail(run.wallet.scenario)?.label)+
                     (run.BiomesUnlocked ? "  ·  "+run.LandingSummary : "  ·  Scenario MP returns after this life.");
-                RogueUI.Label(new Rect(0,84,r.width,32),intro,RogueUI.Muted);
+                var description=new Rect(0,84,r.width-128,32);
+                RogueUI.Label(description,intro.Truncate(description.width),RogueUI.Muted);
+                TooltipHandler.TipRegion(description,intro);
+                if(RogueUI.Button(new Rect(r.xMax-118,84,118,32),"Backups",
+                    hint:"Export progression or restore a protagonist from another save.")) run.ShowBackups();
                 float cell=r.width/pages.Count;
                 for(int j=0;j<pages.Count;j++)
                     if(RogueUI.Tab(new Rect(j*cell,121,cell-3,34),pages[j],page==pages[j]))

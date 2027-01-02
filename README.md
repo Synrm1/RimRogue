@@ -15,6 +15,8 @@
 3. Enable **Rim Rogue** after Core and your expansions. Start a new colony with the **Rim Rogue** scenario. The first life is a solo naked start. All Rim Rogue candidates and rerolls start without traits or passions. You choose upgrades in the opening shop.
 4. Open the **Rim Rogue** tab on the bottom bar. **Options → Mod settings → Rim Rogue** controls item, trait, gene and scenario exclusions, Anomaly prices and exclusions, and starting mechanoid prices.
 
+**Changing mods or computers?** Before switching, use **Rim Rogue → Overview → Backups → Export backup**. You can [restore your progression](docs/rebirth.md#portable-backups) into another Rim Rogue save or start the next life with the same protagonist.
+
 ## Your first life
 
 You start with **0 permanent MP** and **0 RP** before drawbacks. Open **Rim Rogue → Quests → Rogue Trials** to choose your first task. Pin it to the map to track progress while you play.

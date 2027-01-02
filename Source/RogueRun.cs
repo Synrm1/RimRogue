@@ -151,13 +151,10 @@ namespace RimRogue
             }
             if(restorePowers) ApplyUpgrades(dead,wallet,true);
             if (ModsConfig.IdeologyActive) departingIdeo = dead.Ideo;
-            memory = new LifeMemory(dead);
-            memory.Prepare(wallet);
-            memory.RestoreSuppressed(protectedMemory,this);
-            memory.RestorePeakLevels(wallet);
+            memory = CaptureInheritance(dead,wallet);
+            if(appliedBeforeImport!=null && !VoidShop)wallet.contracts.Clear();
             protectedMemory=null;
             Archive();
-            foreach (var kv in priorPassions) memory.RemoveImprint(kv.Key, kv.Value, AppliedPassion(kv.Key, kv.Value));
         }
 
         public override void GameComponentOnGUI()
@@ -196,16 +193,16 @@ namespace RimRogue
             return xml.ReadToFollowing(StampTag) && xml.ReadElementContentAsString() == stamp;
         }
 
-        private bool SaveCheckpoint(out string checkpoint)
+        private bool SaveCheckpoint(out string checkpoint,bool beforeImport=false)
         {
-            bool overwrite = RogueMod.Settings?.overwriteReincarnationSave == true;
-            string name = overwrite
+            bool overwrite = !beforeImport && RogueMod.Settings?.overwriteReincarnationSave == true;
+            string name = beforeImport ? "Rim Rogue - Before import - "+Guid.NewGuid().ToString("N").Substring(0,12) : overwrite
                 ? "Rim Rogue - Reincarnation - " + wallet.checkpointId.Substring(0, 16)
                 : "Rim Rogue - Life " + life + " - " + Guid.NewGuid().ToString("N").Substring(0, 10);
             checkpoint = name;
             try
             {
-                if (overwrite) checkpointStamp = Guid.NewGuid().ToString("N");
+                if (overwrite || beforeImport) checkpointStamp = Guid.NewGuid().ToString("N");
                 // RimWorld stages replacements and handles rollback and commitment backups.
                 GameDataSaveLoader.SaveGame(name);
                 // RimSaves prefixes the physical filename with the active virtual folder.
@@ -213,7 +210,7 @@ namespace RimRogue
                 {
                     string actual = Path.GetFileNameWithoutExtension(file.Name);
                     if (!actual.EndsWith(name, StringComparison.Ordinal) || !file.Exists || file.Length == 0) continue;
-                    if (overwrite && !HasStamp(file, checkpointStamp)) continue;
+                    if (checkpointStamp!=null && !HasStamp(file, checkpointStamp)) continue;
                     checkpoint = actual;
                     return true;
                 }
@@ -321,6 +318,7 @@ namespace RimRogue
             if (Scribe.mode == LoadSaveMode.Saving && checkpointStamp != null)
                 Scribe_Values.Look(ref checkpointStamp, StampTag);
             ExposeEconomy();
+            SaveImportedLife();
             SaveMiracles();
             Scribe_References.Look(ref hero, "protagonist");
             Scribe_Deep.Look(ref memory, "deathMemory");

@@ -14,7 +14,7 @@ namespace RimRogue
             int amount=Sacrifice;
             if(departure!=null)
             {
-                int contracts=ModsConfig.AnomalyActive && VoidShop && started>=0 && Now-started>=Contract.Days*Day
+                int contracts=ServingContracts && started>=0 && Now-started>=Contract.Days*Day
                     ? Contract.All.Where(Signed).Sum(c=>c.reward) : 0;
                 amount+=PreviewMP(departure.total+contracts);
             }
