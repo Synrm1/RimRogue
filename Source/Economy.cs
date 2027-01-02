@@ -103,6 +103,7 @@ namespace RimRogue
                 if(lastRPDay<0) lastRPDay=Math.Max(0,(Now-started)/Day);
             }
             if (Active && wallet == null) InitializeEconomy();
+            RepairLostPersonaBonds();
             LoadDevelopment();
             if(board.active.Count>0)LongEventHandler.ExecuteWhenFinished(RestoreTrialSites);
         }

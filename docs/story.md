@@ -26,6 +26,8 @@ Story quests pay permanent MP on each completion. Each ending in the table grant
 
 Your first Ship Launch unlocks the **Biome** tab between lives. Each Ship Launch also adds one Sub Space Vault slot, starting with the first launch. Use **Rim Rogue → Vault** while alive to move a stack, worn apparel or equipped gear into storage for free. Select **Repair** beside a damaged item to restore its full HP for **100 RP per slot**, regardless of stack size. The item stays in the vault. Trials that suspend purchases also suspend repairs. Withdrawals go to the protagonist's inventory. Only stored items cross worlds. You can review stored items between lives. Slots only come from ship launches.
 
+**Persona weapons** keep their traits across lives. When a new world starts, stored persona weapons lose their previous bonds. Withdraw a weapon and equip it to form a new bond. Storing a weapon and taking it back during the same life preserves its bond.
+
 [Choosing a biome](rebirth.md#choosing-a-starting-biome)
 
 ### Royal Ascent

@@ -257,6 +257,9 @@ namespace RimRogue
 
             LongEventHandler.QueueLongEvent(() =>
             {
+                // Forced and story departures skip vanilla's pawn-death unbonding.
+                // The checkpoint is safe and the old world's pawns still exist.
+                ReleasePersonaBonds(nextWallet,orphanedOnly:false);
                 MemoryUtility.ClearAllMapsAndWorld();
                 Current.ProgramState = ProgramState.Entry;
                 Game.ClearCaches();

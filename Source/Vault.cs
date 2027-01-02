@@ -41,6 +41,27 @@ namespace RimRogue
         internal bool VaultAccessible => VaultOpen && hero != null && !hero.Dead && memory == null && !changingWorld;
         internal const int VaultRepairCost = 100;
 
+        // Persona bonds refer to a specific Pawn, not the identity inherited by
+        // the next life. Let vanilla handle bond effects and re-bond on equip.
+        private static void ReleasePersonaBonds(IThingHolder holder,bool orphanedOnly)
+        {
+            foreach(var item in ThingOwnerUtility.GetAllThingsRecursively(holder,false))
+            {
+                var persona=item.TryGetComp<CompBladelinkWeapon>();
+                if(persona==null || (orphanedOnly && persona.CodedPawn!=null))continue;
+                if(persona.Biocoded || persona.CodedPawn!=null)persona.UnCode();
+            }
+        }
+
+        private void RepairLostPersonaBonds()
+        {
+            // Older saves can retain the biocoded flag after the previous pawn's
+            // reference has disappeared, even on an already withdrawn weapon.
+            if(life<=1 || !VaultOpen)return;
+            ReleasePersonaBonds(wallet,orphanedOnly:true);
+            if(hero?.inventory!=null)ReleasePersonaBonds(hero.inventory,orphanedOnly:true);
+        }
+
         internal string VaultRepairBlock(Thing item)
         {
             if (!VaultAccessible || openingPending || item==null || item.Destroyed || item.Spawned || !Stored.Contains(item))

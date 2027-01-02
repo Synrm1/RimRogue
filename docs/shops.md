@@ -6,7 +6,7 @@
 
 ## Items
 
-Items cost 1 RP per 10 silver, rounded up for the cart. Repeated additions of the same item, material and quality share a row. Gene banks, xenogerms, psycast trainers, skilltrainers, the psylink neuroformer and unique weapons are excluded by default. Uncheck individual items in mod settings to make them available.
+Items cost 1 RP per 10 silver, rounded up for the cart. Repeated additions of the same item, material and quality share a row. Gene banks, xenogerms, psycast trainers, skilltrainers, the psylink neuroformer, unique weapons and persona weapons (including modded weapons that use the Royalty persona system) are excluded by default. Uncheck individual items in mod settings to make them available.
 
 Star items to find them under **Favorites**, check **Recent** for past purchases or sort by base RP price. Material and quality affect the final price.
 
